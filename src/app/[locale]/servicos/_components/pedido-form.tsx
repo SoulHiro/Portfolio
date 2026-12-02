@@ -17,7 +17,7 @@ import {
 import { primaryButton } from "./styles";
 
 const inputClass =
-  "w-full border-0 border-b border-border bg-transparent px-0 py-3 text-body-md text-foreground placeholder:text-muted-foreground/50 outline-none transition-colors duration-300 focus:border-foreground aria-[invalid=true]:border-destructive";
+  "w-full border-0 border-b border-border bg-transparent px-0 py-3 text-body-md text-foreground placeholder:text-muted-foreground/80 outline-none transition-colors duration-300 focus:border-foreground aria-[invalid=true]:border-destructive";
 
 // Opção em pílula: o input fica escondido mas continua acessível pelo teclado
 const chipClass =

@@ -52,7 +52,7 @@ function H4({ className, ...props }: React.ComponentProps<"h4">) {
   return (
     <h4
       className={cn(
-        "scroll-m-20 font-display text-h4 font-semibold tracking-tight",
+        "scroll-m-20 font-display text-h4 tracking-tight",
         className,
       )}
       {...props}
@@ -240,7 +240,7 @@ function Stat({
 }) {
   return (
     <div className={cn("flex flex-col", className)} {...props}>
-      <span className="text-stat font-display font-bold">{value}</span>
+      <span className="text-stat font-display">{value}</span>
       <span className="text-body-sm text-muted-foreground max-w-1/2">
         {title}
       </span>

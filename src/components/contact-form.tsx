@@ -1,9 +1,10 @@
 "use client";
 
 import { CheckCircle, Loader2, MoveRight } from "lucide-react";
-import { useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Label, P } from "@/components/ui/typography";
+import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "@/i18n/navigation";
+import { primaryButton } from "@/lib/buttons";
 import { contactSchema } from "@/lib/schemas/contact";
 
 type FormState = {
@@ -15,10 +16,12 @@ type FormState = {
 type FieldErrors = Partial<Record<keyof FormState, string>>;
 
 const inputClass =
-  "w-full border-0 border-b border-border bg-transparent px-0 py-3 text-body-md text-foreground placeholder:text-muted-foreground/50 outline-none focus:border-foreground transition-colors duration-300 resize-none";
+  "w-full border-0 border-b border-border bg-transparent px-0 py-3 text-body-md text-foreground placeholder:text-muted-foreground/80 outline-none focus:border-foreground transition-colors duration-300 resize-none aria-[invalid=true]:border-destructive";
 
 export function ContactForm() {
+  const t = useTranslations("Contact.form");
   const loadedAt = useRef(Date.now());
+  const sentRef = useRef<HTMLParagraphElement>(null);
   const [form, setForm] = useState<FormState>({
     subject: "",
     email: "",
@@ -28,14 +31,19 @@ export function ContactForm() {
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
-  const [errorMsg, setErrorMsg] = useState("");
   const [msgFocused, setMsgFocused] = useState(false);
+
+  // Leva o foco para a confirmação, para leitores de tela anunciarem o envio
+  useEffect(() => {
+    if (status === "success") sentRef.current?.focus();
+  }, [status]);
 
   const set =
     (field: keyof FormState) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
       if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
+      if (status === "error") setStatus("idle");
     };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -46,9 +54,16 @@ export function ContactForm() {
       const fieldErrors: FieldErrors = {};
       for (const issue of result.error.issues) {
         const field = issue.path[0] as keyof FormState;
-        if (!fieldErrors[field]) fieldErrors[field] = issue.message;
+        if (!fieldErrors[field]) {
+          fieldErrors[field] = t(`errors.${issue.message}` as "errors.subject");
+        }
       }
       setErrors(fieldErrors);
+      // Leva o foco ao primeiro campo com erro: o leitor de tela lê o rótulo e o erro
+      const firstInvalid = (["subject", "email", "message"] as const).find(
+        (f) => fieldErrors[f],
+      );
+      if (firstInvalid) document.getElementById(`contact-${firstInvalid}`)?.focus();
       return;
     }
 
@@ -63,20 +78,13 @@ export function ContactForm() {
           _trap: "",
         }),
       });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error ?? "Erro desconhecido");
-      }
+      if (!res.ok) throw new Error("send");
 
       setForm({ subject: "", email: "", message: "" });
       setStatus("success");
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : "Erro ao enviar. Tente novamente.",
-      );
+    } catch {
+      // O erro fica na tela até a pessoa editar ou enviar de novo
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 6000);
     }
   };
 
@@ -84,28 +92,32 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col gap-6 py-8">
-        <CheckCircle className="size-8 text-foreground/60" strokeWidth={1.5} />
+      <output className="flex flex-col gap-6 py-8">
+        <CheckCircle className="size-8 text-foreground/60" strokeWidth={1.5} aria-hidden="true" />
         <div className="flex flex-col gap-2">
-          <p className="text-body-md font-medium">Mensagem enviada.</p>
+          <p ref={sentRef} tabIndex={-1} className="text-body-md font-medium outline-none">
+            {t("sentTitle")}
+          </p>
           <p className="text-body-sm text-muted-foreground leading-relaxed max-w-sm">
-            Recebi sua mensagem e você também recebeu uma confirmação no seu
-            email. Assim que eu visualizar, respondo o quanto antes.
+            {t("sentBody")}
           </p>
         </div>
         <button
           type="button"
-          onClick={() => setStatus("idle")}
+          onClick={() => {
+            loadedAt.current = Date.now();
+            setStatus("idle");
+          }}
           className="text-label-sm text-muted-foreground hover:text-foreground transition-colors duration-300 w-fit underline underline-offset-4"
         >
-          Enviar outra mensagem
+          {t("sendAnother")}
         </button>
-      </div>
+      </output>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5 md:gap-8">
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5 md:gap-8">
       {/* Honeypot */}
       <input
         name="_trap"
@@ -116,58 +128,45 @@ export function ContactForm() {
         aria-hidden="true"
       />
 
-      {/* Subject */}
-      <div className="flex flex-col gap-1">
-        <Label size="sm" className="text-muted-foreground">
-          Assunto
-        </Label>
+      <Field id="contact-subject" label={t("subject")} error={errors.subject}>
         <input
+          id="contact-subject"
           value={form.subject}
           onChange={set("subject")}
-          placeholder="Ex: Proposta de trabalho"
+          placeholder={t("subjectPlaceholder")}
+          aria-invalid={!!errors.subject}
+          aria-describedby={errors.subject ? "contact-subject-error" : undefined}
           className={inputClass}
         />
-        {errors.subject && (
-          <P size="xs" className="text-destructive mt-1">
-            {errors.subject}
-          </P>
-        )}
-      </div>
+      </Field>
 
-      {/* Email */}
-      <div className="flex flex-col gap-1">
-        <Label size="sm" className="text-muted-foreground">
-          Email
-        </Label>
+      <Field id="contact-email" label={t("email")} error={errors.email}>
         <input
+          id="contact-email"
           value={form.email}
           onChange={set("email")}
           type="email"
           inputMode="email"
           autoComplete="email"
-          placeholder="seu@email.com"
+          placeholder={t("emailPlaceholder")}
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "contact-email-error" : undefined}
           className={inputClass}
         />
-        {errors.email && (
-          <P size="xs" className="text-destructive mt-1">
-            {errors.email}
-          </P>
-        )}
-      </div>
+      </Field>
 
-      {/* Message */}
-      <div className="flex flex-col gap-1">
-        <Label size="sm" className="text-muted-foreground">
-          Mensagem
-        </Label>
+      <Field id="contact-message" label={t("message")} error={errors.message}>
         <textarea
+          id="contact-message"
           value={form.message}
           onChange={set("message")}
-          placeholder="Conte um pouco sobre o que você precisa..."
+          placeholder={t("messagePlaceholder")}
           onFocus={() => setMsgFocused(true)}
           onBlur={() => {
             if (!form.message) setMsgFocused(false);
           }}
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "contact-message-error" : undefined}
           className={inputClass}
           style={{
             height: msgFocused || form.message ? "120px" : "48px",
@@ -175,34 +174,64 @@ export function ContactForm() {
             overflow: "hidden",
           }}
         />
-        {errors.message && (
-          <P size="xs" className="text-destructive mt-1">
-            {errors.message}
-          </P>
-        )}
-      </div>
+      </Field>
 
       {status === "error" && (
-        <P size="sm" className="text-destructive">
-          {errorMsg}
-        </P>
+        <p role="alert" className="text-body-sm text-destructive">
+          {t("errorSend")}
+        </p>
       )}
 
-      <Button
-        type="submit"
-        disabled={isLoading}
-        className="self-start rounded-sm px-6 py-3 gap-2"
-      >
-        {isLoading ? (
-          <>
-            <Loader2 className="size-4 animate-spin" /> Enviando...
-          </>
-        ) : (
-          <>
-            Enviar mensagem <MoveRight className="size-4" />
-          </>
-        )}
-      </Button>
+      <div className="flex flex-col gap-4">
+        <button
+          type="submit"
+          disabled={isLoading}
+          className={`${primaryButton} self-start disabled:cursor-wait disabled:opacity-70`}
+        >
+          {isLoading ? (
+            <>
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" /> {t("sending")}
+            </>
+          ) : (
+            <>
+              {t("submit")} <MoveRight className="size-4" aria-hidden="true" />
+            </>
+          )}
+        </button>
+        <p className="text-body-xs text-muted-foreground">
+          {t("privacyStart")}{" "}
+          <Link href="/privacidade" className="underline underline-offset-4 hover:text-foreground">
+            {t("privacyLink")}
+          </Link>
+          .
+        </p>
+      </div>
     </form>
+  );
+}
+
+function Field({
+  id,
+  label,
+  error,
+  children,
+}: {
+  id: string;
+  label: string;
+  error?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor={id} className="text-label-sm text-muted-foreground">
+        {label}
+      </label>
+      {children}
+      {error && (
+        <p id={`${id}-error`} className="text-body-xs text-destructive mt-1">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }

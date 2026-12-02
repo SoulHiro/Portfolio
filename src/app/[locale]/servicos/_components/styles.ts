@@ -1,10 +1,4 @@
-// Par de botões baseado nos do topo da home, mais alvo de 44px e resposta ao toque (.press).
-// A home ainda usa a versão antiga (sem min-h-11 e sem .press): ver DESIGN.md, divergências.
-export const primaryButton =
-  "press inline-flex min-h-11 items-center justify-center gap-2.5 rounded-sm bg-foreground px-5 py-3 text-label-md font-medium text-background hover:bg-foreground/85";
-
-export const secondaryButton =
-  "press inline-flex min-h-11 items-center justify-center gap-2.5 rounded-sm border border-border px-5 py-3 text-label-md font-medium text-muted-foreground hover:border-foreground hover:text-foreground";
+export { primaryButton, secondaryButton } from "@/lib/buttons";
 
 // Cada seção ocupa uma tela e tem a mesma folga em cima e embaixo
 export const sectionClass =

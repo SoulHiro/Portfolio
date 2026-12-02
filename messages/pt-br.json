@@ -13,7 +13,7 @@
   "Hero": {
     "level": "Pleno",
     "bioTitle": "Quem sou.",
-    "remote": "Remoto friendly",
+    "remote": "Trabalho remoto",
     "languages": "PT Nativo · EN Básico",
     "bio": "Engenheiro fullstack freelancer há 2 anos, levando produtos do zero à produção solo, arquitetura, frontend, infraestrutura. Atuei em ecommerce e SaaS. Penso no que vai ser entregue e por que deveria existir.",
     "cta": "Entrar em contato",
@@ -98,7 +98,28 @@
     "title2": "",
     "description": "Disponível para contratos PJ em frontend e fullstack. Respondo em até 24h.",
     "whatsappCta": "Conversar no WhatsApp",
-    "whatsappMessage": "Oi Victor! Encontrei seu portfólio e adoraria conversar."
+    "whatsappMessage": "Oi Victor! Encontrei seu portfólio e adoraria conversar.",
+    "form": {
+      "subject": "Assunto",
+      "subjectPlaceholder": "Ex.: proposta de trabalho",
+      "email": "E-mail",
+      "emailPlaceholder": "seu@email.com",
+      "message": "Mensagem",
+      "messagePlaceholder": "Conte um pouco sobre o que você precisa.",
+      "submit": "Enviar mensagem",
+      "sending": "Enviando",
+      "privacyStart": "Ao enviar, você concorda com a",
+      "privacyLink": "política de privacidade",
+      "sentTitle": "Mensagem enviada.",
+      "sentBody": "Você também recebeu uma confirmação no seu e-mail. Respondo em até 24h.",
+      "sendAnother": "Enviar outra mensagem",
+      "errorSend": "Não deu para enviar agora. Tente de novo em instantes.",
+      "errors": {
+        "subject": "Escreva o assunto.",
+        "email": "Confira o e-mail.",
+        "message": "Escreva pelo menos 10 letras."
+      }
+    }
   },
   "Services": {
     "meta": {

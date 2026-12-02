@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { P } from "@/components/ui/typography";
 import { Link } from "@/i18n/navigation";
+import { primaryButton, secondaryButton } from "@/lib/buttons";
 
 export function Hero() {
   const t = useTranslations("Hero");
@@ -83,12 +84,22 @@ export function Hero() {
           isDesktop: "(min-width: 1024px)",
           isMobile: "(max-width: 1023.98px)",
           canHover: "(hover: hover) and (pointer: fine)",
+          reduceMotion: "(prefers-reduced-motion: reduce)",
         },
         (context) => {
-          const { isDesktop, canHover } = context.conditions as {
+          const {
+            isDesktop,
+            canHover: hoverDevice,
+            reduceMotion,
+          } = context.conditions as {
             isDesktop: boolean;
             canHover: boolean;
+            reduceMotion: boolean;
           };
+          // Reduzir movimento: a sequência da rolagem continua (é a pessoa que a
+          // controla), mas sem deslocamentos grandes, paralaxe ou balanço dos adereços
+          const canHover = hoverDevice && !reduceMotion;
+          const travel = reduceMotion ? 0 : 1;
           const cleanups: (() => void)[] = [];
           const on = (
             el: EventTarget | null | undefined,
@@ -132,12 +143,12 @@ export function Hero() {
           // Phase 1: texts + coords exit
           tl.to(
             [fullstackRef.current, coordLeftRef.current],
-            { x: "-90vw", opacity: 0, ease: "none", duration: 0.5 },
+            { x: `${-90 * travel}vw`, opacity: 0, ease: "none", duration: 0.5 },
             0,
           );
           tl.to(
             [engineerRef.current, coordRightRef.current],
-            { x: "90vw", opacity: 0, ease: "none", duration: 0.5 },
+            { x: `${90 * travel}vw`, opacity: 0, ease: "none", duration: 0.5 },
             0,
           );
 
@@ -199,7 +210,7 @@ export function Hero() {
             bioRef.current,
             // autoAlpha also toggles visibility: a hidden bio must not catch
             // taps or keyboard focus
-            { autoAlpha: 0, x: -32 },
+            { autoAlpha: 0, x: -32 * travel },
             { autoAlpha: 1, x: 0, ease: "none", duration: 0.35 },
             0.75,
           );
@@ -216,7 +227,13 @@ export function Hero() {
           // Phase 3: Quem Sou exits — bio rises and fades, profile shrinks and fades
           tl.to(
             bioRef.current,
-            { autoAlpha: 0, y: -40, x: -16, ease: "power2.in", duration: 0.35 },
+            {
+              autoAlpha: 0,
+              y: -40 * travel,
+              x: -16 * travel,
+              ease: "power2.in",
+              duration: 0.35,
+            },
             1.97,
           );
           tl.to(
@@ -271,7 +288,7 @@ export function Hero() {
             enter: () => gsap.core.Tween,
             leave?: () => gsap.core.Tween,
           ) => {
-            if (!el) return;
+            if (!el || reduceMotion) return;
             gsap.set(el, { transformOrigin: origin });
             if (canHover) {
               on(el, "mouseenter", () => enter());
@@ -492,10 +509,12 @@ export function Hero() {
                   priority
                 />
               </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 ref={hatRef}
                 src="/hat.svg"
+                width={591}
+                height={343}
+                unoptimized
                 alt=""
                 aria-hidden="true"
                 data-hero-hat=""
@@ -507,10 +526,12 @@ export function Hero() {
                   height: "auto",
                 }}
               />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 ref={moniculosRef}
                 src="/monoculos.svg"
+                width={187}
+                height={439}
+                unoptimized
                 alt=""
                 aria-hidden="true"
                 className="absolute select-none cursor-pointer"
@@ -521,10 +542,12 @@ export function Hero() {
                   height: "28.57%",
                 }}
               />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 ref={moustacheRef}
                 src="/moustache.svg"
+                width={367}
+                height={92}
+                unoptimized
                 alt=""
                 aria-hidden="true"
                 className="absolute select-none cursor-pointer"
@@ -535,10 +558,12 @@ export function Hero() {
                   height: "auto",
                 }}
               />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 ref={tieRef}
                 src="/tie.svg"
+                width={316}
+                height={200}
+                unoptimized
                 alt=""
                 aria-hidden="true"
                 className="absolute select-none cursor-pointer"
@@ -618,9 +643,9 @@ export function Hero() {
           >
             {t("bio")}
           </P>
-          <div className="flex items-center gap-3 font-mono text-label-xs text-muted-foreground/60 tracking-wide">
+          <div className="flex items-center gap-2 font-mono text-label-xs text-muted-foreground tracking-wide">
             <span>{t("remote")}</span>
-            <span className="w-px h-3 bg-muted-foreground/30" />
+            <span aria-hidden="true">·</span>
             <span>{t("languages")}</span>
           </div>
           <div className="flex flex-wrap gap-1.5 [@media(max-height:560px)]:hidden">
@@ -643,7 +668,7 @@ export function Hero() {
           <div className="flex flex-wrap gap-3">
             <Link
               href={{ pathname: "/", hash: "contact" }}
-              className="flex items-center gap-2.5 bg-foreground rounded-sm px-5 py-2.5 text-label-md font-medium text-background transition-all duration-300 hover:bg-foreground/85"
+              className={primaryButton}
             >
               {t("cta")}
               <MoveRight className="size-4" />
@@ -651,7 +676,7 @@ export function Hero() {
             <a
               href="/cv.pdf"
               download
-              className="flex items-center gap-2.5 border border-border rounded-sm px-5 py-2.5 text-label-md font-medium text-muted-foreground transition-all duration-300 hover:border-foreground hover:text-foreground"
+              className={secondaryButton}
             >
               {t("cvCta")}
               <Download className="size-4" />

@@ -1,10 +1,12 @@
 import { z } from "zod";
 
+// As mensagens são chaves de tradução (Contact.form.errors.*):
+// o mesmo esquema valida no navegador (PT/EN) e na rota /api/contact
 export const contactSchema = z.object({
-  subject: z.string().min(1, "Informe o assunto"),
+  subject: z.string().trim().min(1, "subject"),
   name: z.string().optional().default(""),
-  email: z.string().email("Email inválido"),
-  message: z.string().min(10, "Mensagem deve ter ao menos 10 caracteres"),
+  email: z.email("email"),
+  message: z.string().trim().min(10, "message"),
 });
 
 export type ContactFormValues = z.infer<typeof contactSchema>;

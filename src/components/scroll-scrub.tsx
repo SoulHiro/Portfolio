@@ -27,9 +27,16 @@ export function ScrollScrub({ children }: { children: ReactNode }) {
         {
           isDesktop: "(min-width: 1024px)",
           isMobile: "(max-width: 1023.98px)",
+          reduceMotion: "(prefers-reduced-motion: reduce)",
         },
         (context) => {
-          const { isDesktop } = context.conditions as { isDesktop: boolean };
+          const { isDesktop, reduceMotion } = context.conditions as {
+            isDesktop: boolean;
+            reduceMotion: boolean;
+          };
+          // Reduzir movimento: nada entra animado. O conteúdo já é visível por
+          // padrão, porque só o GSAP esconde os elementos antes de animar.
+          if (reduceMotion) return;
 
           // Generic reveal — used by Contact and any other [data-reveal] elements
           const revealItems = Array.from(

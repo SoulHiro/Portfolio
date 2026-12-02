@@ -59,12 +59,12 @@ function ProjectCard({
 
       <div className="absolute top-4 right-4 flex items-center gap-2">
         {project.status && (
-          <span className="font-mono text-label-xs text-white/50 tracking-widest uppercase bg-black/40 backdrop-blur-sm px-2.5 py-1 border border-white/10">
+          <span className="font-mono text-label-xs text-white/80 tracking-widest uppercase bg-black/50 backdrop-blur-sm px-2.5 py-1 border border-white/15 rounded-sm">
             {project.status}
           </span>
         )}
         {project.caseStudy && (
-          <span className="font-mono text-label-xs text-white/70 tracking-widest uppercase bg-black/50 backdrop-blur-sm px-2.5 py-1 border border-white/15">
+          <span className="font-mono text-label-xs text-white/85 tracking-widest uppercase bg-black/50 backdrop-blur-sm px-2.5 py-1 border border-white/15 rounded-sm">
             Case Study
           </span>
         )}
@@ -87,7 +87,7 @@ function ProjectCard({
             </p>
           )}
         </div>
-        <p className="font-mono text-label-xs text-white/35 tracking-wide">
+        <p className="font-mono text-label-xs text-white/65 tracking-wide">
           {project.technologies.join("  ·  ")}
         </p>
         <div className="flex items-center gap-2.5 pt-0.5">
@@ -96,7 +96,7 @@ function ProjectCard({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-label-sm font-medium text-white border border-white/30 px-3.5 py-1.5 hover:bg-white hover:text-black transition-colors duration-300"
+              className="inline-flex items-center gap-1.5 text-label-sm font-medium press min-h-11 rounded-sm text-white border border-white/30 px-3.5 py-1.5 hover:bg-white hover:text-black"
             >
               {project.caseStudy ? caseStudyLabel : project.name}
               <ArrowUpRight className="size-3.5" />
@@ -107,7 +107,7 @@ function ProjectCard({
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-label-sm text-white/50 border border-white/20 px-3.5 py-1.5 hover:text-white hover:border-white/40 transition-colors duration-300"
+              className="inline-flex items-center gap-1.5 text-label-sm press min-h-11 rounded-sm text-white/75 border border-white/20 px-3.5 py-1.5 hover:text-white hover:border-white/40"
             >
               <GitBranch className="size-3.5" />
               GitHub
@@ -156,7 +156,7 @@ export async function HomeProjects() {
     technologies: ["Next.js", "TypeScript", "Drizzle ORM", "Neon"],
     liveUrl: "https://doutorespalhacos.com/",
     githubRepo: null,
-    image: "/images/doutores-banner.webp",
+    image: "/images/doutores-hero.webp",
     imageAlt: t("doutores.imageAlt"),
     status: "Redesign",
   };
@@ -167,16 +167,22 @@ export async function HomeProjects() {
         data-hp-header=""
         className="flex flex-col items-center mb-12 relative"
       >
-        <img
+        <Image
           src="/hat.svg"
+          width={591}
+          height={343}
+          unoptimized
           alt=""
           aria-hidden="true"
           data-hp-hat=""
           className="w-10 h-auto left-[calc(50%+1.25rem)] mb-2 absolute"
           style={{ top: "0.5rem", rotate: "20deg" }}
         />
-        <img
+        <Image
           src="/cat.svg"
+          width={512}
+          height={268}
+          unoptimized
           alt=""
           aria-hidden="true"
           data-hp-cat=""

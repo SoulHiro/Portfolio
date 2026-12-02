@@ -187,15 +187,6 @@
 
   * {
     @apply border-border outline-ring/50;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  /* The global user-select:none above breaks caret/typing in iOS Safari */
-  input,
-  textarea {
-    user-select: text;
-    -webkit-user-select: text;
   }
 
   img,
@@ -291,6 +282,8 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .float-anim,
+  .float-anim-slow,
   .enter > *,
   .chalk-underline,
   .group:hover .chalk-redraw {

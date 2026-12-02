@@ -45,7 +45,8 @@ export function Experience() {
       mm = media;
 
       // Desktop: cells slide in from their own side and out again at the top
-      media.add("(min-width: 1024px)", () => {
+      // Só anima quando a pessoa não pediu para reduzir movimento
+      media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         rows.forEach((row) => {
           const left = row.querySelector<HTMLElement>("[data-cell='left']");
           const right = row.querySelector<HTMLElement>("[data-cell='right']");
@@ -92,7 +93,7 @@ export function Experience() {
 
       // Mobile: single-column timeline — period then content rise in.
       // No exit fade: tall rows would fade while still being read.
-      media.add("(max-width: 1023.98px)", () => {
+      media.add("(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)", () => {
         rows.forEach((row) => {
           const cells = row.querySelectorAll<HTMLElement>("[data-cell]");
           gsap.fromTo(
@@ -187,7 +188,7 @@ export function Experience() {
                     : "lg:col-start-3 lg:pl-8 lg:justify-start"
                 }`}
               >
-                <span className="font-mono text-label-xs text-muted-foreground/40 tracking-widest">
+                <span className="font-mono text-label-xs text-muted-foreground tracking-widest">
                   {item.period}
                 </span>
               </div>
@@ -211,7 +212,7 @@ export function Experience() {
                   <h3 className="font-display text-h3 italic leading-tight tracking-tight">
                     {item.role}
                   </h3>
-                  <span className="font-mono text-label-xs text-muted-foreground/50 tracking-wide">
+                  <span className="font-mono text-label-xs text-muted-foreground/85 tracking-wide">
                     {item.field}
                   </span>
                   <p className="text-body-sm text-muted-foreground font-light leading-relaxed">

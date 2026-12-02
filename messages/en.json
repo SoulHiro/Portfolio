@@ -13,7 +13,7 @@
   "Hero": {
     "level": "Pleno",
     "bioTitle": "Who I am.",
-    "remote": "Remote friendly",
+    "remote": "Remote work",
     "languages": "PT Native · EN Basic",
     "bio": "Freelance fullstack engineer for 2 years, taking products from zero to production solo, architecture, frontend, infrastructure. Worked across ecommerce and SaaS. I think about what ships and why it should exist.",
     "cta": "Get in touch",
@@ -98,7 +98,28 @@
     "title2": "",
     "description": "Available for PJ frontend and fullstack contracts. Reply within 24h.",
     "whatsappCta": "Chat on WhatsApp",
-    "whatsappMessage": "Hey Victor! I came across your portfolio and would love to chat."
+    "whatsappMessage": "Hey Victor! I came across your portfolio and would love to chat.",
+    "form": {
+      "subject": "Subject",
+      "subjectPlaceholder": "E.g. a job proposal",
+      "email": "Email",
+      "emailPlaceholder": "you@email.com",
+      "message": "Message",
+      "messagePlaceholder": "Tell me a little about what you need.",
+      "submit": "Send message",
+      "sending": "Sending",
+      "privacyStart": "By sending, you agree to the",
+      "privacyLink": "privacy policy",
+      "sentTitle": "Message sent.",
+      "sentBody": "You also got a confirmation by email. I reply within 24h.",
+      "sendAnother": "Send another message",
+      "errorSend": "It couldn't be sent right now. Try again in a moment.",
+      "errors": {
+        "subject": "Write a subject.",
+        "email": "Check the email.",
+        "message": "Write at least 10 characters."
+      }
+    }
   },
   "Services": {
     "meta": {
