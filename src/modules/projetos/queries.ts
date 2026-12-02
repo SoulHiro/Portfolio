@@ -15,9 +15,11 @@ import {
   clientes,
   contatos,
   type Etapa,
+  modelosProjeto,
   projetoEventos,
   projetos,
   projetoTarefas,
+  type TipoProjeto,
 } from "@/db/schema";
 import { EM_ANDAMENTO, NO_AR } from "./constantes";
 import { hojeSP } from "./formatar";
@@ -225,4 +227,16 @@ export async function listarClientesParaSelecao() {
     .select({ id: clientes.id, nome: clientes.nome, empresa: clientes.empresa })
     .from(clientes)
     .orderBy(asc(clientes.nome));
+}
+
+export async function listarModelos() {
+  return db.select().from(modelosProjeto);
+}
+
+export async function cronogramaDoModelo(tipo: TipoProjeto) {
+  const [m] = await db
+    .select({ cronograma: modelosProjeto.cronograma })
+    .from(modelosProjeto)
+    .where(eq(modelosProjeto.tipo, tipo));
+  return m?.cronograma ?? null;
 }

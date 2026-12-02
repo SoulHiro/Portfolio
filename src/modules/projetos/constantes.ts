@@ -229,11 +229,13 @@ export const CRONOGRAMA_PADRAO: Record<
   },
 };
 
+// Prioridade: ajuste do projeto > modelo do tipo (editável no painel) > padrão do código
 export function cronogramaDoProjeto(
   tipo: TipoProjeto,
   proprio: Cronograma | null,
+  modelo?: Cronograma | null,
 ): Record<EtapaComTempo, number> {
-  return { ...CRONOGRAMA_PADRAO[tipo], ...(proprio ?? {}) };
+  return { ...CRONOGRAMA_PADRAO[tipo], ...(modelo ?? {}), ...(proprio ?? {}) };
 }
 
 const DIA_MS = 86_400_000;

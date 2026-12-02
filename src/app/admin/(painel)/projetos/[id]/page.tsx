@@ -18,6 +18,7 @@ import {
 } from "@/modules/projetos/formatar";
 import {
   buscarProjeto,
+  cronogramaDoModelo,
   listarClientesParaSelecao,
 } from "@/modules/projetos/queries";
 import { linkVoltar, titulosecao } from "../../_components/campos";
@@ -55,7 +56,11 @@ export default async function ProjetoPage({ params }: Props) {
     eventos.filter((e) => e.tipo === "etapa").map((e) => e.texto),
     p.etapa,
   );
-  const plano = cronogramaDoProjeto(p.tipo, p.cronogramaDias);
+  const plano = cronogramaDoProjeto(
+    p.tipo,
+    p.cronogramaDias,
+    await cronogramaDoModelo(p.tipo),
+  );
   const reais = tempoPorEtapa(eventos);
   const referencia =
     p.etapa === "pausado" || p.etapa === "cancelado"

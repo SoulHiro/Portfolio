@@ -124,3 +124,14 @@ export type Cliente = typeof clientes.$inferSelect;
 export type Projeto = typeof projetos.$inferSelect;
 export type ProjetoEvento = typeof projetoEventos.$inferSelect;
 export type ProjetoTarefa = typeof projetoTarefas.$inferSelect;
+
+// Modelo de cada tipo de projeto: a checklist e os dias ideais com que um projeto novo nasce.
+// Sem linha para o tipo = usa o padrão do código (CHECKLIST_PADRAO / CRONOGRAMA_PADRAO).
+export const modelosProjeto = pgTable("modelos_projeto", {
+  tipo: tipoProjetoEnum("tipo").primaryKey(),
+  checklist: text("checklist").array().notNull(),
+  cronograma: jsonb("cronograma").$type<Cronograma>().notNull(),
+  atualizadoEm: atualizadoEm(),
+});
+
+export type ModeloProjeto = typeof modelosProjeto.$inferSelect;

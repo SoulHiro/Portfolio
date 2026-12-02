@@ -1,7 +1,13 @@
 import "server-only";
 import { and, asc, eq, inArray, lt } from "drizzle-orm";
 import { db } from "@/db";
-import { clientes, contatos, projetoEventos, projetos } from "@/db/schema";
+import {
+  clientes,
+  contatos,
+  modelosProjeto,
+  projetoEventos,
+  projetos,
+} from "@/db/schema";
 import {
   cronogramaDoProjeto,
   EM_ANDAMENTO,
@@ -66,6 +72,10 @@ export async function montarAvisoDiario(base: string): Promise<ItemAviso[]> {
         )
     : [];
 
+  const modelos = new Map(
+    (await db.select().from(modelosProjeto)).map((m) => [m.tipo, m.cronograma]),
+  );
+
   for (const p of ativos) {
     const url = `${base}/admin/projetos/${p.id}`;
     const quem = `${p.nome} (${p.cliente})`;
@@ -93,7 +103,11 @@ export async function montarAvisoDiario(base: string): Promise<ItemAviso[]> {
         eventos.filter((e) => e.projetoId === p.id),
         agora,
       )[p.etapa] ?? 0;
-    const plano = cronogramaDoProjeto(p.tipo, p.cronogramaDias);
+    const plano = cronogramaDoProjeto(
+      p.tipo,
+      p.cronogramaDias,
+      modelos.get(p.tipo),
+    );
     const ideal = plano[p.etapa as keyof typeof plano];
     if (ideal !== undefined && dias > ideal + 0.5) {
       itens.push({

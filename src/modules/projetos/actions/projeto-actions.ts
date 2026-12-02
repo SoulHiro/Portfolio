@@ -11,6 +11,7 @@ import {
   ETAPAS,
   type Etapa,
   MOEDAS,
+  modelosProjeto,
   notas,
   projetoEventos,
   projetos,
@@ -180,14 +181,20 @@ async function inserirProjeto(
     })
     .returning({ id: projetos.id });
 
-  const checklist = CHECKLIST_PADRAO[d.tipo];
-  await db.insert(projetoTarefas).values(
-    checklist.map((titulo, i) => ({
-      projetoId: projeto.id,
-      titulo,
-      ordem: i,
-    })),
-  );
+  // Checklist do modelo editado no painel; sem modelo, a padrão do código
+  const [modelo] = await db
+    .select({ checklist: modelosProjeto.checklist })
+    .from(modelosProjeto)
+    .where(eq(modelosProjeto.tipo, d.tipo));
+  const checklist = modelo?.checklist ?? CHECKLIST_PADRAO[d.tipo];
+  if (checklist.length)
+    await db.insert(projetoTarefas).values(
+      checklist.map((titulo, i) => ({
+        projetoId: projeto.id,
+        titulo,
+        ordem: i,
+      })),
+    );
   await db.insert(projetoEventos).values({
     projetoId: projeto.id,
     tipo: "etapa",
@@ -761,6 +768,60 @@ export async function salvarCronograma(
       .where(eq(projetos.id, projetoId));
   } catch {
     return { ok: false, error: "Não foi possível salvar o cronograma." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+// ─── Modelos por tipo (checklist + dias ideais) ─────────────────────────────
+
+const modeloSchema = z.object({
+  tipo: z.enum(TIPOS_PROJETO),
+  checklist: z.array(z.string().trim().min(1).max(200)).max(40),
+  cronograma: z.record(
+    z.enum(ETAPAS_COM_TEMPO),
+    z.number().int().min(0).max(365),
+  ),
+});
+
+export async function salvarModelo(
+  input: z.input<typeof modeloSchema>,
+): Promise<ActionResult> {
+  await requireAdmin();
+  const p = modeloSchema.safeParse(input);
+  if (!p.success)
+    return {
+      ok: false,
+      error: "Confira as tarefas (até 40) e os dias (0 a 365).",
+    };
+  try {
+    await db
+      .insert(modelosProjeto)
+      .values({ ...p.data, atualizadoEm: new Date() })
+      .onConflictDoUpdate({
+        target: modelosProjeto.tipo,
+        set: {
+          checklist: p.data.checklist,
+          cronograma: p.data.cronograma,
+          atualizadoEm: new Date(),
+        },
+      });
+  } catch {
+    return { ok: false, error: "Não foi possível salvar o modelo." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+// Volta o tipo para o padrão do código (apaga o modelo salvo)
+export async function restaurarModelo(tipo: string): Promise<ActionResult> {
+  await requireAdmin();
+  const p = z.enum(TIPOS_PROJETO).safeParse(tipo);
+  if (!p.success) return { ok: false, error: "Tipo inválido." };
+  try {
+    await db.delete(modelosProjeto).where(eq(modelosProjeto.tipo, p.data));
+  } catch {
+    return { ok: false, error: "Não foi possível restaurar." };
   }
   revalidarTudo();
   return { ok: true };
