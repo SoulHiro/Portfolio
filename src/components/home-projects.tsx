@@ -143,7 +143,8 @@ export async function HomeProjects() {
       "Better Auth",
     ],
     liveUrl: "https://campo-mind.vercel.app/",
-    githubRepo: "SoulHiro/CampoMind",
+    // Repositório privado: sem botão de GitHub para não levar o visitante a um 404
+    githubRepo: null,
     image: "/images/campomind-banner.webp",
     imageAlt: t("campomind.imageAlt"),
     status: "Beta",
@@ -154,7 +155,7 @@ export async function HomeProjects() {
     description: t("doutores.description"),
     technologies: ["Next.js", "TypeScript", "Drizzle ORM", "Neon"],
     liveUrl: "https://doutorespalhacos.com/",
-    githubRepo: "SoulHiro/DoctorSite",
+    githubRepo: null,
     image: "/images/doutores-banner.webp",
     imageAlt: t("doutores.imageAlt"),
     status: "Redesign",
