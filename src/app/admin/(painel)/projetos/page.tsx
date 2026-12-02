@@ -9,7 +9,7 @@ import {
   listarProjetos,
   resumoProjetos,
 } from "@/modules/projetos/queries";
-import { botaoSecundario, campo } from "../_components/campos";
+import { botaoPrimario, botaoSecundario, campo } from "../_components/campos";
 import { EtapaBadge, PrazoTexto } from "../_components/etapa-badge";
 
 export const metadata = { title: "Projetos" };
@@ -56,8 +56,8 @@ export default async function ProjetosPage({ searchParams }: Props) {
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-display text-h2 tracking-tight">Projetos</h1>
-        <Link href="/admin/clientes" className={botaoSecundario}>
-          Novo projeto a partir de um cliente
+        <Link href="/admin/projetos/novo" className={botaoPrimario}>
+          Novo projeto
         </Link>
       </div>
 
@@ -157,6 +157,7 @@ export default async function ProjetosPage({ searchParams }: Props) {
               clienteEmpresa,
               tarefasTotal,
               tarefasFeitas,
+              proximaTarefa,
             }) => {
               const prazo = infoPrazo(p.prazo);
               const mostrarPrazo =
@@ -182,6 +183,14 @@ export default async function ProjetosPage({ searchParams }: Props) {
                           : clienteNome}{" "}
                         · {TIPO_LABEL[p.tipo]}
                       </span>
+                      {/* O que fazer agora, sem abrir o projeto */}
+                      {proximaTarefa &&
+                      p.etapa !== "cancelado" &&
+                      p.etapa !== "manutencao" ? (
+                        <span className="mt-1 truncate font-mono text-label-xs text-muted-foreground">
+                          próximo: {proximaTarefa}
+                        </span>
+                      ) : null}
                     </div>
                     <span className="text-body-sm">
                       {mostrarPrazo ? (

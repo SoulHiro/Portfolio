@@ -3,6 +3,8 @@ import {
   destinosPermitidos,
   etapasPuladas,
   etapasVisitadas,
+  previsaoEntrega,
+  tempoPorEtapa,
 } from "./constantes";
 import { infoPrazo, textoParaCentavos } from "./formatar";
 
@@ -108,5 +110,75 @@ describe("infoPrazo", () => {
     });
     expect(infoPrazo("2026-12-20", "2026-12-03")).toMatchObject({ tom: "ok" });
     expect(infoPrazo(null)).toBeNull();
+  });
+});
+
+describe("tempoPorEtapa e previsaoEntrega", () => {
+  const d = (s: string) => new Date(`${s}T12:00:00Z`);
+  const eventos = [
+    {
+      tipo: "etapa",
+      texto: "Projeto criado em Proposta",
+      criadoEm: d("2026-11-01"),
+    },
+    {
+      tipo: "etapa",
+      texto: "Proposta → Design (pulou Briefing)",
+      criadoEm: d("2026-11-04"),
+    },
+    { tipo: "nota", texto: "qualquer coisa", criadoEm: d("2026-11-05") },
+    {
+      tipo: "etapa",
+      texto: "Design → Desenvolvimento",
+      criadoEm: d("2026-11-10"),
+    },
+  ];
+
+  it("soma os dias de cada etapa e conta a atual até agora", () => {
+    const t = tempoPorEtapa(eventos, d("2026-11-15"));
+    expect(t.proposta).toBe(3);
+    expect(t.design).toBe(6);
+    expect(t.desenvolvimento).toBe(5);
+    expect(t.briefing).toBeUndefined();
+  });
+
+  it("voltar de etapa soma os períodos", () => {
+    const t = tempoPorEtapa(
+      [
+        ...eventos,
+        {
+          tipo: "etapa",
+          texto: "Desenvolvimento → Design",
+          criadoEm: d("2026-11-12"),
+        },
+        {
+          tipo: "etapa",
+          texto: "Design → Desenvolvimento",
+          criadoEm: d("2026-11-13"),
+        },
+      ],
+      d("2026-11-15"),
+    );
+    expect(t.design).toBe(7);
+    expect(t.desenvolvimento).toBe(4);
+  });
+
+  it("previsão: o que falta da etapa atual + as próximas", () => {
+    const plano = {
+      proposta: 7,
+      briefing: 5,
+      design: 7,
+      desenvolvimento: 14,
+      revisao: 5,
+    };
+    const p = previsaoEntrega(
+      "desenvolvimento",
+      plano,
+      4,
+      ["proposta", "design", "desenvolvimento"],
+      d("2026-11-15"),
+    );
+    // 10 dias restantes de desenvolvimento + 5 de revisão
+    expect(p?.toISOString().slice(0, 10)).toBe("2026-11-30");
   });
 });

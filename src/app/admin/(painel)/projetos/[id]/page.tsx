@@ -3,19 +3,31 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatarData } from "@/modules/contatos/formatar";
 import { excluirProjeto } from "@/modules/projetos/actions/projeto-actions";
-import { etapasVisitadas, TIPO_LABEL } from "@/modules/projetos/constantes";
+import {
+  cronogramaDoProjeto,
+  ETAPAS_COM_TEMPO,
+  etapasVisitadas,
+  previsaoEntrega,
+  TIPO_LABEL,
+  tempoPorEtapa,
+} from "@/modules/projetos/constantes";
 import {
   formatarDia,
   formatarDinheiro,
   infoPrazo,
 } from "@/modules/projetos/formatar";
-import { buscarProjeto } from "@/modules/projetos/queries";
+import {
+  buscarProjeto,
+  listarClientesParaSelecao,
+} from "@/modules/projetos/queries";
 import { linkVoltar, titulosecao } from "../../_components/campos";
 import { EtapaBadge, PrazoTexto } from "../../_components/etapa-badge";
 import { ExcluirComConfirmacao } from "../../_components/excluir-com-confirmacao";
 import { Checklist } from "./_components/checklist";
+import { Cronograma, type LinhaCronograma } from "./_components/cronograma";
 import { FormDadosProjeto } from "./_components/form-dados-projeto";
 import { FormEvento } from "./_components/form-evento";
+import { ItemNota } from "./_components/item-nota";
 import { TrilhoEtapas } from "./_components/trilho-etapas";
 
 type Props = { params: Promise<{ id: string }> };
@@ -31,9 +43,45 @@ export async function generateMetadata({ params }: Props) {
 export default async function ProjetoPage({ params }: Props) {
   const { id } = await params;
   if (!UUID.test(id)) notFound();
-  const dados = await buscarProjeto(id);
+  const [dados, clientes] = await Promise.all([
+    buscarProjeto(id),
+    listarClientesParaSelecao(),
+  ]);
   if (!dados) notFound();
   const { projeto: p, cliente, eventos, tarefas } = dados;
+
+  // Cronograma: dias ideais (padrão do tipo ou ajustados) x dias reais da linha do tempo
+  const visitadas = etapasVisitadas(
+    eventos.filter((e) => e.tipo === "etapa").map((e) => e.texto),
+    p.etapa,
+  );
+  const plano = cronogramaDoProjeto(p.tipo, p.cronogramaDias);
+  const reais = tempoPorEtapa(eventos);
+  const referencia =
+    p.etapa === "pausado" || p.etapa === "cancelado"
+      ? (p.ultimaEtapaAtiva ?? "proposta")
+      : p.etapa;
+  const iRef = (ETAPAS_COM_TEMPO as readonly string[]).indexOf(referencia);
+  const noAr = p.etapa === "publicado" || p.etapa === "manutencao";
+  const linhasCronograma: LinhaCronograma[] = ETAPAS_COM_TEMPO.map((e, i) => {
+    const chegou = noAr || (iRef !== -1 && i <= iRef);
+    return {
+      etapa: e,
+      ideal: plano[e],
+      real: chegou && reais[e] !== undefined ? reais[e] : null,
+      atual: e === p.etapa,
+      pulada: chegou && !visitadas.includes(e) && e !== referencia,
+    };
+  });
+  const previsao =
+    !noAr && p.etapa !== "cancelado"
+      ? previsaoEntrega(referencia, plano, reais[referencia] ?? 0, visitadas)
+      : null;
+  const previsaoIso = previsao
+    ? new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Sao_Paulo",
+      }).format(previsao)
+    : null;
 
   const links = [
     { href: p.urlProducao, label: "Site no ar" },
@@ -135,10 +183,7 @@ export default async function ProjetoPage({ params }: Props) {
           projetoId={p.id}
           etapa={p.etapa}
           ultimaEtapaAtiva={p.ultimaEtapaAtiva}
-          visitadas={etapasVisitadas(
-            eventos.filter((e) => e.tipo === "etapa").map((e) => e.texto),
-            p.etapa,
-          )}
+          visitadas={visitadas}
         />
       </section>
 
@@ -159,35 +204,59 @@ export default async function ProjetoPage({ params }: Props) {
             </h2>
             <FormEvento projetoId={p.id} />
             <ol className="flex flex-col">
-              {eventos.map((e) => (
-                <li
-                  key={e.id}
-                  className="flex flex-col gap-1 border-b border-border/60 py-4 first:border-t"
-                >
-                  <span className="font-mono text-label-xs text-muted-foreground">
-                    {formatarData(e.criadoEm)}
-                    {e.tipo === "etapa" ? " · etapa" : ""}
-                  </span>
-                  <p
-                    className={
-                      e.tipo === "etapa"
-                        ? "text-body-sm text-muted-foreground"
-                        : "whitespace-pre-wrap text-body-md text-pretty"
-                    }
+              {eventos.map((e) =>
+                e.tipo === "nota" ? (
+                  <ItemNota
+                    key={e.id}
+                    projetoId={p.id}
+                    id={e.id}
+                    texto={e.texto}
+                    quando={formatarData(e.criadoEm)}
+                  />
+                ) : (
+                  <li
+                    key={e.id}
+                    className="flex flex-col gap-1 border-b border-border/60 py-4 first:border-t"
                   >
-                    {e.texto}
-                  </p>
-                </li>
-              ))}
+                    <span className="font-mono text-label-xs text-muted-foreground">
+                      {formatarData(e.criadoEm)}
+                      {e.tipo === "etapa" ? " · etapa" : ""}
+                    </span>
+                    <p
+                      className={
+                        e.tipo === "etapa"
+                          ? "text-body-sm text-muted-foreground"
+                          : "whitespace-pre-wrap text-body-md text-pretty"
+                      }
+                    >
+                      {e.texto}
+                    </p>
+                  </li>
+                ),
+              )}
             </ol>
           </section>
         </div>
 
         <div className="flex flex-col gap-10">
           {/* A chave remonta o formulário quando a etapa preenche datas sozinha */}
+          <Cronograma
+            key={JSON.stringify(p.cronogramaDias)}
+            projetoId={p.id}
+            linhas={linhasCronograma}
+            personalizado={Boolean(
+              p.cronogramaDias && Object.keys(p.cronogramaDias).length,
+            )}
+            previsao={previsaoIso ? formatarDia(previsaoIso) : null}
+            prazo={p.prazo ? formatarDia(p.prazo) : null}
+            estouraPrazo={Boolean(
+              p.prazo && previsaoIso && previsaoIso > p.prazo,
+            )}
+          />
           <FormDadosProjeto
-            key={`${p.etapa}-${p.iniciadoEm}-${p.entregueEm}`}
+            key={`${p.etapa}-${p.iniciadoEm}-${p.entregueEm}-${p.clienteId}`}
             projeto={p}
+            clientes={clientes}
           />
           <ExcluirComConfirmacao
             rotuloBotao="Excluir projeto"

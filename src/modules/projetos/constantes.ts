@@ -174,3 +174,130 @@ export function etapasVisitadas(
   }
   return [...vistas];
 }
+
+// ─── Cronograma por etapa (uso pessoal) ────────────────────────────────────
+// Etapas que têm duração: as que vêm antes de o projeto ir ao ar
+export const ETAPAS_COM_TEMPO = [
+  "proposta",
+  "briefing",
+  "design",
+  "desenvolvimento",
+  "revisao",
+] as const;
+export type EtapaComTempo = (typeof ETAPAS_COM_TEMPO)[number];
+export type Cronograma = Partial<Record<EtapaComTempo, number>>;
+
+// Dias ideais de cada etapa por tipo de projeto (ponto de partida; ajustável por projeto)
+export const CRONOGRAMA_PADRAO: Record<
+  TipoProjeto,
+  Record<EtapaComTempo, number>
+> = {
+  site: {
+    proposta: 7,
+    briefing: 5,
+    design: 7,
+    desenvolvimento: 14,
+    revisao: 5,
+  },
+  loja: {
+    proposta: 7,
+    briefing: 7,
+    design: 10,
+    desenvolvimento: 21,
+    revisao: 7,
+  },
+  sistema: {
+    proposta: 7,
+    briefing: 7,
+    design: 10,
+    desenvolvimento: 30,
+    revisao: 7,
+  },
+  automacao: {
+    proposta: 5,
+    briefing: 3,
+    design: 2,
+    desenvolvimento: 10,
+    revisao: 3,
+  },
+  outro: {
+    proposta: 7,
+    briefing: 3,
+    design: 3,
+    desenvolvimento: 10,
+    revisao: 3,
+  },
+};
+
+export function cronogramaDoProjeto(
+  tipo: TipoProjeto,
+  proprio: Cronograma | null,
+): Record<EtapaComTempo, number> {
+  return { ...CRONOGRAMA_PADRAO[tipo], ...(proprio ?? {}) };
+}
+
+const DIA_MS = 86_400_000;
+
+// Quantos dias o projeto passou em cada etapa, pela linha do tempo.
+// Cada evento "A → B" marca a entrada em B; a etapa atual conta até agora.
+export function tempoPorEtapa(
+  eventos: { tipo: string; texto: string; criadoEm: Date }[],
+  agora = new Date(),
+): Partial<Record<Etapa, number>> {
+  const porNome = new Map(
+    Object.entries(ETAPA_LABEL).map(([e, nome]) => [nome, e as Etapa]),
+  );
+  const marcos = eventos
+    .filter((e) => e.tipo === "etapa")
+    .map((e) => {
+      const destino = e.texto.includes("→")
+        ? e.texto.split("→")[1]?.split("(")[0]?.trim()
+        : e.texto.replace("Projeto criado em", "").trim();
+      return {
+        etapa: destino ? porNome.get(destino) : undefined,
+        em: e.criadoEm.getTime(),
+      };
+    })
+    .filter((m): m is { etapa: Etapa; em: number } => Boolean(m.etapa))
+    .sort((a, b) => a.em - b.em);
+
+  const dias: Partial<Record<Etapa, number>> = {};
+  marcos.forEach((m, i) => {
+    const fim = marcos[i + 1]?.em ?? agora.getTime();
+    dias[m.etapa] = (dias[m.etapa] ?? 0) + (fim - m.em) / DIA_MS;
+  });
+  return dias;
+}
+
+// Quando a etapa atual começou (para "está há X dias em Design")
+export function inicioEtapaAtual(
+  eventos: { tipo: string; criadoEm: Date }[],
+): Date | null {
+  const etapas = eventos.filter((e) => e.tipo === "etapa");
+  if (etapas.length === 0) return null;
+  return etapas.reduce((a, b) => (a.criadoEm > b.criadoEm ? a : b)).criadoEm;
+}
+
+// Previsão de entrega pelo ritmo ideal: o que falta da etapa atual + as etapas seguintes
+export function previsaoEntrega(
+  etapa: Etapa,
+  plano: Record<EtapaComTempo, number>,
+  diasNaAtual: number,
+  visitadas: Etapa[],
+  hoje = new Date(),
+): Date | null {
+  const i = (ETAPAS_COM_TEMPO as readonly string[]).indexOf(etapa);
+  if (i === -1) return null;
+  let restante = Math.max(0, plano[ETAPAS_COM_TEMPO[i]] - diasNaAtual);
+  for (const e of ETAPAS_COM_TEMPO.slice(i + 1)) {
+    // Opcional já pulada não conta; as seguintes contam o ideal
+    if (
+      ETAPAS_OPCIONAIS.includes(e) &&
+      !visitadas.includes(e) &&
+      plano[e] === 0
+    )
+      continue;
+    restante += plano[e];
+  }
+  return new Date(hoje.getTime() + Math.ceil(restante) * DIA_MS);
+}

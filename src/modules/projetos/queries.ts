@@ -57,6 +57,10 @@ export async function listarProjetos(aba: AbaProjeto, busca?: string) {
         )
       : undefined,
   ].filter(Boolean);
+  // Primeira tarefa da checklist ainda não feita: "o que fazer agora" sem abrir o projeto
+  const proximaTarefa = sql<
+    string | null
+  >`(select titulo from projeto_tarefas pt where pt.projeto_id = "projetos"."id" and not pt.feita order by pt.ordem, pt.criado_em limit 1)`;
 
   const linhas = await db
     .select({
@@ -65,6 +69,7 @@ export async function listarProjetos(aba: AbaProjeto, busca?: string) {
       clienteEmpresa: clientes.empresa,
       tarefasTotal,
       tarefasFeitas,
+      proximaTarefa,
     })
     .from(projetos)
     .innerJoin(clientes, eq(clientes.id, projetos.clienteId))

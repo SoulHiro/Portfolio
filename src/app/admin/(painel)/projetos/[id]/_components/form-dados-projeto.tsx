@@ -43,6 +43,7 @@ const LINKS = [
 type DadosEditaveis = Pick<
   Projeto,
   | "id"
+  | "clienteId"
   | "nome"
   | "tipo"
   | "moeda"
@@ -58,10 +59,23 @@ type DadosEditaveis = Pick<
   | "urlNotion"
 >;
 
-export function FormDadosProjeto({ projeto: p }: { projeto: DadosEditaveis }) {
+interface OpcaoCliente {
+  id: string;
+  nome: string;
+  empresa: string | null;
+}
+
+export function FormDadosProjeto({
+  projeto: p,
+  clientes,
+}: {
+  projeto: DadosEditaveis;
+  clientes: OpcaoCliente[];
+}) {
   async function salvar(form: FormData) {
     const v = (n: string) => String(form.get(n) ?? "");
     return atualizarProjeto(p.id, {
+      clienteId: v("clienteId"),
       nome: v("nome"),
       tipo: v("tipo") as DadosEditaveis["tipo"],
       moeda: v("moeda") as DadosEditaveis["moeda"],
@@ -101,6 +115,23 @@ export function FormDadosProjeto({ projeto: p }: { projeto: DadosEditaveis }) {
               defaultValue={p.nome}
               className={campo}
             />
+          </div>
+          <div className="flex flex-col gap-2 sm:col-span-2">
+            <label htmlFor="clienteId" className={rotulo}>
+              Cliente
+            </label>
+            <select
+              id="clienteId"
+              name="clienteId"
+              defaultValue={p.clienteId}
+              className={campo}
+            >
+              {clientes.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.empresa ? `${c.nome} · ${c.empresa}` : c.nome}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="tipo" className={rotulo}>

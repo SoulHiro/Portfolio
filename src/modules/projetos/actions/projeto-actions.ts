@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, max } from "drizzle-orm";
+import { and, asc, eq, max } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -21,8 +21,10 @@ import { requireAdmin } from "@/lib/auth";
 import { STATUS_LABEL } from "@/modules/contatos/labels";
 import {
   CHECKLIST_PADRAO,
+  type Cronograma,
   destinosPermitidos,
   ETAPA_LABEL,
+  ETAPAS_COM_TEMPO,
   etapasPuladas,
 } from "@/modules/projetos/constantes";
 import { hojeSP, textoParaCentavos } from "@/modules/projetos/formatar";
@@ -296,6 +298,7 @@ async function mudarStatusContato(
 }
 
 const dadosProjetoSchema = z.object({
+  clienteId: uuid,
   nome: z.string().trim().min(1, "Dê um nome ao projeto.").max(120),
   tipo: z.enum(TIPOS_PROJETO),
   moeda: z.enum(MOEDAS),
@@ -327,6 +330,13 @@ export async function atualizarProjeto(
   }
   const { valor, mensalidade, ...resto } = p.data;
   try {
+    const [antes] = await db
+      .select({ clienteId: projetos.clienteId, clienteNome: clientes.nome })
+      .from(projetos)
+      .innerJoin(clientes, eq(clientes.id, projetos.clienteId))
+      .where(eq(projetos.id, id));
+    if (!antes) return { ok: false, error: "Projeto não encontrado." };
+
     await db
       .update(projetos)
       .set({
@@ -336,6 +346,19 @@ export async function atualizarProjeto(
         atualizadoEm: new Date(),
       })
       .where(eq(projetos.id, id));
+
+    // Trocar de cliente fica registrado: é raro e muda o histórico do projeto
+    if (antes.clienteId !== p.data.clienteId) {
+      const [novo] = await db
+        .select({ nome: clientes.nome })
+        .from(clientes)
+        .where(eq(clientes.id, p.data.clienteId));
+      await db.insert(projetoEventos).values({
+        projetoId: id,
+        tipo: "nota",
+        texto: `Cliente trocado: ${antes.clienteNome} → ${novo?.nome ?? "?"}`,
+      });
+    }
   } catch {
     return { ok: false, error: "Não foi possível salvar." };
   }
@@ -578,6 +601,166 @@ export async function excluirTarefa(
       );
   } catch {
     return { ok: false, error: "Não foi possível excluir." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+export async function renomearTarefa(
+  projetoId: string,
+  tarefaId: string,
+  titulo: string,
+): Promise<ActionResult> {
+  await requireAdmin();
+  const p = z
+    .object({
+      projetoId: uuid,
+      tarefaId: uuid,
+      titulo: z.string().trim().min(1).max(200),
+    })
+    .safeParse({ projetoId, tarefaId, titulo });
+  if (!p.success) return { ok: false, error: "Escreva a tarefa." };
+  try {
+    await db
+      .update(projetoTarefas)
+      .set({ titulo: p.data.titulo })
+      .where(
+        and(
+          eq(projetoTarefas.id, p.data.tarefaId),
+          eq(projetoTarefas.projetoId, p.data.projetoId),
+        ),
+      );
+  } catch {
+    return { ok: false, error: "Não foi possível renomear." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+// Sobe ou desce uma tarefa trocando a ordem com a vizinha
+export async function moverTarefa(
+  projetoId: string,
+  tarefaId: string,
+  direcao: "cima" | "baixo",
+): Promise<ActionResult> {
+  await requireAdmin();
+  if (!uuid.safeParse(projetoId).success || !uuid.safeParse(tarefaId).success) {
+    return { ok: false, error: "Tarefa inválida." };
+  }
+  try {
+    const lista = await db
+      .select({ id: projetoTarefas.id, ordem: projetoTarefas.ordem })
+      .from(projetoTarefas)
+      .where(eq(projetoTarefas.projetoId, projetoId))
+      .orderBy(asc(projetoTarefas.ordem), asc(projetoTarefas.criadoEm));
+    const i = lista.findIndex((t) => t.id === tarefaId);
+    const j = direcao === "cima" ? i - 1 : i + 1;
+    if (i === -1 || j < 0 || j >= lista.length) return { ok: true };
+    // Renumera tudo em sequência: evita empate de ordem entre tarefas antigas
+    const nova = [...lista];
+    [nova[i], nova[j]] = [nova[j], nova[i]];
+    for (const [k, t] of nova.entries()) {
+      if (t.ordem !== k) {
+        await db
+          .update(projetoTarefas)
+          .set({ ordem: k })
+          .where(eq(projetoTarefas.id, t.id));
+      }
+    }
+  } catch {
+    return { ok: false, error: "Não foi possível mover." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+// ─── Notas da linha do tempo ───────────────────────────────────────────────
+// Só notas: mudanças de etapa são o histórico e não se editam
+
+export async function editarEvento(
+  projetoId: string,
+  eventoId: string,
+  textoNovo: string,
+): Promise<ActionResult> {
+  await requireAdmin();
+  const p = z
+    .object({
+      projetoId: uuid,
+      eventoId: uuid,
+      texto: z.string().trim().min(1).max(4000),
+    })
+    .safeParse({ projetoId, eventoId, texto: textoNovo });
+  if (!p.success) return { ok: false, error: "A nota não pode ficar vazia." };
+  try {
+    await db
+      .update(projetoEventos)
+      .set({ texto: p.data.texto })
+      .where(
+        and(
+          eq(projetoEventos.id, p.data.eventoId),
+          eq(projetoEventos.projetoId, p.data.projetoId),
+          eq(projetoEventos.tipo, "nota"),
+        ),
+      );
+  } catch {
+    return { ok: false, error: "Não foi possível salvar." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+export async function excluirEvento(
+  projetoId: string,
+  eventoId: string,
+): Promise<ActionResult> {
+  await requireAdmin();
+  if (!uuid.safeParse(projetoId).success || !uuid.safeParse(eventoId).success) {
+    return { ok: false, error: "Nota inválida." };
+  }
+  try {
+    await db
+      .delete(projetoEventos)
+      .where(
+        and(
+          eq(projetoEventos.id, eventoId),
+          eq(projetoEventos.projetoId, projetoId),
+          eq(projetoEventos.tipo, "nota"),
+        ),
+      );
+  } catch {
+    return { ok: false, error: "Não foi possível excluir." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+// ─── Cronograma ─────────────────────────────────────────────────────────────
+
+const diasSchema = z.coerce.number().int().min(0).max(365);
+
+export async function salvarCronograma(
+  projetoId: string,
+  dias: Record<string, string>,
+): Promise<ActionResult> {
+  await requireAdmin();
+  if (!uuid.safeParse(projetoId).success)
+    return { ok: false, error: "Projeto inválido." };
+  const cronograma: Cronograma = {};
+  for (const etapa of ETAPAS_COM_TEMPO) {
+    const v = dias[etapa];
+    if (v === undefined || v === "") continue;
+    const n = diasSchema.safeParse(v);
+    if (!n.success)
+      return { ok: false, error: "Use dias inteiros de 0 a 365." };
+    cronograma[etapa] = n.data;
+  }
+  try {
+    await db
+      .update(projetos)
+      .set({ cronogramaDias: cronograma, atualizadoEm: new Date() })
+      .where(eq(projetos.id, projetoId));
+  } catch {
+    return { ok: false, error: "Não foi possível salvar o cronograma." };
   }
   revalidarTudo();
   return { ok: true };

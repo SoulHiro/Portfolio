@@ -3,13 +3,19 @@ import {
   date,
   index,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   text,
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
-import { ETAPAS, MOEDAS, TIPOS_PROJETO } from "@/modules/projetos/constantes";
+import {
+  type Cronograma,
+  ETAPAS,
+  MOEDAS,
+  TIPOS_PROJETO,
+} from "@/modules/projetos/constantes";
 import { contatos } from "./contatos";
 
 export { ETAPAS, MOEDAS, TIPOS_PROJETO };
@@ -57,6 +63,8 @@ export const projetos = pgTable(
     etapa: etapaEnum("etapa").notNull().default("proposta"),
     // Etapa em que estava antes de pausar/cancelar: é de onde o projeto retoma
     ultimaEtapaAtiva: etapaEnum("ultima_etapa_ativa"),
+    // Dias ideais por etapa definidos neste projeto (vazio = padrão do tipo)
+    cronogramaDias: jsonb("cronograma_dias").$type<Cronograma>(),
     // Dinheiro sempre em centavos: soma e compara sem erro de arredondamento
     valorCentavos: integer("valor_centavos"),
     mensalidadeCentavos: integer("mensalidade_centavos"),
