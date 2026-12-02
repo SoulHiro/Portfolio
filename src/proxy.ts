@@ -4,5 +4,6 @@ import { routing } from "@/i18n/routing";
 export default createMiddleware(routing);
 
 export const config = {
-  matcher: ["/((?!_next|_vercel|z-admin|api|.*\\..*).*)"],
+  // O /admin (painel) fica fora das rotas por idioma
+  matcher: ["/((?!_next|_vercel|admin|api|.*\\..*).*)"],
 };

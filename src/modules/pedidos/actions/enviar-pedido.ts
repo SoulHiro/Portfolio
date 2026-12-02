@@ -2,12 +2,11 @@
 
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
-import { Resend } from "resend";
-import { PedidoNotification } from "@/emails/pedido-notification";
-import { type PedidoInput, pedidoSchema } from "@/modules/pedidos/schemas/pedido";
-
-const FROM = "Victor M. Santos <contato@victormts.dev>";
-const TO = "contato@victormts.dev";
+import { registrarContato } from "@/modules/contatos/registrar-contato";
+import {
+  type PedidoInput,
+  pedidoSchema,
+} from "@/modules/pedidos/schemas/pedido";
 
 export type EnviarPedidoResult =
   | { ok: true }
@@ -58,12 +57,16 @@ export async function enviarPedido(
 
   const data = parsed.data;
   // O aviso para o Victor sai sempre em português, venha o pedido de qual idioma vier
-  const t = await getTranslations({ locale: "pt-br", namespace: "Services.order" });
+  const t = await getTranslations({
+    locale: "pt-br",
+    namespace: "Services.order",
+  });
   // O orçamento, ao contrário, segue a moeda que a pessoa viu: R$ no PT, US$ no EN
   const locale = input.locale === "en" ? "en" : "pt-br";
   const tMoeda = await getTranslations({ locale, namespace: "Services.order" });
 
-  const kinds = data.kinds.map((k) => t(`kinds.${k}`)).join(", ");
+  const kindLabels = data.kinds.map((k) => t(`kinds.${k}`));
+  const kinds = kindLabels.join(", ");
   const budget =
     data.budget === "exact"
       ? `${tMoeda("currency")} ${data.exactBudget}`
@@ -73,27 +76,25 @@ export async function enviarPedido(
       ? data.deadlineDate.split("-").reverse().join("/")
       : t(`deadlines.${data.deadline}`);
 
-  try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const { error } = await resend.emails.send({
-      from: FROM,
-      to: TO,
-      ...(data.email ? { replyTo: data.email } : {}),
-      subject: `[Pedido] ${kinds} — ${data.name}`,
-      react: PedidoNotification({
-        name: data.name,
-        whatsapp: normalizeWhatsapp(data.whatsapp),
-        email: data.email,
-        kinds,
-        budget,
-        deadline,
-        about: data.about,
-        locale: input.locale,
-      }),
-    });
-    if (error) return { ok: false, error: "send" };
-    return { ok: true };
-  } catch {
-    return { ok: false, error: "send" };
-  }
+  // Etiquetas automáticas: tipos de projeto, faixa de orçamento e prazo
+  const etiquetas = [...kindLabels, budget, deadline];
+
+  const { salvo, avisado } = await registrarContato({
+    nome: data.name,
+    email: data.email || null,
+    whatsapp: normalizeWhatsapp(data.whatsapp),
+    origem: "servicos",
+    etiquetas,
+    mensagem: data.about,
+    detalhes: {
+      tipos: kinds,
+      orcamento: budget,
+      prazo: deadline,
+      idioma: locale === "en" ? "inglês" : "português",
+    },
+  });
+
+  // Só dá erro se os dois falharem: salvo no banco OU avisado por e-mail já basta
+  if (!salvo && !avisado) return { ok: false, error: "send" };
+  return { ok: true };
 }

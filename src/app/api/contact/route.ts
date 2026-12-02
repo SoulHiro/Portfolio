@@ -1,11 +1,10 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { ContactConfirmation } from "@/emails/contact-confirmation";
-import { ContactNotification } from "@/emails/contact-notification";
 import { contactSchema } from "@/lib/schemas/contact";
+import { registrarContato } from "@/modules/contatos/registrar-contato";
 
 const FROM = "Victor M. Santos <contato@victormts.dev>";
-const TO = "contato@victormts.dev";
 
 // ─── In-memory rate limit (per function instance — best-effort in serverless) ──
 const ipStore = new Map<string, { count: number; resetAt: number }>();
@@ -89,22 +88,32 @@ export async function POST(request: NextRequest) {
 
     // Criado só na hora de enviar: no carregamento do arquivo, um build sem a
     // variável RESEND_API_KEY quebraria ao analisar a rota
+    // Guarda no painel e avisa no e-mail (o assunto vira etiqueta)
+    const { salvo, avisado } = await registrarContato({
+      nome: name || email,
+      email,
+      origem: "contato",
+      etiquetas: [subject],
+      mensagem: message,
+      detalhes: { assunto: subject },
+    });
+    if (!salvo && !avisado) {
+      return NextResponse.json(
+        { error: "Erro ao enviar mensagem" },
+        { status: 500 },
+      );
+    }
+
+    // Confirmação para quem escreveu; se falhar, a mensagem já está guardada
     const resend = new Resend(process.env.RESEND_API_KEY);
-    await Promise.all([
-      resend.emails.send({
-        from: FROM,
-        to: TO,
-        replyTo: email,
-        subject: `[Contato] ${subject} — ${name}`,
-        react: ContactNotification({ name, email, subject, message }),
-      }),
-      resend.emails.send({
+    await resend.emails
+      .send({
         from: FROM,
         to: email,
-        subject: `Mensagem recebida, ${name}!`,
+        subject: `Mensagem recebida, ${name || "olá"}!`,
         react: ContactConfirmation({ name, subject }),
-      }),
-    ]);
+      })
+      .catch((err) => console.error("[contato] falha na confirmação", err));
 
     return NextResponse.json({ success: true });
   } catch {
