@@ -1,4 +1,4 @@
-import { ArrowUpRight, MoveRight } from "lucide-react";
+import { MoveRight } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { H2 } from "@/components/ui/typography";
@@ -25,26 +25,29 @@ export async function ServicesCase() {
         <div className="flex flex-col gap-6 md:col-span-5">
           <H2>
             {t("title")}{" "}
-            <span className="italic text-muted-foreground">{t("titleHighlight")}</span>
+            <span className="italic text-muted-foreground">
+              {t("titleHighlight")}
+            </span>
           </H2>
           <p className="max-w-md text-body-md text-muted-foreground text-pretty">
             {t("body")}
           </p>
-          <a
-            href="https://doutorespalhacos.com/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/projetos/doutores-palhacos"
             className={`${secondaryButton} self-start`}
           >
             {t("cta")}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
+            <MoveRight className="size-4" aria-hidden="true" />
+          </Link>
           <Link
             href={{ pathname: "/", hash: "work" }}
             className="group/link inline-flex w-fit items-center gap-2 text-label-md text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
           >
             {t("others")}
-            <MoveRight className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5" aria-hidden="true" />
+            <MoveRight
+              className="size-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </div>

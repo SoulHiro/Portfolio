@@ -10,6 +10,7 @@ export const revalidate = 3600;
 const PAGES = [
   { href: "/", priority: 1 },
   { href: "/servicos", priority: 0.9 },
+  { href: "/projetos/doutores-palhacos", priority: 0.8 },
   { href: "/privacidade", priority: 0.2 },
 ] as const;
 

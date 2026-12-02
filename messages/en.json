@@ -130,7 +130,8 @@
       "description": "Institutional website for a hospital clown NGO",
       "imageAlt": "Doutores Palhaços — hospital clown NGO website"
     },
-    "caseStudy": "Case Study"
+    "caseStudy": "Case study",
+    "live": "Live site"
   },
   "Contact": {
     "title1": "Let's",
@@ -251,7 +252,7 @@
       "title": "The website for",
       "titleHighlight": "Doutores Palhaços.",
       "body": "Website for a non-profit of clowns who visit hospitals, rebuilt from scratch: a gallery per town, a supporters page, donations by QR code and the organisation's own email. I maintain it every month.",
-      "cta": "See the live site",
+      "cta": "Read the case study",
       "alt": "Clowns from Doutores Palhaços visiting a child in hospital",
       "others": "More work in the portfolio"
     },
@@ -407,5 +408,159 @@
         "p": "You can ask to see, correct or delete your data at any time by writing to contato@victormts.dev, as Brazil's LGPD (Law 13,709/2018) provides."
       }
     ]
+  },
+  "CaseDoutores": {
+    "meta": {
+      "title": "Doutores Palhaços: case study",
+      "description": "How I rebuilt the Doutores Palhaços non-profit website from scratch: from a slow WordPress site to Next.js with 96 mobile performance and 100 accessibility and SEO."
+    },
+    "back": "Projects",
+    "kicker": "Case study",
+    "title": "Doutores",
+    "titleHighlight": "Palhaços.",
+    "summary": "I rebuilt from scratch the website of a non-profit of clowns who visit hospitals, health centres and care homes in southern Brazil. It went from a slow, hard-to-edit WordPress site to a fast, accessible site that looks like a serious institution.",
+    "facts": [
+      {
+        "label": "Client",
+        "value": "SOS Bom Humor Doutores Palhaços (non-profit)"
+      },
+      {
+        "label": "My role",
+        "value": "Briefing, visual identity, development, launch and maintenance"
+      },
+      {
+        "label": "Period",
+        "value": "October and November 2026"
+      },
+      {
+        "label": "Stack",
+        "value": "Next.js, TypeScript, GSAP, Resend, Cloudflare"
+      }
+    ],
+    "live": "See the live site",
+    "problem": {
+      "title": "The",
+      "titleHighlight": "problem.",
+      "body": "The old site was WordPress with Elementor on Hostinger. It worked, but it got in the organisation's way.",
+      "items": [
+        "Changing page took 4 to 5 seconds.",
+        "Any change meant logging into the host and into Elementor: 30 to 40 minutes to swap a photo or a line of text.",
+        "Photos from each town were the hardest to publish.",
+        "The look was dated, and the contact address was a generic Gmail."
+      ],
+      "goal": "What the organisation wanted: a fresh look, more reach and, above all, credibility with companies, city halls and donors."
+    },
+    "compare": {
+      "title": "Before and",
+      "titleHighlight": "after.",
+      "before": "Before · WordPress, March 2025 (Wayback Machine)",
+      "after": "After · current site",
+      "beforeAlt": "Old home page built in WordPress, with a light blue title over a hospital photo and green cards with broken icons",
+      "afterAlt": "New home page with the headline about hospital clowning taken seriously and a photo of three clown doctors with a boy in a hospital bed"
+    },
+    "process": {
+      "title": "How it was",
+      "titleHighlight": "built.",
+      "steps": [
+        {
+          "name": "Discovery",
+          "body": "Talks with the organisation to understand who visits the site: donors, companies, city halls that book visits and, fewer, families."
+        },
+        {
+          "name": "Identity",
+          "body": "A visual system of its own, “Jaleco” (lab coat): palette, type, tone of voice and components designed before any code."
+        },
+        {
+          "name": "Architecture",
+          "body": "The whole site planned up front: the pages, the content of each one and what would be static or dynamic."
+        },
+        {
+          "name": "Development",
+          "body": "Most of the code was written between 16 and 27 November, then launched on Vercel under the organisation's domain."
+        }
+      ],
+      "storyTitle": "Migrating the photos",
+      "story": "The visit photos sat in an unorganised WordPress backup. I used Claude to read the whole folder and sort the photos by date and time, then cross-checked the Wayback Machine history to find which town each one came from. What would have taken days by hand took an afternoon."
+    },
+    "decisions": {
+      "title": "Technical",
+      "titleHighlight": "decisions.",
+      "items": [
+        {
+          "name": "Next.js",
+          "body": "Front and back end in one project, fast pages by default and Server Actions for the forms."
+        },
+        {
+          "name": "Resend + Turnstile",
+          "body": "The contact form reaches the organisation's inbox and blocks bots without an annoying captcha."
+        },
+        {
+          "name": "Email on the domain",
+          "body": "contato@doutorespalhacos.com through Cloudflare instead of a generic Gmail. A small detail that adds credibility."
+        },
+        {
+          "name": "QR code donations",
+          "body": "A simple first version: donors pick the amount and pay from their own bank, with no middleman."
+        }
+      ]
+    },
+    "results": {
+      "title": "What",
+      "titleHighlight": "changed.",
+      "items": [
+        {
+          "value": "96",
+          "unit": "/100",
+          "label": "Mobile performance",
+          "context": "Lighthouse (PageSpeed). 99 on desktop."
+        },
+        {
+          "value": "100",
+          "unit": "/100",
+          "label": "Accessibility and SEO",
+          "context": "Top score on mobile and desktop."
+        },
+        {
+          "value": "0.8",
+          "unit": "s",
+          "label": "For the page to appear",
+          "context": "Largest content visible on desktop. Before, changing page took 4 to 5 s."
+        },
+        {
+          "value": "58",
+          "unit": "",
+          "label": "Visitors in the first 5 days",
+          "context": "With no promotion. The old site had no analytics."
+        },
+        {
+          "value": "5",
+          "unit": "min",
+          "label": "To update content",
+          "context": "The organisation's estimate. It used to take 30 to 40 minutes."
+        },
+        {
+          "value": "Hours",
+          "unit": "",
+          "label": "For Google for Nonprofits to approve",
+          "context": "The application was approved right after launch."
+        }
+      ]
+    },
+    "next": {
+      "title": "Next",
+      "titleHighlight": "steps.",
+      "body": "The site keeps evolving, with monthly maintenance. In progress:",
+      "items": [
+        "A custom admin panel with access levels for each person on the team",
+        "Town galleries and supporters editable from the panel",
+        "Monthly visit schedule",
+        "A blog with AI help to turn a draft into a post",
+        "Recurring donations, first by Pix and later by international card"
+      ]
+    },
+    "cta": {
+      "title": "Want a site like this for your business?",
+      "button": "See services and prices"
+    }
   }
 }

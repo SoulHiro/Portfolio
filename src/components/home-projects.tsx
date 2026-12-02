@@ -1,6 +1,7 @@
-import { ArrowUpRight, GitBranch } from "lucide-react";
+import { ArrowUpRight, GitBranch, MoveRight } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 
 type Project = {
   name: string;
@@ -17,6 +18,7 @@ type Project = {
 function ProjectCard({
   project,
   caseStudyLabel,
+  liveLabel,
   className = "",
   priority = false,
   compact = false,
@@ -25,6 +27,7 @@ function ProjectCard({
 }: {
   project: Project;
   caseStudyLabel: string;
+  liveLabel: string;
   className?: string;
   priority?: boolean;
   compact?: boolean;
@@ -65,7 +68,7 @@ function ProjectCard({
         )}
         {project.caseStudy && (
           <span className="font-mono text-label-xs text-white/85 tracking-widest uppercase bg-black/50 backdrop-blur-sm px-2.5 py-1 border border-white/15 rounded-sm">
-            Case Study
+            {caseStudyLabel}
           </span>
         )}
       </div>
@@ -90,7 +93,16 @@ function ProjectCard({
         <p className="font-mono text-label-xs text-white/65 tracking-wide">
           {project.technologies.join("  ·  ")}
         </p>
-        <div className="flex items-center gap-2.5 pt-0.5">
+        <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+          {project.caseStudy && (
+            <Link
+              href="/projetos/doutores-palhacos"
+              className="inline-flex items-center gap-1.5 text-label-sm font-medium press min-h-11 rounded-sm text-black bg-white border border-white px-3.5 py-1.5 hover:bg-white/85"
+            >
+              {caseStudyLabel}
+              <MoveRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          )}
           {project.liveUrl && (
             <a
               href={project.liveUrl}
@@ -98,8 +110,8 @@ function ProjectCard({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-label-sm font-medium press min-h-11 rounded-sm text-white border border-white/30 px-3.5 py-1.5 hover:bg-white hover:text-black"
             >
-              {project.caseStudy ? caseStudyLabel : project.name}
-              <ArrowUpRight className="size-3.5" />
+              {project.caseStudy ? liveLabel : project.name}
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
           )}
           {githubUrl && (
@@ -159,6 +171,7 @@ export async function HomeProjects() {
     githubRepo: null,
     image: "/images/doutores-hero.webp",
     imageAlt: t("doutores.imageAlt"),
+    caseStudy: true,
   };
 
   return (
@@ -206,6 +219,7 @@ export async function HomeProjects() {
         <ProjectCard
           project={ambar}
           caseStudyLabel={t("caseStudy")}
+          liveLabel={t("live")}
           className="aspect-square"
           compact
           priority
@@ -215,6 +229,7 @@ export async function HomeProjects() {
         <ProjectCard
           project={campomind}
           caseStudyLabel={t("caseStudy")}
+          liveLabel={t("live")}
           className="aspect-square"
           compact
           imageSize="(max-width: 640px) 100vw, 33vw"
@@ -223,6 +238,7 @@ export async function HomeProjects() {
         <ProjectCard
           project={doutores}
           caseStudyLabel={t("caseStudy")}
+          liveLabel={t("live")}
           className="aspect-square sm:col-span-2 sm:aspect-[2/1] lg:col-span-1 lg:aspect-square"
           compact
           imageSize="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 33vw"

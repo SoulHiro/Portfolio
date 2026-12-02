@@ -130,7 +130,8 @@
       "description": "Site institucional para ONG de palhaçaria hospitalar",
       "imageAlt": "Doutores Palhaços — site da ONG de palhaços hospitalares"
     },
-    "caseStudy": "Case Study"
+    "caseStudy": "Estudo de caso",
+    "live": "Site no ar"
   },
   "Contact": {
     "title1": "Vamos",
@@ -251,7 +252,7 @@
       "title": "O site dos",
       "titleHighlight": "Doutores Palhaços.",
       "body": "Site da ONG de palhaços que visitam hospitais, reconstruído do zero: galeria por município, página de apoiadores, doação por QR Code e e-mail próprio da ONG. Cuido da manutenção todo mês.",
-      "cta": "Ver o site no ar",
+      "cta": "Ler o estudo de caso",
       "alt": "Palhaços da ONG Doutores Palhaços visitando uma criança no hospital",
       "others": "Outros trabalhos no portfólio"
     },
@@ -407,5 +408,159 @@
         "p": "Você pode pedir para ver, corrigir ou apagar seus dados a qualquer momento, pelo e-mail contato@victormts.dev, como prevê a LGPD (Lei 13.709/2018)."
       }
     ]
+  },
+  "CaseDoutores": {
+    "meta": {
+      "title": "Doutores Palhaços: estudo de caso",
+      "description": "Como reconstruí do zero o site da ONG Doutores Palhaços: de um WordPress lento a um Next.js com 96 de desempenho no celular e 100 em acessibilidade e SEO."
+    },
+    "back": "Projetos",
+    "kicker": "Estudo de caso",
+    "title": "Doutores",
+    "titleHighlight": "Palhaços.",
+    "summary": "Reconstruí do zero o site da ONG de palhaços que visitam hospitais, postos de saúde e lares de idosos no Rio Grande do Sul. Saiu de um WordPress lento e difícil de editar para um site rápido, acessível e com cara de instituição séria.",
+    "facts": [
+      {
+        "label": "Cliente",
+        "value": "ONG SOS Bom Humor Doutores Palhaços"
+      },
+      {
+        "label": "Meu papel",
+        "value": "Briefing, identidade visual, desenvolvimento, publicação e manutenção"
+      },
+      {
+        "label": "Período",
+        "value": "Outubro e novembro de 2026"
+      },
+      {
+        "label": "Stack",
+        "value": "Next.js, TypeScript, GSAP, Resend, Cloudflare"
+      }
+    ],
+    "live": "Ver o site no ar",
+    "problem": {
+      "title": "O",
+      "titleHighlight": "problema.",
+      "body": "O site antigo era um WordPress com Elementor na Hostinger. Funcionava, mas atrapalhava a ONG em vez de ajudar.",
+      "items": [
+        "Trocar de página levava de 4 a 5 segundos.",
+        "Qualquer alteração passava por login na hospedagem e no Elementor: de 30 a 40 minutos para mudar uma foto ou um texto.",
+        "As fotos de cada município eram as mais trabalhosas de publicar.",
+        "O visual estava datado, e o contato era um Gmail genérico."
+      ],
+      "goal": "O que a ONG queria: um visual renovado, mais divulgação e, acima de tudo, credibilidade com empresas, prefeituras e doadores."
+    },
+    "compare": {
+      "title": "Antes e",
+      "titleHighlight": "depois.",
+      "before": "Antes · WordPress, março de 2025 (Wayback Machine)",
+      "after": "Depois · site atual",
+      "beforeAlt": "Página inicial antiga do site, feita em WordPress, com título em azul-claro sobre uma foto de hospital e cartões verdes com ícones quebrados",
+      "afterAlt": "Página inicial nova do site, com o título Palhaçaria hospitalar levada a sério e a foto de três doutores palhaços com um menino no leito"
+    },
+    "process": {
+      "title": "Como foi",
+      "titleHighlight": "feito.",
+      "steps": [
+        {
+          "name": "Descoberta",
+          "body": "Conversas com a ONG para entender quem visita o site: doadores, empresas, prefeituras que contratam visitas e, em menor número, famílias."
+        },
+        {
+          "name": "Identidade",
+          "body": "Um sistema visual próprio, o “Jaleco”: paleta, tipografia, tom de voz e componentes desenhados antes do código."
+        },
+        {
+          "name": "Arquitetura",
+          "body": "O site inteiro planejado antes de começar: páginas, conteúdo de cada uma e o que seria estático ou dinâmico."
+        },
+        {
+          "name": "Desenvolvimento",
+          "body": "O grosso do código foi de 16 a 27 de novembro, com publicação na Vercel e o domínio da ONG."
+        }
+      ],
+      "storyTitle": "A migração das fotos",
+      "story": "As fotos das visitas estavam num backup do WordPress, sem nenhuma organização. Usei o Claude para ler a pasta inteira e ordenar as fotos por data e hora, e cruzei com o histórico do Wayback Machine para descobrir de qual cidade era cada uma. O que seria dias de trabalho manual virou uma tarde."
+    },
+    "decisions": {
+      "title": "Decisões",
+      "titleHighlight": "técnicas.",
+      "items": [
+        {
+          "name": "Next.js",
+          "body": "Front e back no mesmo projeto, com páginas rápidas por padrão e Server Actions para os formulários."
+        },
+        {
+          "name": "Resend + Turnstile",
+          "body": "O formulário de contato entrega no e-mail da ONG e bloqueia robôs sem pedir captcha chato."
+        },
+        {
+          "name": "E-mail no domínio",
+          "body": "contato@doutorespalhacos.com pelo Cloudflare, no lugar do Gmail genérico. Detalhe pequeno que pesa na credibilidade."
+        },
+        {
+          "name": "Doação por QR Code",
+          "body": "Primeira versão simples: o doador escolhe o valor e paga pelo próprio banco, sem intermediário."
+        }
+      ]
+    },
+    "results": {
+      "title": "O que",
+      "titleHighlight": "mudou.",
+      "items": [
+        {
+          "value": "96",
+          "unit": "/100",
+          "label": "Desempenho no celular",
+          "context": "Lighthouse (PageSpeed). No computador, 99."
+        },
+        {
+          "value": "100",
+          "unit": "/100",
+          "label": "Acessibilidade e SEO",
+          "context": "Nota máxima no celular e no computador."
+        },
+        {
+          "value": "0,8",
+          "unit": "s",
+          "label": "Para a página aparecer",
+          "context": "Maior conteúdo visível no computador. Antes, trocar de página levava de 4 a 5 s."
+        },
+        {
+          "value": "58",
+          "unit": "",
+          "label": "Visitantes nos 5 primeiros dias",
+          "context": "Sem nenhuma divulgação. O site antigo não tinha medição."
+        },
+        {
+          "value": "5",
+          "unit": "min",
+          "label": "Para atualizar o conteúdo",
+          "context": "Estimativa da ONG. Antes eram de 30 a 40 minutos."
+        },
+        {
+          "value": "Horas",
+          "unit": "",
+          "label": "Para o Google para ONGs aprovar",
+          "context": "O cadastro foi aprovado logo depois do lançamento."
+        }
+      ]
+    },
+    "next": {
+      "title": "Próximos",
+      "titleHighlight": "passos.",
+      "body": "O site segue em evolução, com manutenção mensal. Em construção:",
+      "items": [
+        "Painel próprio, com níveis de acesso para cada pessoa da equipe",
+        "Galeria dos municípios e apoiadores editáveis pelo painel",
+        "Agenda de visitas do mês",
+        "Blog com apoio de IA para transformar um texto base em post",
+        "Doação recorrente, primeiro com Pix e depois com cartão internacional"
+      ]
+    },
+    "cta": {
+      "title": "Quer um site assim para a sua empresa?",
+      "button": "Ver serviços e preços"
+    }
   }
 }
