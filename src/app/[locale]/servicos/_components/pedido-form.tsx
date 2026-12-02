@@ -222,7 +222,7 @@ export function PedidoForm() {
       {budget === "exact" && (
         <Field id="exactBudget" label={t("fields.exactBudget")} error={errorText("exactBudget")}>
           <div className="flex items-baseline gap-2">
-            <span className="text-body-md text-muted-foreground">R$</span>
+            <span className="text-body-md text-muted-foreground">{t("currency")}</span>
             <input
               id="exactBudget"
               inputMode="decimal"

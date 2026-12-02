@@ -94,7 +94,12 @@
   "Footer": {
     "copyright": "© {year} Victor M. Santos",
     "whatsappMessage": "Hey Victor! I came across your portfolio and would love to chat.",
-    "whatsappLabel": "Chat on WhatsApp"
+    "whatsappLabel": "Chat on WhatsApp",
+    "services": "Services",
+    "privacy": "Privacy",
+    "cv": "CV",
+    "social": "Social",
+    "navLabel": "Footer links"
   },
   "TechStack": {
     "label": "STACK",
@@ -158,7 +163,7 @@
   "Services": {
     "meta": {
       "title": "Websites, systems and automations",
-      "description": "Websites from R$ 1,200, custom systems from R$ 4,000 and n8n and AI automations from R$ 800. Written contract, domain in your name, reply within 24h."
+      "description": "Websites from US$ 400, custom systems from US$ 1,200 and n8n and AI automations from US$ 250. Written contract, domain in your name, reply within 24h."
     },
     "nav": "Services",
     "hero": {
@@ -166,7 +171,7 @@
       "titleHighlight": "automations",
       "titleEnd": "for businesses.",
       "subtitle": "I design, build and launch them. The domain and the code stay in your name, and the contract lists what each stage includes.",
-      "fact": "Websites from R$ 1,200 · Reply within 24h",
+      "fact": "Websites from US$ 400 · Reply within 24h",
       "primary": "Request a quote",
       "whatsapp": "Chat on WhatsApp"
     },
@@ -178,7 +183,7 @@
       "items": {
         "sites": {
           "name": "Websites",
-          "price": "R$ 1,200",
+          "price": "US$ 400",
           "body": "Built for phones first, with SEO and a panel where you edit text and photos.",
           "kinds": [
             "Landing page",
@@ -190,7 +195,7 @@
         },
         "systems": {
           "name": "Systems",
-          "price": "R$ 4,000",
+          "price": "US$ 1,200",
           "body": "With sign-in, a database and control over who reaches each part.",
           "kinds": [
             "Internal tool",
@@ -202,7 +207,7 @@
         },
         "automations": {
           "name": "Automations",
-          "price": "R$ 800",
+          "price": "US$ 250",
           "body": "Repetitive tasks handed to n8n or to AI, connecting the tools you already use.",
           "kinds": [
             "n8n workflows",
@@ -251,7 +256,7 @@
     },
     "care": {
       "title": "Maintenance from",
-      "titleHighlight": "R$ 150 a month.",
+      "titleHighlight": "US$ 40 a month.",
       "body": "It's optional. Without it, the code and every login stay with you.",
       "items": [
         "Hosting and domain renewal",
@@ -272,7 +277,7 @@
         },
         {
           "q": "How do payments work?",
-          "a": "50% to start and 50% on delivery, by Pix or bank slip."
+          "a": "50% to start and 50% on delivery. The payment method is agreed in the proposal."
         },
         {
           "q": "Who owns the domain and the site?",
@@ -283,8 +288,8 @@
           "a": "Yes. Text and photos change through a panel, with no code."
         },
         {
-          "q": "Do you work outside my city?",
-          "a": "Yes. The work is remote, anywhere in Brazil."
+          "q": "Do you work with clients abroad?",
+          "a": "Yes. The work is fully remote. Calls are in Portuguese; in English I work best in writing."
         },
         {
           "q": "My budget is below the starting price.",
@@ -323,10 +328,10 @@
         "other": "Other"
       },
       "budgets": {
-        "upTo1500": "Up to R$ 1,500",
-        "1500to3000": "R$ 1,500 to 3,000",
-        "3000to6000": "R$ 3,000 to 6,000",
-        "over6000": "Over R$ 6,000",
+        "upTo1500": "Up to US$ 500",
+        "1500to3000": "US$ 500 to 1,000",
+        "3000to6000": "US$ 1,000 to 2,500",
+        "over6000": "Over US$ 2,500",
         "exact": "I have an exact amount"
       },
       "deadlines": {
@@ -350,7 +355,7 @@
         "kinds": "Pick at least one project type.",
         "about": "Describe the project in at least 20 characters.",
         "budget": "Pick a budget range.",
-        "exactBudget": "Write the amount in reais.",
+        "exactBudget": "Write the amount in US dollars.",
         "deadline": "Pick a deadline.",
         "deadlineDate": "Pick a date from tomorrow on.",
         "consent": "Tick the box so I can reply."
@@ -362,7 +367,8 @@
           "A free call of up to 30 minutes.",
           "A written proposal with scope, deadline and price."
         ]
-      }
+      },
+      "currency": "US$"
     },
     "whatsappMessage": "Hi Victor. I saw your services page and want to talk about a project."
   },

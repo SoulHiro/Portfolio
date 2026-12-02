@@ -65,11 +65,17 @@ export async function ServicesOffer() {
                 <span className="font-mono text-label-xs uppercase tracking-widest text-muted-foreground/70">
                   {t("from")}
                 </span>
-                {/* "R$" separado do número: o espaço inseguível fica estreito demais na serifa */}
-                <span className="font-display text-h3 italic tabular-nums">
-                  <span className="mr-[0.26em]">R$</span>
-                  {t(`items.${item.key}.price`).replace(/^R\$\s*/, "")}
-                </span>
+                {/* Moeda (R$ ou US$) separada do número: o espaço inseguível fica estreito demais na serifa */}
+                {(() => {
+                  const [, currency = "", amount = ""] =
+                    t(`items.${item.key}.price`).match(/^(\S+)\s+(.*)$/) ?? [];
+                  return (
+                    <span className="font-display text-h3 italic tabular-nums">
+                      <span className="mr-[0.26em]">{currency}</span>
+                      {amount}
+                    </span>
+                  );
+                })()}
               </p>
             </li>
           );

@@ -59,12 +59,15 @@ export async function enviarPedido(
   const data = parsed.data;
   // O aviso para o Victor sai sempre em português, venha o pedido de qual idioma vier
   const t = await getTranslations({ locale: "pt-br", namespace: "Services.order" });
+  // O orçamento, ao contrário, segue a moeda que a pessoa viu: R$ no PT, US$ no EN
+  const locale = input.locale === "en" ? "en" : "pt-br";
+  const tMoeda = await getTranslations({ locale, namespace: "Services.order" });
 
   const kinds = data.kinds.map((k) => t(`kinds.${k}`)).join(", ");
   const budget =
     data.budget === "exact"
-      ? `R$ ${data.exactBudget}`
-      : t(`budgets.${data.budget}`);
+      ? `${tMoeda("currency")} ${data.exactBudget}`
+      : tMoeda(`budgets.${data.budget}`);
   const deadline =
     data.deadline === "date"
       ? data.deadlineDate.split("-").reverse().join("/")

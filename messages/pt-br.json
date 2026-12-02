@@ -94,7 +94,12 @@
   "Footer": {
     "copyright": "© {year} Victor M. Santos",
     "whatsappMessage": "Oi Victor! Encontrei seu portfólio e adoraria conversar.",
-    "whatsappLabel": "Conversar no WhatsApp"
+    "whatsappLabel": "Conversar no WhatsApp",
+    "services": "Serviços",
+    "privacy": "Privacidade",
+    "cv": "Currículo",
+    "social": "Redes",
+    "navLabel": "Links do rodapé"
   },
   "TechStack": {
     "label": "STACK",
@@ -272,7 +277,7 @@
         },
         {
           "q": "Como é o pagamento?",
-          "a": "50% para começar e 50% na entrega, por Pix ou boleto."
+          "a": "50% para começar e 50% na entrega. A forma de pagamento é combinada na proposta."
         },
         {
           "q": "O domínio e o site ficam com quem?",
@@ -362,7 +367,8 @@
           "Conversa gratuita de até 30 minutos.",
           "Proposta por escrito, com escopo, prazo e valor."
         ]
-      }
+      },
+      "currency": "R$"
     },
     "whatsappMessage": "Olá, Victor. Vi a página de serviços e quero falar sobre um projeto."
   },

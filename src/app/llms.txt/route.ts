@@ -13,6 +13,7 @@ Victor's work sits at the intersection of engineering and product thinking — w
 ## Pages
 
 - [Portfolio](${BASE_URL}): Overview, selected works, and contact form.
+- [Services](${BASE_URL}/en/services): Websites from US$ 400, custom systems from US$ 1,200 and n8n/AI automations from US$ 250 (in Brazil: /pt-br/servicos, from R$ 1,200 / R$ 4,000 / R$ 800). Written contract, domain in the client's name, quote request form.
 
 ## Contact
 
