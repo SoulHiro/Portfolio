@@ -123,7 +123,8 @@
     },
     "campomind": {
       "description": "Plataforma SaaS de gestão de RH para o agronegócio",
-      "imageAlt": "CampoMind — plataforma de RH para agronegócio"
+      "imageAlt": "CampoMind — plataforma de RH para agronegócio",
+      "status": "Estudo"
     },
     "doutores": {
       "description": "Site institucional para ONG de palhaçaria hospitalar",

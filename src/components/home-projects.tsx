@@ -147,7 +147,8 @@ export async function HomeProjects() {
     githubRepo: null,
     image: "/images/campomind-banner.webp",
     imageAlt: t("campomind.imageAlt"),
-    status: "Beta",
+    // Projeto de estudo: a etiqueta deixa claro que não é produto comercial
+    status: t("campomind.status"),
   };
 
   const doutores: Project = {

@@ -4,8 +4,6 @@ import { ContactConfirmation } from "@/emails/contact-confirmation";
 import { ContactNotification } from "@/emails/contact-notification";
 import { contactSchema } from "@/lib/schemas/contact";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const FROM = "Victor M. Santos <contato@victormts.dev>";
 const TO = "contato@victormts.dev";
 
@@ -89,6 +87,9 @@ export async function POST(request: NextRequest) {
 
     const { name, email, subject, message } = result.data;
 
+    // Criado só na hora de enviar: no carregamento do arquivo, um build sem a
+    // variável RESEND_API_KEY quebraria ao analisar a rota
+    const resend = new Resend(process.env.RESEND_API_KEY);
     await Promise.all([
       resend.emails.send({
         from: FROM,

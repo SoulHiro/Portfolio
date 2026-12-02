@@ -123,7 +123,8 @@
     },
     "campomind": {
       "description": "SaaS HR platform for agribusiness",
-      "imageAlt": "CampoMind — HR platform for agribusiness"
+      "imageAlt": "CampoMind — HR platform for agribusiness",
+      "status": "Study"
     },
     "doutores": {
       "description": "Institutional website for a hospital clown NGO",
