@@ -10,6 +10,9 @@ import {
 } from "./email-layout";
 
 export const SECOES: { tipo: ItemAviso["tipo"]; titulo: string }[] = [
+  { tipo: "cobranca_atrasada", titulo: "Cobranças atrasadas" },
+  { tipo: "cobranca_lembrete", titulo: "Cobranças para lembrar" },
+  { tipo: "nota_pendente", titulo: "Notas fiscais por emitir" },
   { tipo: "atrasado", titulo: "Atrasados" },
   { tipo: "vencendo", titulo: "Vencendo em até 3 dias" },
   { tipo: "etapa_estourada", titulo: "Etapa passou do tempo ideal" },
@@ -55,7 +58,7 @@ export function AvisoDiario({
             <DataCard>
               {lista.map((item, i) => (
                 <Section
-                  key={item.url + item.tipo}
+                  key={`${item.tipo}-${i}`}
                   style={{ padding: i === 0 ? "0 0 10px" : "10px 0" }}
                 >
                   <Link
@@ -77,6 +80,18 @@ export function AvisoDiario({
                   >
                     {item.detalhe}
                   </Text>
+                  {item.whatsapp ? (
+                    <Link
+                      href={item.whatsapp}
+                      style={{
+                        color: colors.foreground,
+                        fontSize: "13px",
+                        textDecoration: "underline",
+                      }}
+                    >
+                      Mandar no WhatsApp →
+                    </Link>
+                  ) : null}
                 </Section>
               ))}
             </DataCard>

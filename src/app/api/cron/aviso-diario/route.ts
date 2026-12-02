@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { AvisoDiario, SECOES } from "@/emails/aviso-diario";
+import { gerarMensalidadesDoDia } from "@/modules/financeiro/automacoes";
 import { montarAvisoDiario } from "@/modules/projetos/aviso-diario";
 import { formatarDia, hojeSP } from "@/modules/projetos/formatar";
 
@@ -26,12 +27,16 @@ export async function GET(req: NextRequest) {
     /\/$/,
     "",
   );
-  const itens = await montarAvisoDiario(base);
-  // ?previa=1 devolve o conteúdo sem mandar e-mail (para testar)
+  // ?previa=1 devolve o conteúdo sem mandar e-mail nem criar mensalidades (para testar)
   const previa = req.nextUrl.searchParams.get("previa") === "1";
+  // Primeiro as mensalidades do mês: assim a régua já enxerga as que nasceram hoje
+  const mensalidadesCriadas = previa
+    ? 0
+    : await gerarMensalidadesDoDia(hojeSP());
+  const itens = await montarAvisoDiario(base);
 
   if (itens.length === 0 || previa) {
-    return NextResponse.json({ enviado: false, itens });
+    return NextResponse.json({ enviado: false, mensalidadesCriadas, itens });
   }
 
   const to = process.env.NOTIFY_EMAIL;
@@ -59,5 +64,9 @@ export async function GET(req: NextRequest) {
     console.error("[aviso-diario] falha no envio", error);
     return NextResponse.json({ error: "falha no envio" }, { status: 502 });
   }
-  return NextResponse.json({ enviado: true, total: itens.length });
+  return NextResponse.json({
+    enviado: true,
+    mensalidadesCriadas,
+    total: itens.length,
+  });
 }

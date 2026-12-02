@@ -23,6 +23,10 @@ import {
 import { requireAdmin } from "@/lib/auth";
 import { STATUS_LABEL } from "@/modules/contatos/labels";
 import {
+  criarEntradaEntregaSeFaltar,
+  vencerEntrega,
+} from "@/modules/financeiro/automacoes";
+import {
   CHECKLIST_PADRAO,
   type Cronograma,
   destinosPermitidos,
@@ -97,6 +101,7 @@ const clienteSchema = z.object({
     .transform((v) => v || null),
   whatsapp: z.string().max(20).transform(normalizarWhatsapp),
   cidade: texto(80),
+  precisaNota: z.boolean().default(false),
   observacoes: texto(4000),
 });
 
@@ -322,6 +327,13 @@ const dadosProjetoSchema = z.object({
   moeda: z.enum(MOEDAS),
   valor: dinheiro,
   mensalidade: dinheiro,
+  diaVencimento: z
+    .string()
+    .refine(
+      (v) => v === "" || (/^\d{1,2}$/.test(v) && +v >= 1 && +v <= 31),
+      "Dia de vencimento entre 1 e 31.",
+    )
+    .transform((v) => (v ? Number(v) : null)),
   prazo: dataOpcional,
   iniciadoEm: dataOpcional,
   entregueEm: dataOpcional,
@@ -466,6 +478,12 @@ export async function mudarEtapa(
           ? ` (pulou ${puladas.map((e) => ETAPA_LABEL[e]).join(" e ")})`
           : ""),
     });
+
+    // Financeiro: fechou → entrada e entrega; foi para o ar → a entrega vence hoje
+    if (atual.etapa === "proposta" && DEPOIS_DA_PROPOSTA.includes(nova))
+      await criarEntradaEntregaSeFaltar(p.data.id, hoje);
+    if (nova === "publicado" || nova === "manutencao")
+      await vencerEntrega(p.data.id, hoje);
 
     // Sincronia com o contato de origem
     if (atual.contatoId) {

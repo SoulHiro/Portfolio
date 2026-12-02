@@ -8,6 +8,7 @@ import {
   projetoEventos,
   projetos,
 } from "@/db/schema";
+import { avisosFinanceiros } from "@/modules/financeiro/aviso";
 import {
   cronogramaDoProjeto,
   EM_ANDAMENTO,
@@ -22,10 +23,15 @@ export interface ItemAviso {
     | "vencendo"
     | "etapa_estourada"
     | "proposta_parada"
-    | "contato_sem_resposta";
+    | "contato_sem_resposta"
+    | "cobranca_atrasada"
+    | "cobranca_lembrete"
+    | "nota_pendente";
   titulo: string;
   detalhe: string;
   url: string;
+  // Link do WhatsApp com a mensagem pronta para o cliente (cobranças)
+  whatsapp?: string;
 }
 
 const DIA_MS = 86_400_000;
@@ -164,6 +170,8 @@ export async function montarAvisoDiario(base: string): Promise<ItemAviso[]> {
       url: `${base}/admin/contatos/${c.id}`,
     });
   }
+
+  itens.push(...(await avisosFinanceiros(base, hoje)));
 
   return itens;
 }

@@ -42,6 +42,8 @@ export const clientes = pgTable(
     email: text("email"),
     whatsapp: text("whatsapp"),
     cidade: text("cidade"),
+    // Empresa que precisa de NFS-e: o aviso diário lembra de emitir depois de cada pagamento
+    precisaNota: boolean("precisa_nota").notNull().default(false),
     observacoes: text("observacoes"),
     // Contato de origem; se o contato for apagado, o cliente continua
     contatoId: uuid("contato_id")
@@ -72,6 +74,8 @@ export const projetos = pgTable(
     // Dinheiro sempre em centavos: soma e compara sem erro de arredondamento
     valorCentavos: integer("valor_centavos"),
     mensalidadeCentavos: integer("mensalidade_centavos"),
+    // Dia do mês em que a mensalidade vence (1 a 31; meses curtos usam o último dia)
+    diaVencimento: integer("dia_vencimento"),
     moeda: moedaEnum("moeda").notNull().default("BRL"),
     prazo: date("prazo", { mode: "string" }),
     iniciadoEm: date("iniciado_em", { mode: "string" }),
