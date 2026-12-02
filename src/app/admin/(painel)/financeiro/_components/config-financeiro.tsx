@@ -13,6 +13,10 @@ type Dados = Pick<
   | "emissorNome"
   | "emissorDocumento"
   | "emissorCidade"
+  | "emissorEndereco"
+  | "emissorRepresentante"
+  | "emissorEmail"
+  | "emissorWhatsapp"
   | "chavePix"
   | "percentualEntrada"
 >;
@@ -27,6 +31,10 @@ export function ConfigFinanceiroBotao({ config }: { config: Dados }) {
       emissorNome: v("emissorNome"),
       emissorDocumento: v("emissorDocumento"),
       emissorCidade: v("emissorCidade"),
+      emissorEndereco: v("emissorEndereco"),
+      emissorRepresentante: v("emissorRepresentante"),
+      emissorEmail: v("emissorEmail"),
+      emissorWhatsapp: v("emissorWhatsapp"),
       chavePix: v("chavePix"),
       percentualEntrada: v("percentualEntrada"),
     });
@@ -48,8 +56,8 @@ export function ConfigFinanceiroBotao({ config }: { config: Dados }) {
       <PainelLateral
         aberto={aberto}
         aoMudar={setAberto}
-        titulo="Configurações de cobrança"
-        descricao="Vão no recibo e nas mensagens do WhatsApp."
+        titulo="Sua empresa e cobrança"
+        descricao="Vão no recibo, nas mensagens do WhatsApp e nos contratos."
         largura="md"
       >
         <FormularioAcao
@@ -60,7 +68,8 @@ export function ConfigFinanceiroBotao({ config }: { config: Dados }) {
           <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-2">
               <label htmlFor="cf-nome" className={rotulo}>
-                Nome no recibo
+                Razão social{" "}
+                <span className={opcional}>(recibo e contrato)</span>
               </label>
               <input
                 id="cf-nome"
@@ -97,6 +106,50 @@ export function ConfigFinanceiroBotao({ config }: { config: Dados }) {
                 className={campo}
               />
             </div>
+            {[
+              {
+                nome: "emissorEndereco",
+                rotulo: "Endereço da sede",
+                extra: "(contrato)",
+                valor: config.emissorEndereco,
+                placeholder: "Rua, número, bairro, cidade/UF, CEP",
+              },
+              {
+                nome: "emissorRepresentante",
+                rotulo: "Representante legal",
+                extra: "(quem assina pela empresa)",
+                valor: config.emissorRepresentante,
+                placeholder: "Nome completo",
+              },
+              {
+                nome: "emissorEmail",
+                rotulo: "E-mail",
+                extra: "(contrato)",
+                valor: config.emissorEmail,
+                placeholder: "contato@victormts.dev",
+              },
+              {
+                nome: "emissorWhatsapp",
+                rotulo: "WhatsApp",
+                extra: "(contrato)",
+                valor: config.emissorWhatsapp,
+                placeholder: "5511999999999",
+              },
+            ].map((c) => (
+              <div key={c.nome} className="flex flex-col gap-2">
+                <label htmlFor={`cf-${c.nome}`} className={rotulo}>
+                  {c.rotulo} <span className={opcional}>{c.extra}</span>
+                </label>
+                <input
+                  id={`cf-${c.nome}`}
+                  name={c.nome}
+                  maxLength={300}
+                  placeholder={c.placeholder}
+                  defaultValue={c.valor ?? ""}
+                  className={campo}
+                />
+              </div>
+            ))}
             <div className="flex flex-col gap-2">
               <label htmlFor="cf-pix" className={rotulo}>
                 Chave Pix <span className={opcional}>(vai nas mensagens)</span>

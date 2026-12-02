@@ -42,6 +42,15 @@ export const clientes = pgTable(
     email: text("email"),
     whatsapp: text("whatsapp"),
     cidade: text("cidade"),
+    // Dados do contrato (fase 5). Só entram quando há contrato: guardar antes é risco de LGPD sem uso.
+    tipoPessoa: text("tipo_pessoa", { enum: ["pf", "pj"] })
+      .notNull()
+      .default("pf"),
+    documento: text("documento"),
+    razaoSocial: text("razao_social"),
+    representante: text("representante"),
+    representanteCpf: text("representante_cpf"),
+    endereco: text("endereco"),
     // Empresa que precisa de NFS-e: o aviso diário lembra de emitir depois de cada pagamento
     precisaNota: boolean("precisa_nota").notNull().default(false),
     observacoes: text("observacoes"),
@@ -76,6 +85,13 @@ export const projetos = pgTable(
     mensalidadeCentavos: integer("mensalidade_centavos"),
     // Dia do mês em que a mensalidade vence (1 a 31; meses curtos usam o último dia)
     diaVencimento: integer("dia_vencimento"),
+    // Revisão (contrato 2.5 a 2.7): rodadas pedidas, quem está devendo resposta e desde quando
+    revisaoRodadas: integer("revisao_rodadas").notNull().default(0),
+    revisaoAguardando: text("revisao_aguardando", {
+      enum: ["cliente", "ajustes"],
+    }),
+    revisaoDesde: date("revisao_desde", { mode: "string" }),
+    aprovadoEm: date("aprovado_em", { mode: "string" }),
     moeda: moedaEnum("moeda").notNull().default("BRL"),
     prazo: date("prazo", { mode: "string" }),
     iniciadoEm: date("iniciado_em", { mode: "string" }),

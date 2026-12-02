@@ -84,6 +84,96 @@ export function CamposCliente({
           className={campo}
         />
       </div>
+      <details
+        className="rounded-sm border border-border/60 p-4 sm:col-span-2"
+        open={Boolean(padrao?.documento || padrao?.endereco)}
+      >
+        <summary className="cursor-pointer text-label-md">
+          Dados para contrato{" "}
+          <span className={opcional}>
+            (opcional: o cliente também pode preencher no link do contrato)
+          </span>
+        </summary>
+        <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <label htmlFor={id("tipoPessoa")} className={rotulo}>
+              Tipo
+            </label>
+            <select
+              id={id("tipoPessoa")}
+              name={id("tipoPessoa")}
+              defaultValue={padrao?.tipoPessoa ?? "pf"}
+              className={campo}
+            >
+              <option value="pf">Pessoa física</option>
+              <option value="pj">Empresa</option>
+            </select>
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor={id("documento")} className={rotulo}>
+              CPF ou CNPJ
+            </label>
+            <input
+              id={id("documento")}
+              name={id("documento")}
+              inputMode="numeric"
+              maxLength={20}
+              defaultValue={padrao?.documento ?? ""}
+              className={campo}
+            />
+          </div>
+          <div className="flex flex-col gap-2 sm:col-span-2">
+            <label htmlFor={id("endereco")} className={rotulo}>
+              Endereço completo
+            </label>
+            <input
+              id={id("endereco")}
+              name={id("endereco")}
+              maxLength={300}
+              placeholder="Rua, número, complemento, bairro, cidade/UF, CEP"
+              defaultValue={padrao?.endereco ?? ""}
+              className={campo}
+            />
+          </div>
+          <div className="flex flex-col gap-2 sm:col-span-2">
+            <label htmlFor={id("razaoSocial")} className={rotulo}>
+              Razão social <span className={opcional}>(empresa)</span>
+            </label>
+            <input
+              id={id("razaoSocial")}
+              name={id("razaoSocial")}
+              maxLength={160}
+              defaultValue={padrao?.razaoSocial ?? ""}
+              className={campo}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor={id("representante")} className={rotulo}>
+              Representante <span className={opcional}>(quem assina)</span>
+            </label>
+            <input
+              id={id("representante")}
+              name={id("representante")}
+              maxLength={120}
+              defaultValue={padrao?.representante ?? ""}
+              className={campo}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor={id("representanteCpf")} className={rotulo}>
+              CPF do representante
+            </label>
+            <input
+              id={id("representanteCpf")}
+              name={id("representanteCpf")}
+              inputMode="numeric"
+              maxLength={20}
+              defaultValue={padrao?.representanteCpf ?? ""}
+              className={campo}
+            />
+          </div>
+        </div>
+      </details>
       <label
         htmlFor={id("precisaNota")}
         className="flex min-h-11 cursor-pointer items-start gap-3 sm:col-span-2"
@@ -130,6 +220,12 @@ export function lerCliente(form: FormData, prefixo = "c"): ClienteInput {
     whatsapp: v("whatsapp"),
     cidade: v("cidade"),
     precisaNota: form.get(`${prefixo}-precisaNota`) === "on",
+    tipoPessoa: v("tipoPessoa") === "pj" ? "pj" : "pf",
+    documento: v("documento"),
+    razaoSocial: v("razaoSocial"),
+    representante: v("representante"),
+    representanteCpf: v("representanteCpf"),
+    endereco: v("endereco"),
     observacoes: v("observacoes"),
   };
 }

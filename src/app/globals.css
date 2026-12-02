@@ -306,3 +306,62 @@ body::after {
   background-repeat: repeat;
   background-size: 256px 256px;
 }
+
+/*
+ * Página do contrato (/contrato e a prévia do painel): tema próprio, separado do resto do site.
+ * data-tema = "sistema" (padrão, segue o aparelho), "claro" ou "escuro". O escuro troca as cores
+ * que a página usa (neutral, white, amber, emerald) só dentro de .contrato-tema. Na impressão, sempre claro.
+ */
+.contrato-tema {
+  --papel: #fbfaf7;
+}
+@media screen {
+  .contrato-tema[data-tema="escuro"] {
+    --papel: oklch(21% 0.004 85);
+    --color-white: oklch(23.5% 0 0);
+    --color-neutral-50: oklch(15% 0 0);
+    --color-neutral-100: oklch(18% 0 0);
+    --color-neutral-200: oklch(16% 0 0);
+    --color-neutral-300: oklch(33% 0 0);
+    --color-neutral-400: oklch(42% 0 0);
+    --color-neutral-500: oklch(62% 0 0);
+    --color-neutral-600: oklch(72% 0 0);
+    --color-neutral-700: oklch(82% 0 0);
+    --color-neutral-800: oklch(88% 0 0);
+    --color-neutral-900: oklch(93% 0 0);
+    --color-neutral-950: oklch(97% 0 0);
+    --color-amber-50: oklch(27% 0.05 70);
+    --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-amber-700: oklch(87.9% 0.169 91.605);
+    --color-amber-800: oklch(87.9% 0.169 91.605);
+    --color-amber-900: oklch(96.2% 0.059 95.617);
+    --color-emerald-700: oklch(59.6% 0.145 163.225);
+    --color-emerald-800: oklch(84.5% 0.143 164.978);
+    color-scheme: dark;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  .contrato-tema[data-tema="sistema"] {
+    --papel: oklch(21% 0.004 85);
+    --color-white: oklch(23.5% 0 0);
+    --color-neutral-50: oklch(15% 0 0);
+    --color-neutral-100: oklch(18% 0 0);
+    --color-neutral-200: oklch(16% 0 0);
+    --color-neutral-300: oklch(33% 0 0);
+    --color-neutral-400: oklch(42% 0 0);
+    --color-neutral-500: oklch(62% 0 0);
+    --color-neutral-600: oklch(72% 0 0);
+    --color-neutral-700: oklch(82% 0 0);
+    --color-neutral-800: oklch(88% 0 0);
+    --color-neutral-900: oklch(93% 0 0);
+    --color-neutral-950: oklch(97% 0 0);
+    --color-amber-50: oklch(27% 0.05 70);
+    --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-amber-700: oklch(87.9% 0.169 91.605);
+    --color-amber-800: oklch(87.9% 0.169 91.605);
+    --color-amber-900: oklch(96.2% 0.059 95.617);
+    --color-emerald-700: oklch(59.6% 0.145 163.225);
+    --color-emerald-800: oklch(84.5% 0.143 164.978);
+    color-scheme: dark;
+  }
+}

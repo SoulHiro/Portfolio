@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { formatarData } from "@/modules/contatos/formatar";
+import { numeroContrato } from "@/modules/contratos/render";
+import { contratosDoProjeto } from "@/modules/contratos/servico";
 import {
   buscarConfigFinanceiro,
   cobrancasDoProjeto,
@@ -25,10 +27,12 @@ import {
 import { linkVoltar } from "../../_components/campos";
 import { EtapaBadge, PrazoTexto } from "../../_components/etapa-badge";
 import { AcoesProjeto } from "./_components/acoes-projeto";
+import { ContratosProjeto } from "./_components/contratos-projeto";
 import { Cronograma, type LinhaCronograma } from "./_components/cronograma";
 import { FinanceiroProjeto } from "./_components/financeiro-projeto";
 import { FormEvento } from "./_components/form-evento";
 import { ItemNota } from "./_components/item-nota";
+import { Revisao } from "./_components/revisao";
 import { TarefasProjeto } from "./_components/tarefas-projeto";
 import { TrilhoEtapas } from "./_components/trilho-etapas";
 
@@ -43,6 +47,7 @@ const ABAS = [
   { id: "historico", label: "Histórico" },
   { id: "cronograma", label: "Cronograma" },
   { id: "financeiro", label: "Financeiro" },
+  { id: "contrato", label: "Contrato" },
 ] as const;
 type Aba = (typeof ABAS)[number]["id"];
 
@@ -55,12 +60,14 @@ export async function generateMetadata({ params }: Props) {
 export default async function ProjetoPage({ params, searchParams }: Props) {
   const [{ id }, { aba: abaParam }] = await Promise.all([params, searchParams]);
   if (!UUID.test(id)) notFound();
-  const [dados, clientes, cobrancas, configFin] = await Promise.all([
-    buscarProjeto(id),
-    listarClientesParaSelecao(),
-    cobrancasDoProjeto(id),
-    buscarConfigFinanceiro(),
-  ]);
+  const [dados, clientes, cobrancas, configFin, contratosProjeto] =
+    await Promise.all([
+      buscarProjeto(id),
+      listarClientesParaSelecao(),
+      cobrancasDoProjeto(id),
+      buscarConfigFinanceiro(),
+      contratosDoProjeto(id),
+    ]);
   if (!dados) notFound();
   const { projeto: p, cliente, eventos, tarefas, sprints } = dados;
   const aba: Aba = ABAS.some((a) => a.id === abaParam)
@@ -188,6 +195,16 @@ export default async function ProjetoPage({ params, searchParams }: Props) {
           ultimaEtapaAtiva={p.ultimaEtapaAtiva}
           visitadas={visitadas}
         />
+        {p.etapa === "revisao" ? (
+          <Revisao
+            projetoId={p.id}
+            rodadas={p.revisaoRodadas}
+            aguardando={p.revisaoAguardando}
+            desde={p.revisaoDesde}
+            aprovadoEm={p.aprovadoEm}
+            hoje={hoje}
+          />
+        ) : null}
       </header>
 
       <nav
@@ -316,6 +333,25 @@ export default async function ProjetoPage({ params, searchParams }: Props) {
           base={base}
           chavePix={configFin.chavePix}
           percentualPadrao={configFin.percentualEntrada}
+        />
+      ) : aba === "contrato" ? (
+        <ContratosProjeto
+          projetoId={p.id}
+          contratos={contratosProjeto.map((c) => ({
+            id: c.id,
+            numero: numeroContrato(
+              c.numero,
+              Number(
+                new Intl.DateTimeFormat("en-CA", {
+                  year: "numeric",
+                  timeZone: "America/Sao_Paulo",
+                }).format(c.criadoEm),
+              ),
+            ),
+            tipo: c.tipo,
+            status: c.status,
+            data: formatarData(c.assinadoEm ?? c.enviadoEm ?? c.criadoEm),
+          }))}
         />
       ) : (
         <div className="max-w-2xl">

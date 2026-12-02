@@ -303,6 +303,10 @@ const configSchema = z.object({
     .max(120),
   emissorDocumento: textoOpcional(30),
   emissorCidade: textoOpcional(80),
+  emissorEndereco: textoOpcional(300),
+  emissorRepresentante: textoOpcional(120),
+  emissorEmail: textoOpcional(120),
+  emissorWhatsapp: textoOpcional(20),
   chavePix: textoOpcional(120),
   percentualEntrada: z.coerce
     .number()
