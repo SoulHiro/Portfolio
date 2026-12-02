@@ -1,0 +1,1 @@
+ALTER TABLE "projetos" ADD COLUMN "ultima_etapa_ativa" "etapa_projeto";

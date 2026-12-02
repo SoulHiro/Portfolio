@@ -110,3 +110,67 @@ export const CHECKLIST_PADRAO: Record<TipoProjeto, string[]> = {
   ],
   outro: ["Alinhar o escopo", "Entregar", "Revisão do cliente"],
 };
+
+// ─── Regra de transição entre etapas ────────────────────────────────────────
+// Só Briefing e Design podem ser puladas (às vezes o cliente não quer).
+// Desenvolvimento, Revisão e Publicado nunca: o projeto passa por elas.
+export const ETAPAS_OPCIONAIS: readonly Etapa[] = ["briefing", "design"];
+
+type EtapaTrilho = (typeof TRILHO)[number];
+const noTrilho = (e: Etapa): e is EtapaTrilho =>
+  (TRILHO as readonly string[]).includes(e);
+
+// Para onde o projeto pode ir a partir da etapa atual.
+// Avançar: a próxima etapa, ou mais à frente só pulando etapas opcionais.
+// Voltar: qualquer etapa anterior (fica registrado na linha do tempo).
+// Pausado/cancelado: retoma na etapa em que estava (ultimaAtiva) ou numa anterior.
+export function destinosPermitidos(
+  atual: Etapa,
+  ultimaAtiva: Etapa | null,
+): Set<Etapa> {
+  const destinos = new Set<Etapa>();
+
+  if (!noTrilho(atual)) {
+    const base =
+      ultimaAtiva && noTrilho(ultimaAtiva) ? ultimaAtiva : "proposta";
+    const limite = TRILHO.indexOf(base);
+    for (let i = 0; i <= limite; i++) destinos.add(TRILHO[i]);
+    if (atual === "pausado") destinos.add("cancelado");
+    return destinos;
+  }
+
+  const i = TRILHO.indexOf(atual);
+  for (let j = 0; j < i; j++) destinos.add(TRILHO[j]);
+  for (let j = i + 1; j < TRILHO.length; j++) {
+    destinos.add(TRILHO[j]);
+    if (!ETAPAS_OPCIONAIS.includes(TRILHO[j])) break;
+  }
+  destinos.add("pausado");
+  destinos.add("cancelado");
+  return destinos;
+}
+
+// Etapas opcionais que ficaram para trás num avanço (para registrar "pulou Design")
+export function etapasPuladas(de: Etapa, para: Etapa): Etapa[] {
+  if (!noTrilho(de) || !noTrilho(para)) return [];
+  const a = TRILHO.indexOf(de);
+  const b = TRILHO.indexOf(para);
+  return b > a + 1 ? [...TRILHO.slice(a + 1, b)] : [];
+}
+
+// Por onde o projeto já passou, lido da linha do tempo ("Proposta → Design (pulou Briefing)")
+export function etapasVisitadas(
+  textosDeEtapa: string[],
+  atual: Etapa,
+): Etapa[] {
+  const porNome = new Map(
+    Object.entries(ETAPA_LABEL).map(([e, nome]) => [nome, e as Etapa]),
+  );
+  const vistas = new Set<Etapa>(["proposta", atual]);
+  for (const texto of textosDeEtapa) {
+    const destino = texto.split("→")[1]?.split("(")[0]?.trim();
+    const etapa = destino ? porNome.get(destino) : undefined;
+    if (etapa) vistas.add(etapa);
+  }
+  return [...vistas];
+}

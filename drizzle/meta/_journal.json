@@ -15,6 +15,13 @@
       "when": 1796214606448,
       "tag": "0001_clientes_e_projetos",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796215535617,
+      "tag": "0002_etapa_antes_da_pausa",
+      "breakpoints": true
     }
   ]
 }

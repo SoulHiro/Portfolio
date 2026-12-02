@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatarData } from "@/modules/contatos/formatar";
 import { excluirProjeto } from "@/modules/projetos/actions/projeto-actions";
-import { TIPO_LABEL } from "@/modules/projetos/constantes";
+import { etapasVisitadas, TIPO_LABEL } from "@/modules/projetos/constantes";
 import {
   formatarDia,
   formatarDinheiro,
@@ -131,7 +131,15 @@ export default async function ProjetoPage({ params }: Props) {
         <h2 id="etapas" className={titulosecao}>
           Etapa
         </h2>
-        <TrilhoEtapas projetoId={p.id} etapa={p.etapa} />
+        <TrilhoEtapas
+          projetoId={p.id}
+          etapa={p.etapa}
+          ultimaEtapaAtiva={p.ultimaEtapaAtiva}
+          visitadas={etapasVisitadas(
+            eventos.filter((e) => e.tipo === "etapa").map((e) => e.texto),
+            p.etapa,
+          )}
+        />
       </section>
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">

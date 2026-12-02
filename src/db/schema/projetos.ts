@@ -55,6 +55,8 @@ export const projetos = pgTable(
     nome: text("nome").notNull(),
     tipo: tipoProjetoEnum("tipo").notNull().default("site"),
     etapa: etapaEnum("etapa").notNull().default("proposta"),
+    // Etapa em que estava antes de pausar/cancelar: é de onde o projeto retoma
+    ultimaEtapaAtiva: etapaEnum("ultima_etapa_ativa"),
     // Dinheiro sempre em centavos: soma e compara sem erro de arredondamento
     valorCentavos: integer("valor_centavos"),
     mensalidadeCentavos: integer("mensalidade_centavos"),

@@ -19,7 +19,12 @@ import {
 } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth";
 import { STATUS_LABEL } from "@/modules/contatos/labels";
-import { CHECKLIST_PADRAO, ETAPA_LABEL } from "@/modules/projetos/constantes";
+import {
+  CHECKLIST_PADRAO,
+  destinosPermitidos,
+  ETAPA_LABEL,
+  etapasPuladas,
+} from "@/modules/projetos/constantes";
 import { hojeSP, textoParaCentavos } from "@/modules/projetos/formatar";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
@@ -362,6 +367,7 @@ export async function mudarEtapa(
     const [atual] = await db
       .select({
         etapa: projetos.etapa,
+        ultimaEtapaAtiva: projetos.ultimaEtapaAtiva,
         nome: projetos.nome,
         iniciadoEm: projetos.iniciadoEm,
         entregueEm: projetos.entregueEm,
@@ -372,6 +378,22 @@ export async function mudarEtapa(
       .where(eq(projetos.id, p.data.id));
     if (!atual) return { ok: false, error: "Projeto não encontrado." };
     if (atual.etapa === nova) return { ok: true };
+
+    // A mesma regra da tela, conferida aqui: nada de pular etapa obrigatória
+    if (!destinosPermitidos(atual.etapa, atual.ultimaEtapaAtiva).has(nova)) {
+      return {
+        ok: false,
+        error: `De ${ETAPA_LABEL[atual.etapa]} não dá para ir direto para ${ETAPA_LABEL[nova]}.`,
+      };
+    }
+    const saindoDoTrilho = nova === "pausado" || nova === "cancelado";
+    const ultimaEtapaAtiva =
+      saindoDoTrilho && atual.etapa !== "pausado" && atual.etapa !== "cancelado"
+        ? atual.etapa
+        : saindoDoTrilho
+          ? atual.ultimaEtapaAtiva
+          : null;
+    const puladas = etapasPuladas(atual.etapa, nova);
 
     // Datas preenchidas sozinhas: início ao sair da proposta, entrega ao ir para o ar
     const hoje = hojeSP();
@@ -386,12 +408,22 @@ export async function mudarEtapa(
 
     await db
       .update(projetos)
-      .set({ etapa: nova, iniciadoEm, entregueEm, atualizadoEm: new Date() })
+      .set({
+        etapa: nova,
+        ultimaEtapaAtiva,
+        iniciadoEm,
+        entregueEm,
+        atualizadoEm: new Date(),
+      })
       .where(eq(projetos.id, p.data.id));
     await db.insert(projetoEventos).values({
       projetoId: p.data.id,
       tipo: "etapa",
-      texto: `${ETAPA_LABEL[atual.etapa]} → ${ETAPA_LABEL[nova]}`,
+      texto:
+        `${ETAPA_LABEL[atual.etapa]} → ${ETAPA_LABEL[nova]}` +
+        (puladas.length
+          ? ` (pulou ${puladas.map((e) => ETAPA_LABEL[e]).join(" e ")})`
+          : ""),
     });
 
     // Sincronia com o contato de origem
