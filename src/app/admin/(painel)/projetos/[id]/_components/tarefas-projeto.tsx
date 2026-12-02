@@ -561,8 +561,16 @@ function Timeline({
           </div>
 
           <div className="relative">
-            {/* Linhas de hoje e do prazo atravessam todas as faixas */}
+            {/* Linhas de semana, hoje e prazo atravessam todas as faixas */}
             <div className="pointer-events-none absolute inset-y-0 left-48 right-0">
+              {semanas.map((d) => (
+                <div
+                  key={d}
+                  aria-hidden="true"
+                  className="absolute inset-y-0 border-l border-dashed border-foreground/15"
+                  style={{ left: pos(d) }}
+                />
+              ))}
               <div
                 className="absolute inset-y-0 w-px bg-foreground/60"
                 style={{ left: pos(hoje) }}
@@ -589,19 +597,33 @@ function Timeline({
                 className="border-b border-border/40 py-2"
               >
                 <div className="grid grid-cols-[12rem_1fr] items-center">
-                  <span className="truncate pr-3 text-label-md font-medium">
+                  <span className="flex items-baseline gap-2 truncate pr-3 text-label-md font-medium">
                     {s?.nome ?? "Backlog"}
+                    {ts.length > 0 ? (
+                      <span className="font-mono text-label-xs font-normal text-muted-foreground tabular-nums">
+                        {ts.filter((t) => t.status === "feito").length}/
+                        {ts.length}
+                      </span>
+                    ) : null}
                   </span>
                   <div className="relative h-6">
                     {s?.inicio && s.fim ? (
+                      // Barra da sprint = período dela; o verde enche conforme as tarefas são feitas
                       <div
-                        className="absolute inset-y-1 rounded-sm border border-foreground/30 bg-foreground/[0.06]"
+                        className="absolute inset-y-1 overflow-hidden rounded-sm border border-foreground/30 bg-foreground/[0.06]"
                         style={{
                           left: pos(s.inicio),
                           width: largura(s.inicio, s.fim),
                         }}
-                        title={`${s.nome}: ${formatarDia(s.inicio)} → ${formatarDia(s.fim)}`}
-                      />
+                        title={`${s.nome}: ${formatarDia(s.inicio)} → ${formatarDia(s.fim)} · ${ts.filter((t) => t.status === "feito").length} de ${ts.length} tarefas feitas`}
+                      >
+                        <div
+                          className="h-full bg-emerald-400/50"
+                          style={{
+                            width: `${ts.length ? (ts.filter((t) => t.status === "feito").length / ts.length) * 100 : 0}%`,
+                          }}
+                        />
+                      </div>
                     ) : null}
                   </div>
                 </div>
