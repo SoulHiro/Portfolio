@@ -8,7 +8,7 @@ import {
   desativarLinkAcompanhamento,
   gerarLinkAcompanhamento,
 } from "@/modules/projetos/actions/projeto-actions";
-import { botaoSecundario, titulosecao } from "../../../_components/campos";
+import { botaoSecundario } from "../../../_components/campos";
 
 interface Props {
   projetoId: string;
@@ -68,17 +68,9 @@ export function LinkCliente({
     : `Oi, ${primeiroNome}! Por este link você acompanha o andamento do seu projeto: ${url}`;
 
   return (
-    <section aria-labelledby="link-cliente" className="flex flex-col gap-4">
-      <h2 id="link-cliente" className={titulosecao}>
-        Acompanhamento do cliente
-      </h2>
-
+    <div className="flex flex-col gap-4">
       {!token ? (
         <div className="flex flex-col items-start gap-3">
-          <p className="text-body-sm text-muted-foreground text-pretty">
-            Um link só de leitura com a etapa, as entregas e a data prevista.
-            Sem valores, notas ou cronograma.
-          </p>
           <button
             type="button"
             onClick={gerar}
@@ -152,6 +144,6 @@ export function LinkCliente({
           </div>
         </div>
       )}
-    </section>
+    </div>
   );
 }

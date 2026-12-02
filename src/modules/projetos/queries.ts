@@ -17,6 +17,7 @@ import {
   type Etapa,
   modelosProjeto,
   projetoEventos,
+  projetoSprints,
   projetos,
   projetoTarefas,
   type TipoProjeto,
@@ -146,7 +147,7 @@ export async function buscarProjeto(id: string) {
     .limit(1);
   if (!linha) return null;
 
-  const [eventos, tarefas] = await Promise.all([
+  const [eventos, tarefas, sprints] = await Promise.all([
     db
       .select()
       .from(projetoEventos)
@@ -157,8 +158,13 @@ export async function buscarProjeto(id: string) {
       .from(projetoTarefas)
       .where(eq(projetoTarefas.projetoId, id))
       .orderBy(asc(projetoTarefas.ordem), asc(projetoTarefas.criadoEm)),
+    db
+      .select()
+      .from(projetoSprints)
+      .where(eq(projetoSprints.projetoId, id))
+      .orderBy(asc(projetoSprints.ordem), asc(projetoSprints.criadoEm)),
   ]);
-  return { ...linha, eventos, tarefas };
+  return { ...linha, eventos, tarefas, sprints };
 }
 
 export async function listarClientes(busca?: string) {
@@ -267,7 +273,11 @@ export async function buscarAcompanhamento(token: string) {
 
   const [tarefas, eventos] = await Promise.all([
     db
-      .select({ titulo: projetoTarefas.titulo, feita: projetoTarefas.feita })
+      .select({
+        titulo: projetoTarefas.titulo,
+        feita: projetoTarefas.feita,
+        status: projetoTarefas.status,
+      })
       .from(projetoTarefas)
       .where(eq(projetoTarefas.projetoId, linha.id))
       .orderBy(asc(projetoTarefas.ordem), asc(projetoTarefas.criadoEm)),

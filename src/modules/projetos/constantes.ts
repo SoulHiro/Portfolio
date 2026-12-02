@@ -41,6 +41,22 @@ export const TIPOS_PROJETO = [
 ] as const;
 export const MOEDAS = ["BRL", "USD"] as const;
 
+// Colunas do quadro de tarefas. "Esperando cliente" separa o que está parado por
+// falta de texto, foto ou aprovação: o link de acompanhamento mostra isso ao cliente.
+export const STATUS_TAREFA = [
+  "a_fazer",
+  "fazendo",
+  "esperando",
+  "feito",
+] as const;
+export type StatusTarefa = (typeof STATUS_TAREFA)[number];
+export const STATUS_TAREFA_LABEL: Record<StatusTarefa, string> = {
+  a_fazer: "A fazer",
+  fazendo: "Fazendo",
+  esperando: "Esperando cliente",
+  feito: "Feito",
+};
+
 export type Etapa = (typeof ETAPAS)[number];
 export type TipoProjeto = (typeof TIPOS_PROJETO)[number];
 export type Moeda = (typeof MOEDAS)[number];

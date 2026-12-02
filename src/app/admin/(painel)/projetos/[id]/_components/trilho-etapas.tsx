@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Lock } from "lucide-react";
-import { useEffect, useOptimistic, useState, useTransition } from "react";
+import { useOptimistic, useTransition } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { mudarEtapa } from "@/modules/projetos/actions/projeto-actions";
@@ -30,7 +30,6 @@ export function TrilhoEtapas({
   const [pendente, startTransition] = useTransition();
   // Mostra a etapa nova na hora; se a action falhar, volta sozinha
   const [atual, setAtual] = useOptimistic(etapa);
-  const [confirmarCancelar, setConfirmarCancelar] = useState(false);
 
   const permitidos = destinosPermitidos(atual, ultimaEtapaAtiva);
   const referencia = TRILHO.includes(atual as (typeof TRILHO)[number])
@@ -39,16 +38,8 @@ export function TrilhoEtapas({
   const indiceRef = TRILHO.indexOf(referencia as (typeof TRILHO)[number]);
   const foraDoTrilho = atual === "pausado" || atual === "cancelado";
 
-  // O "tem certeza?" do cancelamento some sozinho depois de alguns segundos
-  useEffect(() => {
-    if (!confirmarCancelar) return;
-    const t = setTimeout(() => setConfirmarCancelar(false), 4000);
-    return () => clearTimeout(t);
-  }, [confirmarCancelar]);
-
   function mudar(nova: Etapa) {
     if (nova === atual || !permitidos.has(nova)) return;
-    setConfirmarCancelar(false);
     startTransition(async () => {
       setAtual(nova);
       const r = await mudarEtapa(projetoId, nova);
@@ -136,54 +127,15 @@ export function TrilhoEtapas({
         })}
       </ol>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm">
-        {foraDoTrilho ? (
-          <span className="text-muted-foreground">
-            Projeto{" "}
-            <strong className="text-foreground">
-              {ETAPA_LABEL[atual].toLowerCase()}
-            </strong>
-            . Retome em {ETAPA_LABEL[referencia]} ou numa etapa anterior.
-          </span>
-        ) : (
-          <span className="text-muted-foreground">
-            Avança uma etapa por vez; Briefing e Design podem ser pulados.
-            Voltar fica registrado.
-          </span>
-        )}
-        {permitidos.has("pausado") ? (
-          <button
-            type="button"
-            onClick={() => mudar("pausado")}
-            disabled={pendente}
-            className="min-h-11 text-label-md text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground"
-          >
-            Pausar
-          </button>
-        ) : null}
-        {permitidos.has("cancelado") ? (
-          <button
-            type="button"
-            onClick={() =>
-              confirmarCancelar
-                ? mudar("cancelado")
-                : setConfirmarCancelar(true)
-            }
-            disabled={pendente}
-            aria-live="polite"
-            className={cn(
-              "min-h-11 text-label-md underline underline-offset-4",
-              confirmarCancelar
-                ? "font-medium text-destructive decoration-destructive"
-                : "text-muted-foreground decoration-border hover:text-destructive",
-            )}
-          >
-            {confirmarCancelar
-              ? "Clique de novo para cancelar"
-              : "Cancelar projeto"}
-          </button>
-        ) : null}
-      </div>
+      {foraDoTrilho ? (
+        <p className="text-body-sm text-muted-foreground">
+          Projeto{" "}
+          <strong className="text-foreground">
+            {ETAPA_LABEL[atual].toLowerCase()}
+          </strong>
+          . Retome em {ETAPA_LABEL[referencia]} ou numa etapa anterior.
+        </p>
+      ) : null}
     </div>
   );
 }

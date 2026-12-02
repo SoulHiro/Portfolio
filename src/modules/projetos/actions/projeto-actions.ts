@@ -15,6 +15,7 @@ import {
   modelosProjeto,
   notas,
   projetoEventos,
+  projetoSprints,
   projetos,
   projetoTarefas,
   TIPOS_PROJETO,
@@ -28,12 +29,21 @@ import {
   ETAPA_LABEL,
   ETAPAS_COM_TEMPO,
   etapasPuladas,
+  STATUS_TAREFA,
 } from "@/modules/projetos/constantes";
 import { hojeSP, textoParaCentavos } from "@/modules/projetos/formatar";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
 const uuid = z.uuid();
+
+// Mudança em tarefa ou sprint também conta como "projeto atualizado" (o cliente vê essa data)
+async function tocarProjeto(projetoId: string) {
+  await db
+    .update(projetos)
+    .set({ atualizadoEm: new Date() })
+    .where(eq(projetos.id, projetoId));
+}
 
 function revalidarTudo() {
   revalidatePath("/admin", "layout");
@@ -541,11 +551,18 @@ export async function excluirProjeto(id: string): Promise<ActionResult> {
 export async function adicionarTarefa(
   projetoId: string,
   titulo: string,
+  sprintId?: string | null,
+  status?: string,
 ): Promise<ActionResult> {
   await requireAdmin();
   const p = z
-    .object({ projetoId: uuid, titulo: z.string().trim().min(1).max(200) })
-    .safeParse({ projetoId, titulo });
+    .object({
+      projetoId: uuid,
+      titulo: z.string().trim().min(1).max(200),
+      sprintId: uuid.nullish(),
+      status: z.enum(STATUS_TAREFA).default("a_fazer"),
+    })
+    .safeParse({ projetoId, titulo, sprintId, status });
   if (!p.success) return { ok: false, error: "Escreva a tarefa." };
   try {
     const [{ ultima }] = await db
@@ -555,8 +572,13 @@ export async function adicionarTarefa(
     await db.insert(projetoTarefas).values({
       projetoId: p.data.projetoId,
       titulo: p.data.titulo,
+      sprintId: p.data.sprintId ?? null,
+      status: p.data.status,
+      feita: p.data.status === "feito",
+      concluidaEm: p.data.status === "feito" ? new Date() : null,
       ordem: (ultima ?? -1) + 1,
     });
+    await tocarProjeto(projetoId);
   } catch {
     return { ok: false, error: "Não foi possível adicionar." };
   }
@@ -576,13 +598,18 @@ export async function marcarTarefa(
   try {
     await db
       .update(projetoTarefas)
-      .set({ feita, concluidaEm: feita ? new Date() : null })
+      .set({
+        feita,
+        status: feita ? "feito" : "a_fazer",
+        concluidaEm: feita ? new Date() : null,
+      })
       .where(
         and(
           eq(projetoTarefas.id, tarefaId),
           eq(projetoTarefas.projetoId, projetoId),
         ),
       );
+    await tocarProjeto(projetoId);
   } catch {
     return { ok: false, error: "Não foi possível atualizar." };
   }
@@ -607,6 +634,7 @@ export async function excluirTarefa(
           eq(projetoTarefas.projetoId, projetoId),
         ),
       );
+    await tocarProjeto(projetoId);
   } catch {
     return { ok: false, error: "Não foi possível excluir." };
   }
@@ -864,6 +892,226 @@ export async function desativarLinkAcompanhamento(
       .where(eq(projetos.id, projetoId));
   } catch {
     return { ok: false, error: "Não foi possível desativar." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+// ─── Tarefas: status, sprint e datas ────────────────────────────────────────
+
+const tarefaSchema = z.object({
+  titulo: z.string().trim().min(1, "Escreva a tarefa.").max(200),
+  status: z.enum(STATUS_TAREFA),
+  sprintId: z
+    .string()
+    .transform((v) => v || null)
+    .pipe(uuid.nullable()),
+  inicio: dataOpcional,
+  fim: dataOpcional,
+});
+
+export type TarefaInput = z.input<typeof tarefaSchema>;
+
+export async function salvarTarefa(
+  projetoId: string,
+  tarefaId: string,
+  input: TarefaInput,
+): Promise<ActionResult> {
+  await requireAdmin();
+  const p = tarefaSchema.safeParse(input);
+  if (
+    !uuid.safeParse(projetoId).success ||
+    !uuid.safeParse(tarefaId).success ||
+    !p.success
+  ) {
+    return {
+      ok: false,
+      error: p.error?.issues[0]?.message ?? "Tarefa inválida.",
+    };
+  }
+  if (p.data.inicio && p.data.fim && p.data.fim < p.data.inicio) {
+    return { ok: false, error: "O fim não pode ser antes do início." };
+  }
+  try {
+    const feita = p.data.status === "feito";
+    const [antes] = await db
+      .select({ status: projetoTarefas.status })
+      .from(projetoTarefas)
+      .where(
+        and(
+          eq(projetoTarefas.id, tarefaId),
+          eq(projetoTarefas.projetoId, projetoId),
+        ),
+      );
+    if (!antes) return { ok: false, error: "Tarefa não encontrada." };
+    await db
+      .update(projetoTarefas)
+      .set({
+        ...p.data,
+        feita,
+        // Mantém a data de conclusão se já estava feita; zera se voltou
+        ...(antes.status !== p.data.status
+          ? { concluidaEm: feita ? new Date() : null }
+          : {}),
+      })
+      .where(eq(projetoTarefas.id, tarefaId));
+    await tocarProjeto(projetoId);
+  } catch {
+    return { ok: false, error: "Não foi possível salvar a tarefa." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+export async function mudarStatusTarefa(
+  projetoId: string,
+  tarefaId: string,
+  status: string,
+): Promise<ActionResult> {
+  await requireAdmin();
+  const p = z.enum(STATUS_TAREFA).safeParse(status);
+  if (
+    !uuid.safeParse(projetoId).success ||
+    !uuid.safeParse(tarefaId).success ||
+    !p.success
+  ) {
+    return { ok: false, error: "Status inválido." };
+  }
+  try {
+    await db
+      .update(projetoTarefas)
+      .set({
+        status: p.data,
+        feita: p.data === "feito",
+        concluidaEm: p.data === "feito" ? new Date() : null,
+      })
+      .where(
+        and(
+          eq(projetoTarefas.id, tarefaId),
+          eq(projetoTarefas.projetoId, projetoId),
+        ),
+      );
+    await tocarProjeto(projetoId);
+  } catch {
+    return { ok: false, error: "Não foi possível mover a tarefa." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+// ─── Sprints ────────────────────────────────────────────────────────────────
+
+const sprintSchema = z.object({
+  nome: z.string().trim().min(1, "Dê um nome à sprint.").max(80),
+  objetivo: texto(500),
+  inicio: dataOpcional,
+  fim: dataOpcional,
+});
+
+export type SprintInput = z.input<typeof sprintSchema>;
+
+export async function salvarSprint(
+  projetoId: string,
+  sprintId: string | null,
+  input: SprintInput,
+): Promise<ActionResult> {
+  await requireAdmin();
+  const p = sprintSchema.safeParse(input);
+  if (!uuid.safeParse(projetoId).success || !p.success) {
+    return {
+      ok: false,
+      error: p.error?.issues[0]?.message ?? "Sprint inválida.",
+    };
+  }
+  if (p.data.inicio && p.data.fim && p.data.fim < p.data.inicio) {
+    return { ok: false, error: "O fim não pode ser antes do início." };
+  }
+  try {
+    if (sprintId) {
+      if (!uuid.safeParse(sprintId).success)
+        return { ok: false, error: "Sprint inválida." };
+      await db
+        .update(projetoSprints)
+        .set(p.data)
+        .where(
+          and(
+            eq(projetoSprints.id, sprintId),
+            eq(projetoSprints.projetoId, projetoId),
+          ),
+        );
+    } else {
+      const [{ ultima }] = await db
+        .select({ ultima: max(projetoSprints.ordem) })
+        .from(projetoSprints)
+        .where(eq(projetoSprints.projetoId, projetoId));
+      await db
+        .insert(projetoSprints)
+        .values({ ...p.data, projetoId, ordem: (ultima ?? -1) + 1 });
+    }
+    await tocarProjeto(projetoId);
+  } catch {
+    return { ok: false, error: "Não foi possível salvar a sprint." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+// As tarefas da sprint voltam para o backlog (não são apagadas)
+export async function excluirSprint(
+  projetoId: string,
+  sprintId: string,
+): Promise<ActionResult> {
+  await requireAdmin();
+  if (!uuid.safeParse(projetoId).success || !uuid.safeParse(sprintId).success) {
+    return { ok: false, error: "Sprint inválida." };
+  }
+  try {
+    await db
+      .delete(projetoSprints)
+      .where(
+        and(
+          eq(projetoSprints.id, sprintId),
+          eq(projetoSprints.projetoId, projetoId),
+        ),
+      );
+  } catch {
+    return { ok: false, error: "Não foi possível excluir a sprint." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+export async function criarTarefa(
+  projetoId: string,
+  input: TarefaInput,
+): Promise<ActionResult> {
+  await requireAdmin();
+  const p = tarefaSchema.safeParse(input);
+  if (!uuid.safeParse(projetoId).success || !p.success) {
+    return {
+      ok: false,
+      error: p.error?.issues[0]?.message ?? "Tarefa inválida.",
+    };
+  }
+  if (p.data.inicio && p.data.fim && p.data.fim < p.data.inicio) {
+    return { ok: false, error: "O fim não pode ser antes do início." };
+  }
+  try {
+    const [{ ultima }] = await db
+      .select({ ultima: max(projetoTarefas.ordem) })
+      .from(projetoTarefas)
+      .where(eq(projetoTarefas.projetoId, projetoId));
+    const feita = p.data.status === "feito";
+    await db.insert(projetoTarefas).values({
+      ...p.data,
+      projetoId,
+      feita,
+      concluidaEm: feita ? new Date() : null,
+      ordem: (ultima ?? -1) + 1,
+    });
+    await tocarProjeto(projetoId);
+  } catch {
+    return { ok: false, error: "Não foi possível criar a tarefa." };
   }
   revalidarTudo();
   return { ok: true };

@@ -33,6 +33,9 @@ const TEXTOS = {
     atualizado: "Atualizado em",
     links: { previa: "Ver a prévia", producao: "Ver o site no ar" },
     pausado: "Projeto pausado no momento. Qualquer dúvida, é só chamar.",
+    precisamos: "Precisamos de você",
+    precisamosTexto:
+      "Estes itens estão esperando algo seu (texto, foto, acesso ou aprovação):",
     cancelado: "Este projeto foi encerrado.",
     rodape: "Feito por Victor M. Santos",
     etapas: {
@@ -66,6 +69,9 @@ const TEXTOS = {
     atualizado: "Updated on",
     links: { previa: "See the preview", producao: "See the live site" },
     pausado: "This project is paused for now. Reach out with any questions.",
+    precisamos: "We need you",
+    precisamosTexto:
+      "These items are waiting on something from you (copy, photos, access or approval):",
     cancelado: "This project has been closed.",
     rodape: "Made by Victor M. Santos",
     etapas: {
@@ -227,6 +233,40 @@ export default async function AcompanharPage({ params }: Props) {
               </a>
             ))}
         </div>
+      ) : null}
+
+      {/* O que está parado esperando o cliente vem antes de tudo: é o que ele pode destravar */}
+      {p.tarefas.some((x) => x.status === "esperando") ? (
+        <section
+          aria-labelledby="precisamos"
+          className="flex flex-col gap-3 rounded-sm border border-amber-300/40 bg-amber-300/[0.06] p-5"
+        >
+          <h2
+            id="precisamos"
+            className="text-body-md font-medium text-amber-100"
+          >
+            {t.precisamos}
+          </h2>
+          <p className="text-body-sm text-muted-foreground">
+            {t.precisamosTexto}
+          </p>
+          <ul className="flex flex-col gap-1.5">
+            {p.tarefas
+              .filter((x) => x.status === "esperando")
+              .map((x) => (
+                <li
+                  key={x.titulo}
+                  className="flex items-start gap-2 text-body-sm"
+                >
+                  <span
+                    className="mt-2 size-1.5 shrink-0 rounded-full bg-amber-300"
+                    aria-hidden="true"
+                  />
+                  {x.titulo}
+                </li>
+              ))}
+          </ul>
+        </section>
       ) : null}
 
       {p.tarefas.length > 0 ? (

@@ -344,10 +344,37 @@ for (const c of clientes) {
       returning id`;
 
     const lista = CHECKLIST[p.tipo] ?? [];
+    // Três sprints de uma semana: a passada, a atual e a próxima
+    const sprintIds = [];
+    if (p.etapa !== "cancelado" && p.etapa !== "proposta") {
+      for (const [k, desloc] of [-14, -7, 0, 7].slice(1).entries()) {
+        const [sp] = await sql`
+          insert into projeto_sprints (projeto_id, nome, objetivo, inicio, fim, ordem)
+          values (${proj.id}, ${`Sprint ${k + 1}`},
+                  ${["Base pronta e conteúdo recebido", "Telas principais funcionando", "Ajustes da revisão e publicação"][k]},
+                  ${dia(desloc - 7)}, ${dia(desloc - 1)}, ${k})
+          returning id`;
+        sprintIds.push(sp.id);
+      }
+    }
     for (const [i, titulo] of lista.entries()) {
       const feita = i < p.feitas;
-      await sql`insert into projeto_tarefas (projeto_id, titulo, feita, ordem, concluida_em)
-                values (${proj.id}, ${titulo}, ${feita}, ${i}, ${feita ? quando(-10 + i) : null})`;
+      // Depois das feitas: uma em andamento, uma esperando o cliente e o resto a fazer
+      const status = feita
+        ? "feito"
+        : i === p.feitas
+          ? "fazendo"
+          : i === p.feitas + 1
+            ? "esperando"
+            : "a_fazer";
+      const sprint = sprintIds.length
+        ? sprintIds[Math.min(Math.floor((i / lista.length) * 3), 2)]
+        : null;
+      const fim = sprint
+        ? dia(-14 + Math.floor((i / lista.length) * 21) + 3)
+        : null;
+      await sql`insert into projeto_tarefas (projeto_id, titulo, feita, status, sprint_id, fim, ordem, concluida_em)
+                values (${proj.id}, ${titulo}, ${feita}, ${status}, ${sprint}, ${fim}, ${i}, ${feita ? quando(-10 + i) : null})`;
     }
 
     // Linha do tempo coerente com a etapa atual
