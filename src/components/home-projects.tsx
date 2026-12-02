@@ -154,7 +154,7 @@ export async function HomeProjects() {
   const doutores: Project = {
     name: "Doutores Palhaços",
     description: t("doutores.description"),
-    technologies: ["Next.js", "TypeScript", "Drizzle ORM", "Neon"],
+    technologies: ["Next.js", "TypeScript", "GSAP", "Resend"],
     liveUrl: "https://doutorespalhacos.com/",
     githubRepo: null,
     image: "/images/doutores-hero.webp",

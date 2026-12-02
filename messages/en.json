@@ -45,7 +45,7 @@
       {
         "name": "Doutores Palhaços (non-profit)",
         "period": "2023 — Present",
-        "desc": "Website rebuilt from scratch in Next.js, with a content panel and monthly maintenance.",
+        "desc": "Website rebuilt from scratch in Next.js, with a gallery per town, donations by QR code and monthly maintenance.",
         "url": "https://doutorespalhacos.com/",
         "cta": "See the site"
       },
@@ -250,7 +250,7 @@
     "case": {
       "title": "The website for",
       "titleHighlight": "Doutores Palhaços.",
-      "body": "Website for a non-profit of clowns who visit hospitals. I built the site, the contact form and the content panel, and I maintain it every month.",
+      "body": "Website for a non-profit of clowns who visit hospitals, rebuilt from scratch: a gallery per town, a supporters page, donations by QR code and the organisation's own email. I maintain it every month.",
       "cta": "See the live site",
       "alt": "Clowns from Doutores Palhaços visiting a child in hospital",
       "others": "More work in the portfolio"

@@ -45,7 +45,7 @@
       {
         "name": "ONG Doutores Palhaços",
         "period": "2023 — Presente",
-        "desc": "Site reconstruído do zero em Next.js, com painel de conteúdo e manutenção mensal.",
+        "desc": "Site reconstruído do zero em Next.js, com galeria por município, doação por QR Code e manutenção mensal.",
         "url": "https://doutorespalhacos.com/",
         "cta": "Ver o site"
       },
@@ -250,7 +250,7 @@
     "case": {
       "title": "O site dos",
       "titleHighlight": "Doutores Palhaços.",
-      "body": "Site da ONG de palhaços que visitam hospitais. Fiz o site, o formulário de contato e o painel de conteúdo, e cuido da manutenção todo mês.",
+      "body": "Site da ONG de palhaços que visitam hospitais, reconstruído do zero: galeria por município, página de apoiadores, doação por QR Code e e-mail próprio da ONG. Cuido da manutenção todo mês.",
       "cta": "Ver o site no ar",
       "alt": "Palhaços da ONG Doutores Palhaços visitando uma criança no hospital",
       "others": "Outros trabalhos no portfólio"
