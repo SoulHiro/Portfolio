@@ -25,12 +25,14 @@ const TEXTOS = {
     titulo: "Recibo",
     numero: "Nº",
     recebiDe: "Recebi de",
+    recebemosDe: "Recebemos de",
     aImportancia: "a importância de",
     referente: "referente a",
     doProjeto: "do projeto",
     pagoEm: "Pagamento recebido em",
     via: "via",
-    documento: "CPF/CNPJ",
+    documento: "CPF",
+    documentoEmpresa: "CNPJ",
     imprimir: "Salvar em PDF ou imprimir",
     dica: "Na janela que abrir, escolha “Salvar como PDF”.",
   },
@@ -38,12 +40,14 @@ const TEXTOS = {
     titulo: "Receipt",
     numero: "No.",
     recebiDe: "Received from",
+    recebemosDe: "Received from",
     aImportancia: "the amount of",
     referente: "for",
     doProjeto: "for the project",
     pagoEm: "Payment received on",
     via: "by",
     documento: "Tax ID",
+    documentoEmpresa: "Company ID (CNPJ)",
     imprimir: "Save as PDF or print",
     dica: "In the dialog, choose “Save as PDF”.",
   },
@@ -56,6 +60,9 @@ export default async function ReciboPage({ params }: Props) {
 
   const en = r.moeda === "USD";
   const t = en ? TEXTOS.en : TEXTOS.pt;
+  // Documento com 14 dígitos = CNPJ: quem recebe é a empresa ("Recebemos de")
+  const empresa =
+    (r.emissor.emissorDocumento ?? "").replace(/\D/g, "").length === 14;
   const valor = formatarDinheiro(r.valorCentavos, r.moeda);
   const dataLonga = new Intl.DateTimeFormat(en ? "en-US" : "pt-BR", {
     day: "numeric",
@@ -98,7 +105,8 @@ export default async function ReciboPage({ params }: Props) {
           </header>
 
           <p className="text-body-lg leading-relaxed text-pretty">
-            {t.recebiDe} <strong className="font-semibold">{pagador}</strong>
+            {empresa ? t.recebemosDe : t.recebiDe}{" "}
+            <strong className="font-semibold">{pagador}</strong>
             {r.clienteCidade ? `, ${r.clienteCidade},` : ""} {t.aImportancia}{" "}
             <strong className="font-semibold">{valor}</strong> (
             {valorPorExtenso(r.valorCentavos, r.moeda)}), {t.referente}{" "}
@@ -124,7 +132,8 @@ export default async function ReciboPage({ params }: Props) {
               </p>
               {r.emissor.emissorDocumento ? (
                 <p className="font-mono text-label-md text-neutral-600">
-                  {t.documento}: {r.emissor.emissorDocumento}
+                  {empresa ? t.documentoEmpresa : t.documento}:{" "}
+                  {r.emissor.emissorDocumento}
                 </p>
               ) : null}
               <p className="text-label-md text-neutral-600">
