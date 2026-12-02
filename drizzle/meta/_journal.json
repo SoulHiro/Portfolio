@@ -8,6 +8,48 @@
       "when": 1796183874225,
       "tag": "0000_contatos_e_login",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796214606448,
+      "tag": "0001_clientes_e_projetos",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796215535617,
+      "tag": "0002_etapa_antes_da_pausa",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796216062884,
+      "tag": "0003_cronograma",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796216370236,
+      "tag": "0004_modelos",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796216578163,
+      "tag": "0005_link_do_cliente",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796217158232,
+      "tag": "0006_sprints_e_status",
+      "breakpoints": true
     }
   ]
 }

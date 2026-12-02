@@ -1,0 +1,231 @@
+import type {
+  ClienteInput,
+  NovoProjetoInput,
+} from "@/modules/projetos/actions/projeto-actions";
+import {
+  MOEDAS,
+  TIPO_LABEL,
+  TIPOS_PROJETO,
+} from "@/modules/projetos/constantes";
+import { areaTexto, campo, opcional, rotulo } from "./campos";
+
+// Campos sem estado próprio: o formulário que os usa lê tudo pelo FormData.
+// O prefixo evita ids repetidos quando cliente e projeto estão na mesma tela.
+
+export function CamposCliente({
+  padrao,
+  prefixo = "c",
+}: {
+  padrao?: Partial<ClienteInput>;
+  prefixo?: string;
+}) {
+  const id = (n: string) => `${prefixo}-${n}`;
+  return (
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="flex flex-col gap-2 sm:col-span-2">
+        <label htmlFor={id("nome")} className={rotulo}>
+          Nome do responsável
+        </label>
+        <input
+          id={id("nome")}
+          name={id("nome")}
+          required
+          maxLength={120}
+          defaultValue={padrao?.nome}
+          className={campo}
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor={id("empresa")} className={rotulo}>
+          Empresa <span className={opcional}>(opcional)</span>
+        </label>
+        <input
+          id={id("empresa")}
+          name={id("empresa")}
+          maxLength={120}
+          defaultValue={padrao?.empresa ?? ""}
+          className={campo}
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor={id("cidade")} className={rotulo}>
+          Cidade <span className={opcional}>(opcional)</span>
+        </label>
+        <input
+          id={id("cidade")}
+          name={id("cidade")}
+          maxLength={80}
+          defaultValue={padrao?.cidade ?? ""}
+          className={campo}
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor={id("whatsapp")} className={rotulo}>
+          WhatsApp <span className={opcional}>(opcional)</span>
+        </label>
+        <input
+          id={id("whatsapp")}
+          name={id("whatsapp")}
+          inputMode="tel"
+          placeholder="(11) 91234-5678"
+          defaultValue={padrao?.whatsapp ?? ""}
+          className={campo}
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor={id("email")} className={rotulo}>
+          E-mail <span className={opcional}>(opcional)</span>
+        </label>
+        <input
+          id={id("email")}
+          name={id("email")}
+          type="email"
+          defaultValue={padrao?.email ?? ""}
+          className={campo}
+        />
+      </div>
+      <div className="flex flex-col gap-2 sm:col-span-2">
+        <label htmlFor={id("observacoes")} className={rotulo}>
+          Observações <span className={opcional}>(opcional)</span>
+        </label>
+        <textarea
+          id={id("observacoes")}
+          name={id("observacoes")}
+          rows={3}
+          maxLength={4000}
+          placeholder="Como prefere ser atendido, horários, quem decide…"
+          defaultValue={padrao?.observacoes ?? ""}
+          className={areaTexto}
+        />
+      </div>
+    </div>
+  );
+}
+
+export function lerCliente(form: FormData, prefixo = "c"): ClienteInput {
+  const v = (n: string) => String(form.get(`${prefixo}-${n}`) ?? "");
+  return {
+    nome: v("nome"),
+    empresa: v("empresa"),
+    email: v("email"),
+    whatsapp: v("whatsapp"),
+    cidade: v("cidade"),
+    observacoes: v("observacoes"),
+  };
+}
+
+export function CamposNovoProjeto({
+  padrao,
+  prefixo = "p",
+}: {
+  padrao?: Partial<NovoProjetoInput>;
+  prefixo?: string;
+}) {
+  const id = (n: string) => `${prefixo}-${n}`;
+  return (
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="flex flex-col gap-2 sm:col-span-2">
+        <label htmlFor={id("nome")} className={rotulo}>
+          Nome do projeto
+        </label>
+        <input
+          id={id("nome")}
+          name={id("nome")}
+          required
+          maxLength={120}
+          placeholder="Site institucional"
+          defaultValue={padrao?.nome}
+          className={campo}
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor={id("tipo")} className={rotulo}>
+          Tipo
+        </label>
+        <select
+          id={id("tipo")}
+          name={id("tipo")}
+          defaultValue={padrao?.tipo ?? "site"}
+          className={campo}
+        >
+          {TIPOS_PROJETO.map((t) => (
+            <option key={t} value={t}>
+              {TIPO_LABEL[t]}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor={id("prazo")} className={rotulo}>
+          Prazo de entrega <span className={opcional}>(opcional)</span>
+        </label>
+        <input
+          id={id("prazo")}
+          name={id("prazo")}
+          type="date"
+          defaultValue={padrao?.prazo ?? ""}
+          className={campo}
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor={id("valor")} className={rotulo}>
+          Valor <span className={opcional}>(opcional)</span>
+        </label>
+        <input
+          id={id("valor")}
+          name={id("valor")}
+          inputMode="decimal"
+          placeholder="1.200,00"
+          defaultValue={padrao?.valor ?? ""}
+          className={campo}
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor={id("moeda")} className={rotulo}>
+          Moeda
+        </label>
+        <select
+          id={id("moeda")}
+          name={id("moeda")}
+          defaultValue={padrao?.moeda ?? "BRL"}
+          className={campo}
+        >
+          {MOEDAS.map((m) => (
+            <option key={m} value={m}>
+              {m === "BRL" ? "Real (R$)" : "Dólar (US$)"}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="flex flex-col gap-2 sm:col-span-2">
+        <label htmlFor={id("escopo")} className={rotulo}>
+          Escopo <span className={opcional}>(opcional)</span>
+        </label>
+        <textarea
+          id={id("escopo")}
+          name={id("escopo")}
+          rows={4}
+          maxLength={8000}
+          placeholder="O que foi combinado: páginas, funções, o que fica de fora…"
+          defaultValue={padrao?.escopo ?? ""}
+          className={areaTexto}
+        />
+      </div>
+    </div>
+  );
+}
+
+export function lerNovoProjeto(
+  form: FormData,
+  prefixo = "p",
+): NovoProjetoInput {
+  const v = (n: string) => String(form.get(`${prefixo}-${n}`) ?? "");
+  return {
+    nome: v("nome"),
+    tipo: v("tipo") as NovoProjetoInput["tipo"],
+    moeda: v("moeda") as NovoProjetoInput["moeda"],
+    valor: v("valor"),
+    prazo: v("prazo"),
+    escopo: v("escopo"),
+  };
+}
