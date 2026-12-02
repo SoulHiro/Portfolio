@@ -72,7 +72,7 @@ const jsonLd = {
       url: "https://www.victormts.dev",
       name: "Victor M. Santos",
       description:
-        "Portfolio, devlog, and lab of Victor M. Santos — software developer and product designer.",
+        "Portfolio of Victor M. Santos — software developer and product designer.",
       author: { "@id": "https://www.victormts.dev/#person" },
       inLanguage: ["pt-BR", "en"],
     },

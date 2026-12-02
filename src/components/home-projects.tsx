@@ -142,7 +142,7 @@ export async function HomeProjects() {
       "Neon",
       "Better Auth",
     ],
-    liveUrl: null,
+    liveUrl: "https://campo-mind.vercel.app/",
     githubRepo: "SoulHiro/CampoMind",
     image: "/images/campomind-banner.webp",
     imageAlt: t("campomind.imageAlt"),
