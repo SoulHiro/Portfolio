@@ -22,15 +22,20 @@ export interface CampoCliente {
   placeholder?: string;
 }
 
+// Prévia do painel: a tela é a mesma do cliente, mas nada é salvo nem enviado
+const AVISO_PREVIA = "Prévia: nada foi salvo nem enviado.";
+
 // Dados que o próprio cliente confere ou completa antes de assinar
 export function DadosCliente({
   token,
   campos,
   faltando,
+  previa = false,
 }: {
   token: string;
   campos: CampoCliente[];
   faltando: boolean;
+  previa?: boolean;
 }) {
   const [pendente, startTransition] = useTransition();
   const [aberto, setAberto] = useState(faltando);
@@ -39,6 +44,11 @@ export function DadosCliente({
     const dados = Object.fromEntries(
       campos.map((c) => [c.chave, String(form.get(c.chave) ?? "")]),
     );
+    if (previa) {
+      toast.info(AVISO_PREVIA);
+      setAberto(false);
+      return;
+    }
     startTransition(async () => {
       const r = await salvarDadosCliente(token, dados);
       if (r.ok) {
@@ -117,12 +127,14 @@ export function Assinar({
   emailMascarado,
   consentimento,
   bloqueado,
+  previa = false,
 }: {
   token: string;
   nomeSugerido: string;
   emailMascarado: string;
   consentimento: string;
   bloqueado: boolean;
+  previa?: boolean;
 }) {
   const [pendente, startTransition] = useTransition();
   const [codigoEnviado, setCodigoEnviado] = useState(false);
@@ -131,6 +143,11 @@ export function Assinar({
   const [codigo, setCodigo] = useState("");
 
   function pedirCodigo() {
+    if (previa) {
+      setCodigoEnviado(true);
+      toast.info(`${AVISO_PREVIA} O cliente receberia o código por e-mail.`);
+      return;
+    }
     startTransition(async () => {
       const r = await enviarCodigo(token);
       if (r.ok) {
@@ -141,6 +158,10 @@ export function Assinar({
   }
 
   function assinar() {
+    if (previa) {
+      toast.info(AVISO_PREVIA);
+      return;
+    }
     startTransition(async () => {
       const r = await assinarContrato(token, {
         codigo,
@@ -201,7 +222,12 @@ export function Assinar({
         <button
           type="button"
           onClick={pedirCodigo}
-          disabled={pendente || bloqueado || !aceito || nome.trim().length < 3}
+          disabled={
+            pendente ||
+            (bloqueado && !previa) ||
+            !aceito ||
+            nome.trim().length < 3
+          }
           className={`${botao} self-start`}
         >
           {pendente ? "Enviando…" : `Enviar código para ${emailMascarado}`}

@@ -1,4 +1,4 @@
-import { Download, MoveLeft } from "lucide-react";
+import { Download, Eye, MoveLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContratoTexto } from "@/components/contrato-texto";
@@ -105,14 +105,27 @@ export default async function ContratoPage({ params }: Props) {
             {c.modeloVersao}
           </p>
         </div>
-        <span
-          className={cn(
-            "rounded-sm border px-3 py-1.5 text-label-md",
-            STATUS[c.status].tom,
-          )}
-        >
-          {STATUS[c.status].texto}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          {c.status !== "cancelado" ? (
+            <Link
+              href={`/admin/previa/contrato/${c.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={botaoSecundario}
+            >
+              <Eye className="size-4" aria-hidden="true" />
+              Ver como o cliente
+            </Link>
+          ) : null}
+          <span
+            className={cn(
+              "rounded-sm border px-3 py-1.5 text-label-md",
+              STATUS[c.status].tom,
+            )}
+          >
+            {STATUS[c.status].texto}
+          </span>
+        </div>
       </header>
 
       {c.status === "rascunho" ? (
@@ -142,7 +155,9 @@ export default async function ContratoPage({ params }: Props) {
               texto={c.texto}
             />
             <section aria-label="Prévia" className="flex flex-col gap-3">
-              <h2 className={titulosecao}>Prévia (atualiza ao salvar)</h2>
+              <h2 className={titulosecao}>
+                Prévia do texto (atualiza ao salvar)
+              </h2>
               <ContratoTexto
                 blocos={blocos}
                 className="max-h-[80svh] overflow-y-auto rounded-sm border border-border/60 p-6"
