@@ -30,14 +30,14 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot"],
         allow: "/",
         // Painel e links de cliente nunca vão para busca
-        disallow: ["/admin", "/acompanhar/", "/recibo/"],
+        disallow: ["/admin", "/acompanhar/", "/recibo/", "/contrato/"],
       },
       // Todo o resto (Googlebot, Bingbot, etc.)
       {
         userAgent: "*",
         allow: "/",
         // Painel e links de cliente nunca vão para busca
-        disallow: ["/admin", "/acompanhar/", "/recibo/"],
+        disallow: ["/admin", "/acompanhar/", "/recibo/", "/contrato/"],
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,

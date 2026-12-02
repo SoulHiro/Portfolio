@@ -6,6 +6,7 @@ import {
   dividirEntradaEntrega,
   mensalidadeParaGerar,
   nomeCompetencia,
+  somarDiasUteis,
 } from "./regras";
 
 // Coisas que o financeiro faz sozinho: chamadas pela mudança de etapa e pelo cron diário.
@@ -127,4 +128,35 @@ export async function gerarMensalidadesDoDia(hoje: string): Promise<number> {
     criadas += r.length;
   }
   return criadas;
+}
+
+// Aprovação da entrega (contrato 3.2 b): o saldo e as parcelas "na aprovação" vencem em 3 dias úteis
+export async function vencerNaAprovacao(projetoId: string, hoje: string) {
+  await db
+    .update(cobrancas)
+    .set({ vencimento: somarDiasUteis(hoje, 3), atualizadoEm: new Date() })
+    .where(
+      and(
+        eq(cobrancas.projetoId, projetoId),
+        isNull(cobrancas.vencimento),
+        isNull(cobrancas.pagoEm),
+        isNull(cobrancas.canceladaEm),
+      ),
+    );
+}
+
+// Publicar exige entrada e saldo pagos (contrato 3.2 b e 3.7)
+export async function saldoEmAberto(projetoId: string): Promise<number> {
+  const linhas = await db
+    .select({ id: cobrancas.id })
+    .from(cobrancas)
+    .where(
+      and(
+        eq(cobrancas.projetoId, projetoId),
+        inArray(cobrancas.tipo, ["entrada", "entrega"]),
+        isNull(cobrancas.pagoEm),
+        isNull(cobrancas.canceladaEm),
+      ),
+    );
+  return linhas.length;
 }

@@ -9,6 +9,7 @@ import {
   projetos,
 } from "@/db/schema";
 import { avisosFinanceiros } from "@/modules/financeiro/aviso";
+import { diasUteisEntre } from "@/modules/financeiro/regras";
 import {
   cronogramaDoProjeto,
   EM_ANDAMENTO,
@@ -26,7 +27,8 @@ export interface ItemAviso {
     | "contato_sem_resposta"
     | "cobranca_atrasada"
     | "cobranca_lembrete"
-    | "nota_pendente";
+    | "nota_pendente"
+    | "revisao_silencio";
   titulo: string;
   detalhe: string;
   url: string;
@@ -51,6 +53,9 @@ export async function montarAvisoDiario(base: string): Promise<ItemAviso[]> {
       prazo: projetos.prazo,
       cronogramaDias: projetos.cronogramaDias,
       atualizadoEm: projetos.atualizadoEm,
+      revisaoAguardando: projetos.revisaoAguardando,
+      revisaoDesde: projetos.revisaoDesde,
+      aprovadoEm: projetos.aprovadoEm,
       cliente: clientes.nome,
     })
     .from(projetos)
@@ -120,6 +125,22 @@ export async function montarAvisoDiario(base: string): Promise<ItemAviso[]> {
         tipo: "etapa_estourada",
         titulo: quem,
         detalhe: `${Math.round(dias)} dias em ${ETAPA_LABEL[p.etapa]} (ideal: ${ideal})`,
+        url,
+      });
+    }
+
+    // Contrato 2.5: 5 dias úteis sem resposta à apresentação ou aos ajustes = aprovado
+    if (
+      p.etapa === "revisao" &&
+      p.revisaoAguardando === "cliente" &&
+      !p.aprovadoEm &&
+      p.revisaoDesde &&
+      diasUteisEntre(p.revisaoDesde, hoje) >= 5
+    ) {
+      itens.push({
+        tipo: "revisao_silencio",
+        titulo: quem,
+        detalhe: `${diasUteisEntre(p.revisaoDesde, hoje)} dias úteis sem resposta na Revisão · pelo contrato (2.5) já conta como aprovado: marque no painel`,
         url,
       });
     }

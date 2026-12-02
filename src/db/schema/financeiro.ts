@@ -74,6 +74,11 @@ export const configFinanceiro = pgTable(
     // CPF ou CNPJ: opcional, aparece no recibo se preenchido
     emissorDocumento: text("emissor_documento"),
     emissorCidade: text("emissor_cidade"),
+    // Qualificação da CONTRATADA no contrato
+    emissorEndereco: text("emissor_endereco"),
+    emissorRepresentante: text("emissor_representante"),
+    emissorEmail: text("emissor_email"),
+    emissorWhatsapp: text("emissor_whatsapp"),
     chavePix: text("chave_pix"),
     percentualEntrada: integer("percentual_entrada").notNull().default(50),
     atualizadoEm: timestamp("atualizado_em", { withTimezone: true })

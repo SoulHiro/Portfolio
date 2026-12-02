@@ -384,3 +384,39 @@ export function descricaoParaCliente(
     return pct ? `Final payment (${pct})` : "Payment on delivery";
   return c.descricao;
 }
+
+// ─── Dias úteis (segunda a sexta; feriados não entram) ───────────────────────
+
+function diaDaSemana(iso: string): number {
+  return new Date(`${iso}T12:00:00Z`).getUTCDay();
+}
+
+function somarDias(iso: string, n: number): string {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+// Data "AAAA-MM-DD" daqui a n dias úteis
+export function somarDiasUteis(iso: string, n: number): string {
+  let atual = iso;
+  let faltam = n;
+  while (faltam > 0) {
+    atual = somarDias(atual, 1);
+    const dia = diaDaSemana(atual);
+    if (dia !== 0 && dia !== 6) faltam--;
+  }
+  return atual;
+}
+
+// Dias úteis entre "de" (exclusive) e "ate" (inclusive)
+export function diasUteisEntre(de: string, ate: string): number {
+  let n = 0;
+  let atual = de;
+  while (atual < ate) {
+    atual = somarDias(atual, 1);
+    const dia = diaDaSemana(atual);
+    if (dia !== 0 && dia !== 6) n++;
+  }
+  return n;
+}

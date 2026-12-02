@@ -23,7 +23,12 @@ import {
 import { requireAdmin } from "@/lib/auth";
 import { STATUS_LABEL } from "@/modules/contatos/labels";
 import {
+  formatarDocumento,
+  validarDocumento,
+} from "@/modules/contratos/documentos";
+import {
   criarEntradaEntregaSeFaltar,
+  saldoEmAberto,
   vencerEntrega,
 } from "@/modules/financeiro/automacoes";
 import {
@@ -103,6 +108,28 @@ const clienteSchema = z.object({
   cidade: texto(80),
   precisaNota: z.boolean().default(false),
   observacoes: texto(4000),
+  // Dados do contrato (opcionais aqui; o contrato pede os que faltarem)
+  tipoPessoa: z.enum(["pf", "pj"]).default("pf"),
+  documento: z
+    .string()
+    .trim()
+    .max(20)
+    .default("")
+    .refine((v) => v === "" || validarDocumento(v), "CPF ou CNPJ inválido.")
+    .transform((v) => (v ? formatarDocumento(v) : null)),
+  razaoSocial: texto(160).default(""),
+  representante: texto(120).default(""),
+  representanteCpf: z
+    .string()
+    .trim()
+    .max(20)
+    .default("")
+    .refine(
+      (v) => v === "" || validarDocumento(v, "cpf"),
+      "CPF do representante inválido.",
+    )
+    .transform((v) => (v ? formatarDocumento(v) : null)),
+  endereco: texto(300).default(""),
 });
 
 export type ClienteInput = z.input<typeof clienteSchema>;
@@ -447,6 +474,18 @@ export async function mudarEtapa(
           ? atual.ultimaEtapaAtiva
           : null;
     const puladas = etapasPuladas(atual.etapa, nova);
+    const noAr = (e: Etapa) => e === "publicado" || e === "manutencao";
+
+    // Contrato 3.2 b e 3.7: só vai para o ar com entrada e saldo pagos
+    if (noAr(nova) && !noAr(atual.etapa)) {
+      const abertas = await saldoEmAberto(p.data.id);
+      if (abertas > 0)
+        return {
+          ok: false,
+          error:
+            "Ainda há entrada ou saldo sem pagamento. Pelo contrato, o projeto só vai para o ar depois do saldo pago: marque como paga no Financeiro.",
+        };
+    }
 
     // Datas preenchidas sozinhas: início ao sair da proposta, entrega ao ir para o ar
     const hoje = hojeSP();
@@ -466,6 +505,11 @@ export async function mudarEtapa(
         ultimaEtapaAtiva,
         iniciadoEm,
         entregueEm,
+        // Entrou em Revisão: a apresentação foi feita e o cliente tem 5 dias úteis (contrato 2.5)
+        ...(nova === "revisao"
+          ? { revisaoAguardando: "cliente" as const, revisaoDesde: hoje }
+          : {}),
+        ...(noAr(nova) ? { revisaoAguardando: null } : {}),
         atualizadoEm: new Date(),
       })
       .where(eq(projetos.id, p.data.id));

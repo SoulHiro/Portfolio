@@ -252,14 +252,19 @@ export function FormDadosProjeto({
           </div>
           <div className="flex flex-col gap-2 sm:col-span-2">
             <label htmlFor="escopo" className={rotulo}>
-              Escopo
+              Escopo{" "}
+              <span className={opcional}>
+                (um item por linha: vira a lista do contrato)
+              </span>
             </label>
             <textarea
               id="escopo"
               name="escopo"
               rows={5}
               maxLength={8000}
-              placeholder="O que foi combinado: páginas, funções, o que fica de fora…"
+              placeholder={
+                "Página inicial\nPágina Sobre\nFormulário de contato com envio por e-mail\nSEO básico"
+              }
               defaultValue={p.escopo ?? ""}
               className={areaTexto}
             />

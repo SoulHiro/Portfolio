@@ -13,6 +13,7 @@ export const SECOES: { tipo: ItemAviso["tipo"]; titulo: string }[] = [
   { tipo: "cobranca_atrasada", titulo: "Cobranças atrasadas" },
   { tipo: "cobranca_lembrete", titulo: "Cobranças para lembrar" },
   { tipo: "nota_pendente", titulo: "Notas fiscais por emitir" },
+  { tipo: "revisao_silencio", titulo: "Aprovação por silêncio" },
   { tipo: "atrasado", titulo: "Atrasados" },
   { tipo: "vencendo", titulo: "Vencendo em até 3 dias" },
   { tipo: "etapa_estourada", titulo: "Etapa passou do tempo ideal" },
