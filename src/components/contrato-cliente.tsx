@@ -1,4 +1,5 @@
 import { Download } from "lucide-react";
+import { cookies } from "next/headers";
 import type { Contrato } from "@/db/schema";
 import {
   type Bloco,
@@ -9,11 +10,13 @@ import {
   numeroContrato,
   paraBlocos,
 } from "@/modules/contratos/render";
+import { COOKIE_TEMA_CONTRATO, lerTema } from "@/modules/contratos/tema";
 import {
   Assinar,
   type CampoCliente,
   DadosCliente,
 } from "./contrato-assinatura";
+import { AlternarTema } from "./contrato-tema";
 import { ContratoTexto } from "./contrato-texto";
 
 export interface TextoAtual {
@@ -35,7 +38,7 @@ const PLACEHOLDER: Record<string, string> = {
 };
 
 // O que o cliente vê no link do contrato. Com `previa`, é a mesma tela no painel, sem salvar nada.
-export function ContratoCliente({
+export async function ContratoCliente({
   c,
   atual,
   previa = false,
@@ -44,6 +47,7 @@ export function ContratoCliente({
   atual: TextoAtual;
   previa?: boolean;
 }) {
+  const tema = lerTema((await cookies()).get(COOKIE_TEMA_CONTRATO)?.value);
   const token = c.token;
   const numero = numeroContrato(atual.ctx.numero, atual.ctx.ano);
   const doc = c.tipo === "aditivo" ? "Aditivo" : "Contrato";
@@ -75,19 +79,25 @@ export function ContratoCliente({
   }));
 
   return (
-    <main className="min-h-svh bg-neutral-200 px-4 py-10 text-neutral-900 md:py-16 print:bg-white print:p-0">
+    <main
+      data-tema={tema}
+      className="contrato-tema min-h-svh bg-neutral-200 px-4 py-10 text-neutral-900 md:py-16 print:bg-white print:p-0"
+    >
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-        <header className="flex flex-col gap-1">
-          <p className="font-mono text-label-xs tracking-widest text-neutral-600 uppercase">
-            {doc} nº {numero}
-          </p>
-          <h1 className="font-display text-h2 tracking-tight text-balance">
-            {c.dados.projetoNome}
-          </h1>
-          <p className="text-body-sm text-neutral-600">
-            {c.dados.contratadaRazaoSocial} e{" "}
-            {c.dados.contratanteRazaoSocial || c.dados.contratanteNome}
-          </p>
+        <header className="flex items-start justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <p className="font-mono text-label-xs tracking-widest text-neutral-600 uppercase">
+              {doc} nº {numero}
+            </p>
+            <h1 className="font-display text-h2 tracking-tight text-balance">
+              {c.dados.projetoNome}
+            </h1>
+            <p className="text-body-sm text-neutral-600">
+              {c.dados.contratadaRazaoSocial} e{" "}
+              {c.dados.contratanteRazaoSocial || c.dados.contratanteNome}
+            </p>
+          </div>
+          <AlternarTema inicial={tema} />
         </header>
 
         {assinado && c.aceite ? (
@@ -135,8 +145,12 @@ export function ContratoCliente({
           </>
         )}
 
-        <article className="rounded-sm bg-[#fbfaf7] p-6 shadow-sm md:p-10 print:p-0 print:shadow-none">
-          <ContratoTexto blocos={blocos} className="text-neutral-900" />
+        <article className="rounded-sm bg-(--papel) p-6 shadow-sm md:p-10 print:p-0 print:shadow-none">
+          <ContratoTexto
+            blocos={blocos}
+            tom="documento"
+            className="text-neutral-900"
+          />
         </article>
 
         {!assinado ? (

@@ -24,6 +24,15 @@
    arquivo), cópia por e-mail para os dois com o PDF anexo, cobranças criadas, projeto e cliente
    atualizados com o que foi assinado.
 
+## Página do cliente
+
+- **Prévia no painel:** botão "Ver como o cliente" no contrato abre `/admin/previa/contrato/[id]`, a mesma
+  tela do cliente (`src/components/contrato-cliente.tsx`), sem salvar nem enviar nada e sem registrar
+  "aberto pelo cliente". Funciona também em rascunho.
+- **Tema claro/escuro só nessa página:** segue o aparelho por padrão; o botão grava a escolha no cookie
+  `contrato-tema` (o servidor já manda no tema certo). O escuro troca as cores dentro de `.contrato-tema`
+  (`globals.css`). Impressão e PDF são sempre claros. O resto do site continua escuro por padrão.
+
 ## O que é registrado
 
 - **Aceite:** nome digitado, e-mail verificado, documento, IP, navegador, idioma, local aproximado pelo IP
