@@ -14,7 +14,7 @@ export async function ServicesCase() {
       <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-14">
         <div className="group relative aspect-[4/3] overflow-hidden rounded-sm md:col-span-7">
           <Image
-            src="/images/doutores-banner.webp"
+            src="/images/doutores-hero.webp"
             alt={t("alt")}
             fill
             sizes="(min-width: 768px) 58vw, 100vw"
