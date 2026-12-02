@@ -84,6 +84,25 @@ export function CamposCliente({
           className={campo}
         />
       </div>
+      <label
+        htmlFor={id("precisaNota")}
+        className="flex min-h-11 cursor-pointer items-start gap-3 sm:col-span-2"
+      >
+        <input
+          id={id("precisaNota")}
+          name={id("precisaNota")}
+          type="checkbox"
+          defaultChecked={padrao?.precisaNota ?? false}
+          className="mt-1 size-4 accent-foreground"
+        />
+        <span className="flex flex-col gap-0.5">
+          <span className={rotulo}>Precisa de nota fiscal</span>
+          <span className="text-body-sm text-muted-foreground">
+            Empresa que lança a despesa: o aviso diário lembra de emitir a NFS-e
+            depois de cada pagamento.
+          </span>
+        </span>
+      </label>
       <div className="flex flex-col gap-2 sm:col-span-2">
         <label htmlFor={id("observacoes")} className={rotulo}>
           Observações <span className={opcional}>(opcional)</span>
@@ -110,6 +129,7 @@ export function lerCliente(form: FormData, prefixo = "c"): ClienteInput {
     email: v("email"),
     whatsapp: v("whatsapp"),
     cidade: v("cidade"),
+    precisaNota: form.get(`${prefixo}-precisaNota`) === "on",
     observacoes: v("observacoes"),
   };
 }

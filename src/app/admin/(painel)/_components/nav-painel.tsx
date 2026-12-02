@@ -20,6 +20,11 @@ const itens = [
     label: "Clientes",
     ativo: (p: string) => p.startsWith("/admin/clientes"),
   },
+  {
+    href: "/admin/financeiro",
+    label: "Financeiro",
+    ativo: (p: string) => p.startsWith("/admin/financeiro"),
+  },
 ];
 
 export function NavPainel() {

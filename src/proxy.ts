@@ -5,5 +5,5 @@ export default createMiddleware(routing);
 
 export const config = {
   // O /admin (painel) fica fora das rotas por idioma
-  matcher: ["/((?!_next|_vercel|admin|acompanhar|api|.*\\..*).*)"],
+  matcher: ["/((?!_next|_vercel|admin|acompanhar|recibo|api|.*\\..*).*)"],
 };

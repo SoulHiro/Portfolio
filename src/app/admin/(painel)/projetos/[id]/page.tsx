@@ -4,6 +4,11 @@ import { notFound } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { formatarData } from "@/modules/contatos/formatar";
 import {
+  buscarConfigFinanceiro,
+  cobrancasDoProjeto,
+} from "@/modules/financeiro/queries";
+import { statusCobranca } from "@/modules/financeiro/regras";
+import {
   cronogramaDoProjeto,
   ETAPAS_COM_TEMPO,
   etapasVisitadas,
@@ -21,6 +26,7 @@ import { linkVoltar } from "../../_components/campos";
 import { EtapaBadge, PrazoTexto } from "../../_components/etapa-badge";
 import { AcoesProjeto } from "./_components/acoes-projeto";
 import { Cronograma, type LinhaCronograma } from "./_components/cronograma";
+import { FinanceiroProjeto } from "./_components/financeiro-projeto";
 import { FormEvento } from "./_components/form-evento";
 import { ItemNota } from "./_components/item-nota";
 import { TarefasProjeto } from "./_components/tarefas-projeto";
@@ -36,6 +42,7 @@ const ABAS = [
   { id: "tarefas", label: "Tarefas" },
   { id: "historico", label: "Histórico" },
   { id: "cronograma", label: "Cronograma" },
+  { id: "financeiro", label: "Financeiro" },
 ] as const;
 type Aba = (typeof ABAS)[number]["id"];
 
@@ -48,9 +55,11 @@ export async function generateMetadata({ params }: Props) {
 export default async function ProjetoPage({ params, searchParams }: Props) {
   const [{ id }, { aba: abaParam }] = await Promise.all([params, searchParams]);
   if (!UUID.test(id)) notFound();
-  const [dados, clientes] = await Promise.all([
+  const [dados, clientes, cobrancas, configFin] = await Promise.all([
     buscarProjeto(id),
     listarClientesParaSelecao(),
+    cobrancasDoProjeto(id),
+    buscarConfigFinanceiro(),
   ]);
   if (!dados) notFound();
   const { projeto: p, cliente, eventos, tarefas, sprints } = dados;
@@ -97,6 +106,9 @@ export default async function ProjetoPage({ params, searchParams }: Props) {
     : null;
 
   const feitas = tarefas.filter((t) => t.status === "feito").length;
+  const cobrancasAtrasadas = cobrancas.filter(
+    (c) => statusCobranca(c, hoje) === "atrasada",
+  ).length;
   const esperando = tarefas.filter((t) => t.status === "esperando").length;
   const base = (process.env.BETTER_AUTH_URL ?? "https://victormts.dev").replace(
     /\/$/,
@@ -192,8 +204,9 @@ export default async function ProjetoPage({ params, searchParams }: Props) {
                   ? eventos.filter((e) => e.tipo === "nota").length
                   : null;
             const alerta =
-              a.id === "cronograma" &&
-              Boolean(previsaoIso && p.prazo && previsaoIso > p.prazo);
+              (a.id === "cronograma" &&
+                Boolean(previsaoIso && p.prazo && previsaoIso > p.prazo)) ||
+              (a.id === "financeiro" && cobrancasAtrasadas > 0);
             return (
               <li key={a.id}>
                 <Link
@@ -223,7 +236,11 @@ export default async function ProjetoPage({ params, searchParams }: Props) {
                         className="size-1.5 rounded-full bg-red-300"
                         aria-hidden="true"
                       />
-                      <span className="sr-only">(previsão passa do prazo)</span>
+                      <span className="sr-only">
+                        {a.id === "financeiro"
+                          ? "(cobrança atrasada)"
+                          : "(previsão passa do prazo)"}
+                      </span>
                     </>
                   ) : null}
                 </Link>
@@ -287,6 +304,19 @@ export default async function ProjetoPage({ params, searchParams }: Props) {
             )}
           </ol>
         </section>
+      ) : aba === "financeiro" ? (
+        <FinanceiroProjeto
+          projetoId={p.id}
+          moeda={p.moeda}
+          valorCentavos={p.valorCentavos}
+          mensalidadeCentavos={p.mensalidadeCentavos}
+          diaVencimento={p.diaVencimento}
+          cobrancas={cobrancas}
+          hoje={hoje}
+          base={base}
+          chavePix={configFin.chavePix}
+          percentualPadrao={configFin.percentualEntrada}
+        />
       ) : (
         <div className="max-w-2xl">
           <Cronograma

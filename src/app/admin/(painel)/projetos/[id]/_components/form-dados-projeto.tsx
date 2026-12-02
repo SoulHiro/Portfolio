@@ -49,6 +49,7 @@ type DadosEditaveis = Pick<
   | "moeda"
   | "valorCentavos"
   | "mensalidadeCentavos"
+  | "diaVencimento"
   | "prazo"
   | "iniciadoEm"
   | "entregueEm"
@@ -81,6 +82,7 @@ export function FormDadosProjeto({
       moeda: v("moeda") as DadosEditaveis["moeda"],
       valor: v("valor"),
       mensalidade: v("mensalidade"),
+      diaVencimento: v("diaVencimento"),
       prazo: v("prazo"),
       iniciadoEm: v("iniciadoEm"),
       entregueEm: v("entregueEm"),
@@ -190,6 +192,23 @@ export function FormDadosProjeto({
               inputMode="decimal"
               placeholder="150,00"
               defaultValue={centavosParaCampo(p.mensalidadeCentavos)}
+              className={campo}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="diaVencimento" className={rotulo}>
+              Dia de vencimento{" "}
+              <span className={opcional}>(da mensalidade)</span>
+            </label>
+            <input
+              id="diaVencimento"
+              name="diaVencimento"
+              type="number"
+              min={1}
+              max={31}
+              inputMode="numeric"
+              placeholder="10"
+              defaultValue={p.diaVencimento ?? ""}
               className={campo}
             />
           </div>
