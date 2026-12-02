@@ -65,6 +65,8 @@ export const projetos = pgTable(
     ultimaEtapaAtiva: etapaEnum("ultima_etapa_ativa"),
     // Dias ideais por etapa definidos neste projeto (vazio = padrão do tipo)
     cronogramaDias: jsonb("cronograma_dias").$type<Cronograma>(),
+    // Link só de leitura para o cliente (null = desativado). Trocar o token invalida o link antigo.
+    tokenAcompanhamento: text("token_acompanhamento").unique(),
     // Dinheiro sempre em centavos: soma e compara sem erro de arredondamento
     valorCentavos: integer("valor_centavos"),
     mensalidadeCentavos: integer("mensalidade_centavos"),

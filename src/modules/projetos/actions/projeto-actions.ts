@@ -1,5 +1,6 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
 import { and, asc, eq, max } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -822,6 +823,47 @@ export async function restaurarModelo(tipo: string): Promise<ActionResult> {
     await db.delete(modelosProjeto).where(eq(modelosProjeto.tipo, p.data));
   } catch {
     return { ok: false, error: "Não foi possível restaurar." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+// ─── Link de acompanhamento do cliente ──────────────────────────────────────
+
+// Gera (ou troca) o link secreto. O token anterior deixa de funcionar na hora.
+export async function gerarLinkAcompanhamento(
+  projetoId: string,
+): Promise<ActionResult> {
+  await requireAdmin();
+  if (!uuid.safeParse(projetoId).success)
+    return { ok: false, error: "Projeto inválido." };
+  // 24 bytes aleatórios em base64url: impossível de adivinhar, curto para o WhatsApp
+  const token = randomBytes(24).toString("base64url");
+  try {
+    await db
+      .update(projetos)
+      .set({ tokenAcompanhamento: token })
+      .where(eq(projetos.id, projetoId));
+  } catch {
+    return { ok: false, error: "Não foi possível gerar o link." };
+  }
+  revalidarTudo();
+  return { ok: true };
+}
+
+export async function desativarLinkAcompanhamento(
+  projetoId: string,
+): Promise<ActionResult> {
+  await requireAdmin();
+  if (!uuid.safeParse(projetoId).success)
+    return { ok: false, error: "Projeto inválido." };
+  try {
+    await db
+      .update(projetos)
+      .set({ tokenAcompanhamento: null })
+      .where(eq(projetos.id, projetoId));
+  } catch {
+    return { ok: false, error: "Não foi possível desativar." };
   }
   revalidarTudo();
   return { ok: true };

@@ -29,11 +29,15 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot"],
         allow: "/",
+        // Painel e links de cliente nunca vão para busca
+        disallow: ["/admin", "/acompanhar/"],
       },
       // Todo o resto (Googlebot, Bingbot, etc.)
       {
         userAgent: "*",
         allow: "/",
+        // Painel e links de cliente nunca vão para busca
+        disallow: ["/admin", "/acompanhar/"],
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,

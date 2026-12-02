@@ -29,6 +29,7 @@ import { Cronograma, type LinhaCronograma } from "./_components/cronograma";
 import { FormDadosProjeto } from "./_components/form-dados-projeto";
 import { FormEvento } from "./_components/form-evento";
 import { ItemNota } from "./_components/item-nota";
+import { LinkCliente } from "./_components/link-cliente";
 import { TrilhoEtapas } from "./_components/trilho-etapas";
 
 type Props = { params: Promise<{ id: string }> };
@@ -245,6 +246,16 @@ export default async function ProjetoPage({ params }: Props) {
 
         <div className="flex flex-col gap-10">
           {/* A chave remonta o formulário quando a etapa preenche datas sozinha */}
+          <LinkCliente
+            projetoId={p.id}
+            base={(
+              process.env.BETTER_AUTH_URL ?? "https://victormts.dev"
+            ).replace(/\/$/, "")}
+            token={p.tokenAcompanhamento}
+            whatsappCliente={cliente.whatsapp}
+            nomeCliente={cliente.nome}
+            emIngles={p.moeda === "USD"}
+          />
           <Cronograma
             key={JSON.stringify(p.cronogramaDias)}
             projetoId={p.id}

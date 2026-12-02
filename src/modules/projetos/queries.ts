@@ -240,3 +240,48 @@ export async function cronogramaDoModelo(tipo: TipoProjeto) {
     .where(eq(modelosProjeto.tipo, tipo));
   return m?.cronograma ?? null;
 }
+
+// Página pública do cliente: só o que ele pode ver (sem valores, notas ou cronograma interno)
+export async function buscarAcompanhamento(token: string) {
+  if (!/^[A-Za-z0-9_-]{32}$/.test(token)) return null;
+  const [linha] = await db
+    .select({
+      id: projetos.id,
+      nome: projetos.nome,
+      etapa: projetos.etapa,
+      ultimaEtapaAtiva: projetos.ultimaEtapaAtiva,
+      moeda: projetos.moeda,
+      prazo: projetos.prazo,
+      entregueEm: projetos.entregueEm,
+      urlProducao: projetos.urlProducao,
+      urlPrevia: projetos.urlPrevia,
+      atualizadoEm: projetos.atualizadoEm,
+      cliente: clientes.nome,
+      empresa: clientes.empresa,
+    })
+    .from(projetos)
+    .innerJoin(clientes, eq(clientes.id, projetos.clienteId))
+    .where(eq(projetos.tokenAcompanhamento, token))
+    .limit(1);
+  if (!linha) return null;
+
+  const [tarefas, eventos] = await Promise.all([
+    db
+      .select({ titulo: projetoTarefas.titulo, feita: projetoTarefas.feita })
+      .from(projetoTarefas)
+      .where(eq(projetoTarefas.projetoId, linha.id))
+      .orderBy(asc(projetoTarefas.ordem), asc(projetoTarefas.criadoEm)),
+    // Só eventos de etapa: servem para marcar o que foi feito e o que foi pulado
+    db
+      .select({ texto: projetoEventos.texto })
+      .from(projetoEventos)
+      .where(
+        and(
+          eq(projetoEventos.projetoId, linha.id),
+          eq(projetoEventos.tipo, "etapa"),
+        ),
+      ),
+  ]);
+  const { id: _id, ...publico } = linha;
+  return { ...publico, tarefas, textosDeEtapa: eventos.map((e) => e.texto) };
+}
