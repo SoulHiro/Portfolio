@@ -642,7 +642,7 @@ export function Hero() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/#contact"
+              href={{ pathname: "/", hash: "contact" }}
               className="flex items-center gap-2.5 bg-foreground rounded-sm px-5 py-2.5 text-label-md font-medium text-background transition-all duration-300 hover:bg-foreground/85"
             >
               {t("cta")}

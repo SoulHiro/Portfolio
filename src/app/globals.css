@@ -227,6 +227,80 @@
   animation: float-gentle 4s ease-in-out infinite reverse;
 }
 
+/* ── Motion e superfícies do navegador ───────────────────────────────────── */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+input,
+textarea {
+  caret-color: var(--foreground);
+}
+
+/* Botões e alvos pressionáveis respondem ao toque */
+.press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Entrada única do topo de /servicos: cada filho entra com --i de atraso */
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+}
+.enter > * {
+  animation: enter-rise 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+}
+
+/* Ao passar o mouse no painel, o desenho de giz se refaz da esquerda para a direita */
+@keyframes chalk-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .chalk-redraw {
+    animation: chalk-wipe 560ms var(--ease-out);
+  }
+}
+
+/* Traço de giz (imagem) revelado pela máscara na entrada do topo */
+@keyframes chalk-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+.chalk-underline {
+  animation: chalk-reveal 900ms var(--ease-in-out) 650ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter > *,
+  .chalk-underline,
+  .group:hover .chalk-redraw {
+    animation: none;
+  }
+  .press:active {
+    transform: none;
+  }
+}
+
 /* Grain overlay — z-index must be positive so it sits above bg-background */
 body::after {
   content: "";

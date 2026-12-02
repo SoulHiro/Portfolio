@@ -99,5 +99,251 @@
     "description": "Available for PJ frontend and fullstack contracts. Reply within 24h.",
     "whatsappCta": "Chat on WhatsApp",
     "whatsappMessage": "Hey Victor! I came across your portfolio and would love to chat."
+  },
+  "Services": {
+    "meta": {
+      "title": "Websites, systems and automations",
+      "description": "Websites from R$ 1,200, custom systems from R$ 4,000 and n8n and AI automations from R$ 800. Written contract, domain in your name, reply within 24h."
+    },
+    "nav": "Services",
+    "hero": {
+      "titleStart": "Websites, systems and",
+      "titleHighlight": "automations",
+      "titleEnd": "for businesses.",
+      "subtitle": "I design, build and launch them. The domain and the code stay in your name, and the contract lists what each stage includes.",
+      "fact": "Websites from R$ 1,200 · Reply within 24h",
+      "primary": "Request a quote",
+      "whatsapp": "Chat on WhatsApp"
+    },
+    "offer": {
+      "title": "What I",
+      "titleHighlight": "build.",
+      "from": "from",
+      "note": "The final price comes in the proposal, after a call about the project. I don't build apps for the App Store or Google Play.",
+      "items": {
+        "sites": {
+          "name": "Websites",
+          "price": "R$ 1,200",
+          "body": "Built for phones first, with SEO and a panel where you edit text and photos.",
+          "kinds": [
+            "Landing page",
+            "Company website",
+            "Portfolio",
+            "Online store"
+          ],
+          "alt": "Chalk drawing of a shop front with a striped awning"
+        },
+        "systems": {
+          "name": "Systems",
+          "price": "R$ 4,000",
+          "body": "With sign-in, a database and control over who reaches each part.",
+          "kinds": [
+            "Internal tool",
+            "Booking and records",
+            "Client area",
+            "Admin dashboard"
+          ],
+          "alt": "Chalk drawing of an open pocket watch showing its gears"
+        },
+        "automations": {
+          "name": "Automations",
+          "price": "R$ 800",
+          "body": "Repetitive tasks handed to n8n or to AI, connecting the tools you already use.",
+          "kinds": [
+            "n8n workflows",
+            "AI customer replies",
+            "Spreadsheet to report",
+            "System integrations"
+          ],
+          "alt": "Chalk drawing of a clockwork wind-up key"
+        }
+      }
+    },
+    "process": {
+      "title": "From request to",
+      "titleHighlight": "live site.",
+      "subtitle": "Five stages, all agreed in writing before work starts.",
+      "steps": {
+        "request": {
+          "name": "Request",
+          "body": "You describe the project through the form or on WhatsApp."
+        },
+        "call": {
+          "name": "Call",
+          "body": "A call to understand the business. Free for up to 30 minutes."
+        },
+        "proposal": {
+          "name": "Proposal and contract",
+          "body": "Scope, deadline and price in writing. 50% to start."
+        },
+        "build": {
+          "name": "Build",
+          "body": "You follow each delivery and get 2 rounds of changes."
+        },
+        "launch": {
+          "name": "Launch",
+          "body": "I publish it on your domain. The other 50% on delivery."
+        }
+      }
+    },
+    "case": {
+      "title": "The website for",
+      "titleHighlight": "Doutores Palhaços.",
+      "body": "Website for a non-profit of clowns who visit hospitals. I built the site, the contact form and the content panel, and I maintain it every month.",
+      "cta": "See the live site",
+      "alt": "Clowns from Doutores Palhaços visiting a child in hospital",
+      "others": "More work in the portfolio"
+    },
+    "care": {
+      "title": "Maintenance from",
+      "titleHighlight": "R$ 150 a month.",
+      "body": "It's optional. Without it, the code and every login stay with you.",
+      "items": [
+        "Hosting and domain renewal",
+        "Up to 2 small changes a month",
+        "Backups and uptime monitoring",
+        "Monthly visits report"
+      ]
+    },
+    "faq": {
+      "title": "Common",
+      "titleHighlight": "questions.",
+      "stillTitle": "Still have a question?",
+      "stillBody": "Ask on WhatsApp. I reply within 24h.",
+      "items": [
+        {
+          "q": "How long does it take?",
+          "a": "It depends on the size of the project. The deadline comes in the proposal, and the contract fixes the delivery date."
+        },
+        {
+          "q": "How do payments work?",
+          "a": "50% to start and 50% on delivery, by Pix or bank slip."
+        },
+        {
+          "q": "Who owns the domain and the site?",
+          "a": "You do. The domain is registered in your name, and the code is yours."
+        },
+        {
+          "q": "Can I edit the site myself?",
+          "a": "Yes. Text and photos change through a panel, with no code."
+        },
+        {
+          "q": "Do you work outside my city?",
+          "a": "Yes. The work is remote, anywhere in Brazil."
+        },
+        {
+          "q": "My budget is below the starting price.",
+          "a": "Tell me anyway. Sometimes a smaller first version can grow later."
+        }
+      ],
+      "stillBodyForm": "Send it through the request form. I reply within 24h."
+    },
+    "order": {
+      "title": "Tell me about your",
+      "titleHighlight": "project.",
+      "subtitle": "I reply within 24h, on the WhatsApp number you give.",
+      "asideTitle": "Rather talk?",
+      "asideBody": "Send a message straight to my WhatsApp Business. Messages only, no calls.",
+      "fields": {
+        "name": "Name",
+        "whatsapp": "WhatsApp",
+        "whatsappHint": "Messages only. With area code.",
+        "email": "Email",
+        "optional": "optional",
+        "kinds": "Project type",
+        "about": "About the project",
+        "aboutPlaceholder": "What you need and what it's for.",
+        "budget": "Budget",
+        "exactBudget": "Amount you have to invest",
+        "deadline": "Deadline",
+        "deadlineDate": "Deadline date",
+        "consentStart": "I agree to be contacted about this request and to the",
+        "consentLink": "privacy policy"
+      },
+      "kinds": {
+        "site": "Website",
+        "store": "Online store",
+        "system": "System",
+        "automation": "Automation",
+        "other": "Other"
+      },
+      "budgets": {
+        "upTo1500": "Up to R$ 1,500",
+        "1500to3000": "R$ 1,500 to 3,000",
+        "3000to6000": "R$ 3,000 to 6,000",
+        "over6000": "Over R$ 6,000",
+        "exact": "I have an exact amount"
+      },
+      "deadlines": {
+        "urgent": "Urgent",
+        "normal": "Normal",
+        "relaxed": "No rush",
+        "date": "I have a date"
+      },
+      "submit": "Send request",
+      "sending": "Sending request",
+      "sentTitle": "Request received.",
+      "sentBody": "I'll reply within 24h on the WhatsApp number you gave.",
+      "sendAnother": "Send another request",
+      "errorSend": "It couldn't be sent right now. Try again or message me on WhatsApp.",
+      "errorFast": "Sent too fast. Check the fields and send again.",
+      "errorLimit": "Too many requests in a row. Wait a few minutes or message me on WhatsApp.",
+      "errors": {
+        "name": "Write your name.",
+        "whatsapp": "Write the WhatsApp number with area code, digits only.",
+        "email": "Check the email or leave it blank.",
+        "kinds": "Pick at least one project type.",
+        "about": "Describe the project in at least 20 characters.",
+        "budget": "Pick a budget range.",
+        "exactBudget": "Write the amount in reais.",
+        "deadline": "Pick a deadline.",
+        "deadlineDate": "Pick a date from tomorrow on.",
+        "consent": "Tick the box so I can reply."
+      },
+      "next": {
+        "title": "What happens next",
+        "items": [
+          "I reply within 24h, on WhatsApp.",
+          "A free call of up to 30 minutes.",
+          "A written proposal with scope, deadline and price."
+        ]
+      }
+    },
+    "whatsappMessage": "Hi Victor. I saw your services page and want to talk about a project."
+  },
+  "Privacy": {
+    "meta": {
+      "title": "Privacy policy",
+      "description": "How data sent through the forms on victormts.dev is used and stored."
+    },
+    "title": "Privacy",
+    "titleHighlight": "policy.",
+    "updated": "Updated on 2 December 2026.",
+    "sections": [
+      {
+        "h": "Who handles the data",
+        "p": "Victor M. Santos, who runs victormts.dev. Contact: contato@victormts.dev."
+      },
+      {
+        "h": "What is collected",
+        "p": "Only what you write in the forms: name, WhatsApp, email (optional) and the project details. The site also counts visits anonymously through Vercel Analytics, with no tracking cookies."
+      },
+      {
+        "h": "What it's for",
+        "p": "To answer your request and prepare a proposal. The data is never sold or used for advertising."
+      },
+      {
+        "h": "Where it's kept",
+        "p": "The request arrives by email, sent through Resend, and stays in the contato@victormts.dev inbox."
+      },
+      {
+        "h": "For how long",
+        "p": "While the conversation about the project lasts and, if the project goes ahead, for the length of the contract."
+      },
+      {
+        "h": "Your rights",
+        "p": "You can ask to see, correct or delete your data at any time by writing to contato@victormts.dev, as Brazil's LGPD (Law 13,709/2018) provides."
+      }
+    ]
   }
 }

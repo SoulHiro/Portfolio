@@ -1,15 +1,25 @@
 import type { MetadataRoute } from "next";
+import { getPathname } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 
 const BASE_URL = "https://www.victormts.dev";
-const LOCALES = ["en", "pt-br"] as const;
 
 export const revalidate = 3600;
 
+// Cada página entra uma vez por idioma, com o endereço traduzido (ex.: /pt-br/servicos e /en/services)
+const PAGES = [
+  { href: "/", priority: 1 },
+  { href: "/servicos", priority: 0.9 },
+  { href: "/privacidade", priority: 0.2 },
+] as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return LOCALES.map((locale) => ({
-    url: `${BASE_URL}/${locale}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 1,
-  }));
+  return PAGES.flatMap(({ href, priority }) =>
+    routing.locales.map((locale) => ({
+      url: `${BASE_URL}${getPathname({ locale, href })}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority,
+    })),
+  );
 }

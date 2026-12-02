@@ -99,5 +99,251 @@
     "description": "Disponível para contratos PJ em frontend e fullstack. Respondo em até 24h.",
     "whatsappCta": "Conversar no WhatsApp",
     "whatsappMessage": "Oi Victor! Encontrei seu portfólio e adoraria conversar."
+  },
+  "Services": {
+    "meta": {
+      "title": "Sites, sistemas e automações",
+      "description": "Sites a partir de R$ 1.200, sistemas a partir de R$ 4.000 e automações com n8n e IA a partir de R$ 800. Contrato, domínio no seu nome e resposta em até 24h."
+    },
+    "nav": "Serviços",
+    "hero": {
+      "titleStart": "Sites, sistemas e",
+      "titleHighlight": "automações",
+      "titleEnd": "para empresas.",
+      "subtitle": "Eu desenho, programo e coloco no ar. Domínio e código ficam no seu nome, e o contrato diz o que entra em cada etapa.",
+      "fact": "Sites a partir de R$ 1.200 · Respondo em até 24h",
+      "primary": "Pedir orçamento",
+      "whatsapp": "Conversar no WhatsApp"
+    },
+    "offer": {
+      "title": "O que eu",
+      "titleHighlight": "faço.",
+      "from": "a partir de",
+      "note": "O valor final sai na proposta, depois de uma conversa sobre o projeto. Não faço aplicativo para App Store ou Google Play.",
+      "items": {
+        "sites": {
+          "name": "Sites",
+          "price": "R$ 1.200",
+          "body": "Feitos para o celular primeiro, com SEO e um painel para você editar textos e fotos.",
+          "kinds": [
+            "Landing page",
+            "Site institucional",
+            "Portfólio",
+            "Loja virtual"
+          ],
+          "alt": "Desenho em giz de uma fachada de loja com toldo listrado"
+        },
+        "systems": {
+          "name": "Sistemas",
+          "price": "R$ 4.000",
+          "body": "Com login, banco de dados e controle de quem acessa cada parte.",
+          "kinds": [
+            "Sistema interno",
+            "Agenda e cadastro",
+            "Área do cliente",
+            "Painel de gestão"
+          ],
+          "alt": "Desenho em giz de um relógio de bolso aberto mostrando as engrenagens"
+        },
+        "automations": {
+          "name": "Automações",
+          "price": "R$ 800",
+          "body": "Tarefas repetidas passadas para o n8n ou para a IA, ligando os sistemas que você já usa.",
+          "kinds": [
+            "Fluxos no n8n",
+            "Atendimento com IA",
+            "Planilha que vira relatório",
+            "Integração entre sistemas"
+          ],
+          "alt": "Desenho em giz de uma chave de dar corda"
+        }
+      }
+    },
+    "process": {
+      "title": "Do pedido ao",
+      "titleHighlight": "site no ar.",
+      "subtitle": "Cinco etapas, todas combinadas por escrito antes de começar.",
+      "steps": {
+        "request": {
+          "name": "Pedido",
+          "body": "Você conta o projeto pelo formulário ou pelo WhatsApp."
+        },
+        "call": {
+          "name": "Conversa",
+          "body": "Uma chamada para entender o negócio. Gratuita até 30 minutos."
+        },
+        "proposal": {
+          "name": "Proposta e contrato",
+          "body": "Escopo, prazo e valor por escrito. 50% para começar."
+        },
+        "build": {
+          "name": "Desenvolvimento",
+          "body": "Você acompanha as entregas e tem 2 rodadas de ajustes."
+        },
+        "launch": {
+          "name": "No ar",
+          "body": "Publico no seu domínio. Os outros 50% na entrega."
+        }
+      }
+    },
+    "case": {
+      "title": "O site dos",
+      "titleHighlight": "Doutores Palhaços.",
+      "body": "Site da ONG de palhaços que visitam hospitais. Fiz o site, o formulário de contato e o painel de conteúdo, e cuido da manutenção todo mês.",
+      "cta": "Ver o site no ar",
+      "alt": "Palhaços da ONG Doutores Palhaços visitando uma criança no hospital",
+      "others": "Outros trabalhos no portfólio"
+    },
+    "care": {
+      "title": "Manutenção a partir de",
+      "titleHighlight": "R$ 150 por mês.",
+      "body": "É opcional. Sem manutenção, o código e os acessos ficam com você.",
+      "items": [
+        "Hospedagem e renovação do domínio",
+        "Até 2 alterações pequenas por mês",
+        "Cópia de segurança e monitoramento",
+        "Relatório mensal de visitas"
+      ]
+    },
+    "faq": {
+      "title": "Perguntas",
+      "titleHighlight": "frequentes.",
+      "stillTitle": "Ficou alguma dúvida?",
+      "stillBody": "Pergunte pelo WhatsApp. Respondo em até 24h.",
+      "items": [
+        {
+          "q": "Quanto tempo leva?",
+          "a": "Depende do tamanho do projeto. O prazo sai na proposta, e o contrato fixa a data de entrega."
+        },
+        {
+          "q": "Como é o pagamento?",
+          "a": "50% para começar e 50% na entrega, por Pix ou boleto."
+        },
+        {
+          "q": "O domínio e o site ficam com quem?",
+          "a": "Com você. O domínio é registrado no seu nome, e o código é seu."
+        },
+        {
+          "q": "Consigo editar o site sozinho?",
+          "a": "Sim. Textos e fotos mudam por um painel, sem mexer em código."
+        },
+        {
+          "q": "Você atende fora da minha cidade?",
+          "a": "Sim. O trabalho é remoto, para todo o Brasil."
+        },
+        {
+          "q": "Meu orçamento é menor que o valor mínimo.",
+          "a": "Conte mesmo assim. Às vezes dá para começar menor e crescer depois."
+        }
+      ],
+      "stillBodyForm": "Mande pelo formulário de pedido. Respondo em até 24h."
+    },
+    "order": {
+      "title": "Conte o seu",
+      "titleHighlight": "projeto.",
+      "subtitle": "Respondo em até 24h, pelo WhatsApp que você informar.",
+      "asideTitle": "Prefere conversar?",
+      "asideBody": "Mande uma mensagem direto no WhatsApp Business. Só mensagens, sem ligação.",
+      "fields": {
+        "name": "Nome",
+        "whatsapp": "WhatsApp",
+        "whatsappHint": "Só mensagens. Com DDD.",
+        "email": "E-mail",
+        "optional": "opcional",
+        "kinds": "Tipo de projeto",
+        "about": "Sobre o projeto",
+        "aboutPlaceholder": "O que você precisa e para quê.",
+        "budget": "Orçamento",
+        "exactBudget": "Valor que você tem para investir",
+        "deadline": "Prazo",
+        "deadlineDate": "Data-limite",
+        "consentStart": "Concordo em ser contatado sobre este pedido e com a",
+        "consentLink": "política de privacidade"
+      },
+      "kinds": {
+        "site": "Site",
+        "store": "Loja virtual",
+        "system": "Sistema",
+        "automation": "Automação",
+        "other": "Outro"
+      },
+      "budgets": {
+        "upTo1500": "Até R$ 1.500",
+        "1500to3000": "R$ 1.500 a 3.000",
+        "3000to6000": "R$ 3.000 a 6.000",
+        "over6000": "Acima de R$ 6.000",
+        "exact": "Tenho um valor exato"
+      },
+      "deadlines": {
+        "urgent": "Urgente",
+        "normal": "Normal",
+        "relaxed": "Sem pressa",
+        "date": "Tenho uma data"
+      },
+      "submit": "Enviar pedido",
+      "sending": "Enviando pedido",
+      "sentTitle": "Pedido recebido.",
+      "sentBody": "Respondo em até 24h pelo WhatsApp que você informou.",
+      "sendAnother": "Enviar outro pedido",
+      "errorSend": "Não deu para enviar agora. Tente de novo ou fale pelo WhatsApp.",
+      "errorFast": "Envio rápido demais. Confira os campos e envie de novo.",
+      "errorLimit": "Muitos pedidos seguidos. Espere alguns minutos ou fale pelo WhatsApp.",
+      "errors": {
+        "name": "Escreva seu nome.",
+        "whatsapp": "Escreva o WhatsApp com DDD, só números.",
+        "email": "Confira o e-mail ou deixe em branco.",
+        "kinds": "Escolha pelo menos um tipo de projeto.",
+        "about": "Conte o projeto em pelo menos 20 letras.",
+        "budget": "Escolha uma faixa de orçamento.",
+        "exactBudget": "Escreva o valor em reais.",
+        "deadline": "Escolha um prazo.",
+        "deadlineDate": "Escolha uma data a partir de amanhã.",
+        "consent": "Marque a caixa para eu poder responder."
+      },
+      "next": {
+        "title": "O que acontece depois",
+        "items": [
+          "Respondo em até 24h, pelo WhatsApp.",
+          "Conversa gratuita de até 30 minutos.",
+          "Proposta por escrito, com escopo, prazo e valor."
+        ]
+      }
+    },
+    "whatsappMessage": "Olá, Victor. Vi a página de serviços e quero falar sobre um projeto."
+  },
+  "Privacy": {
+    "meta": {
+      "title": "Política de privacidade",
+      "description": "Como os dados enviados pelos formulários de victormts.dev são usados e guardados."
+    },
+    "title": "Política de",
+    "titleHighlight": "privacidade.",
+    "updated": "Atualizada em 2 de dezembro de 2026.",
+    "sections": [
+      {
+        "h": "Quem cuida dos dados",
+        "p": "Victor M. Santos, responsável por victormts.dev. Contato: contato@victormts.dev."
+      },
+      {
+        "h": "O que é coletado",
+        "p": "Só o que você escreve nos formulários: nome, WhatsApp, e-mail (opcional) e as informações do projeto. O site também conta visitas de forma anônima pela Vercel Analytics, sem cookies de rastreamento."
+      },
+      {
+        "h": "Para que serve",
+        "p": "Para responder ao seu pedido e preparar a proposta. Os dados não são vendidos nem usados para propaganda."
+      },
+      {
+        "h": "Onde ficam",
+        "p": "O pedido chega por e-mail, enviado pela Resend, e fica guardado na caixa de entrada de contato@victormts.dev."
+      },
+      {
+        "h": "Por quanto tempo",
+        "p": "Enquanto durar a conversa sobre o projeto e, se ele for fechado, pelo prazo do contrato."
+      },
+      {
+        "h": "Seus direitos",
+        "p": "Você pode pedir para ver, corrigir ou apagar seus dados a qualquer momento, pelo e-mail contato@victormts.dev, como prevê a LGPD (Lei 13.709/2018)."
+      }
+    ]
   }
 }
