@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/contact-form";
 import { H2, P } from "@/components/ui/typography";
 import { socialLinks } from "@/lib/social-links";
 
-const EMAIL = "victormts.s1@gmail.com";
+const EMAIL = "contato@victormts.dev";
 
 export async function Contact() {
   const t = await getTranslations("Contact");

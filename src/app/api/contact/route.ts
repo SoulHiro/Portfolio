@@ -6,8 +6,8 @@ import { contactSchema } from "@/lib/schemas/contact";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const FROM = "Victor M. Santos <no-reply@victormts.dev>";
-const TO = "victormts.contato@gmail.com";
+const FROM = "Victor M. Santos <contato@victormts.dev>";
+const TO = "contato@victormts.dev";
 
 // ─── In-memory rate limit (per function instance — best-effort in serverless) ──
 const ipStore = new Map<string, { count: number; resetAt: number }>();
