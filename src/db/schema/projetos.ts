@@ -1,0 +1,116 @@
+import {
+  boolean,
+  date,
+  index,
+  integer,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
+import { ETAPAS, MOEDAS, TIPOS_PROJETO } from "@/modules/projetos/constantes";
+import { contatos } from "./contatos";
+
+export { ETAPAS, MOEDAS, TIPOS_PROJETO };
+export type { Etapa, Moeda, TipoProjeto } from "@/modules/projetos/constantes";
+
+export const etapaEnum = pgEnum("etapa_projeto", ETAPAS);
+export const tipoProjetoEnum = pgEnum("tipo_projeto", TIPOS_PROJETO);
+export const moedaEnum = pgEnum("moeda", MOEDAS);
+
+const criadoEm = () =>
+  timestamp("criado_em", { withTimezone: true }).notNull().defaultNow();
+const atualizadoEm = () =>
+  timestamp("atualizado_em", { withTimezone: true }).notNull().defaultNow();
+
+// Quem paga. Documento e endereço só entram na fase de contratos.
+export const clientes = pgTable(
+  "clientes",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    nome: text("nome").notNull(),
+    empresa: text("empresa"),
+    email: text("email"),
+    whatsapp: text("whatsapp"),
+    cidade: text("cidade"),
+    observacoes: text("observacoes"),
+    // Contato de origem; se o contato for apagado, o cliente continua
+    contatoId: uuid("contato_id")
+      .unique()
+      .references(() => contatos.id, { onDelete: "set null" }),
+    criadoEm: criadoEm(),
+    atualizadoEm: atualizadoEm(),
+  },
+  (t) => [index("clientes_nome_idx").on(t.nome)],
+);
+
+export const projetos = pgTable(
+  "projetos",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    clienteId: uuid("cliente_id")
+      .notNull()
+      .references(() => clientes.id, { onDelete: "cascade" }),
+    nome: text("nome").notNull(),
+    tipo: tipoProjetoEnum("tipo").notNull().default("site"),
+    etapa: etapaEnum("etapa").notNull().default("proposta"),
+    // Dinheiro sempre em centavos: soma e compara sem erro de arredondamento
+    valorCentavos: integer("valor_centavos"),
+    mensalidadeCentavos: integer("mensalidade_centavos"),
+    moeda: moedaEnum("moeda").notNull().default("BRL"),
+    prazo: date("prazo", { mode: "string" }),
+    iniciadoEm: date("iniciado_em", { mode: "string" }),
+    entregueEm: date("entregue_em", { mode: "string" }),
+    escopo: text("escopo"),
+    urlProducao: text("url_producao"),
+    urlPrevia: text("url_previa"),
+    urlRepositorio: text("url_repositorio"),
+    urlNotion: text("url_notion"),
+    criadoEm: criadoEm(),
+    atualizadoEm: atualizadoEm(),
+  },
+  (t) => [
+    index("projetos_cliente_idx").on(t.clienteId),
+    index("projetos_etapa_idx").on(t.etapa),
+  ],
+);
+
+// Linha do tempo do projeto: notas suas e mudanças de etapa
+export const projetoEventos = pgTable(
+  "projeto_eventos",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    projetoId: uuid("projeto_id")
+      .notNull()
+      .references(() => projetos.id, { onDelete: "cascade" }),
+    tipo: text("tipo", { enum: ["nota", "etapa"] })
+      .notNull()
+      .default("nota"),
+    texto: text("texto").notNull(),
+    criadoEm: criadoEm(),
+  },
+  (t) => [index("projeto_eventos_projeto_idx").on(t.projetoId)],
+);
+
+// Checklist de entregas
+export const projetoTarefas = pgTable(
+  "projeto_tarefas",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    projetoId: uuid("projeto_id")
+      .notNull()
+      .references(() => projetos.id, { onDelete: "cascade" }),
+    titulo: text("titulo").notNull(),
+    feita: boolean("feita").notNull().default(false),
+    ordem: integer("ordem").notNull().default(0),
+    criadoEm: criadoEm(),
+    concluidaEm: timestamp("concluida_em", { withTimezone: true }),
+  },
+  (t) => [index("projeto_tarefas_projeto_idx").on(t.projetoId)],
+);
+
+export type Cliente = typeof clientes.$inferSelect;
+export type Projeto = typeof projetos.$inferSelect;
+export type ProjetoEvento = typeof projetoEventos.$inferSelect;
+export type ProjetoTarefa = typeof projetoTarefas.$inferSelect;

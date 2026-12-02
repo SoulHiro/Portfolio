@@ -1,10 +1,11 @@
 import { IconBrandWhatsapp } from "@tabler/icons-react";
-import { Mail, MoveLeft } from "lucide-react";
+import { Mail, MoveLeft, UserCheck, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatarData, formatarWhatsapp } from "@/modules/contatos/formatar";
 import { detalheLabel, ORIGEM_LABEL } from "@/modules/contatos/labels";
 import { buscarContato, listarEtiquetas } from "@/modules/contatos/queries";
+import { clienteDoContato } from "@/modules/projetos/queries";
 import { StatusBadge } from "../../_components/status-badge";
 import { EditorEtiquetas } from "./_components/editor-etiquetas";
 import { ExcluirContato } from "./_components/excluir-contato";
@@ -27,9 +28,10 @@ const botaoContato =
 export default async function ContatoPage({ params }: Props) {
   const { id } = await params;
   if (!UUID.test(id)) notFound();
-  const [dados, sugestoes] = await Promise.all([
+  const [dados, sugestoes, cliente] = await Promise.all([
     buscarContato(id),
     listarEtiquetas(),
+    clienteDoContato(id),
   ]);
   if (!dados) notFound();
   const { contato: c, linhaDoTempo } = dados;
@@ -75,6 +77,24 @@ export default async function ContatoPage({ params }: Props) {
               <Mail className="size-4" aria-hidden="true" />
               {c.email}
             </a>
+          ) : null}
+          {/* Fechou negócio: vira cliente com o primeiro projeto; se já virou, leva até ele */}
+          {cliente ? (
+            <Link
+              href={`/admin/clientes/${cliente.id}`}
+              className={botaoContato}
+            >
+              <UserCheck className="size-4" aria-hidden="true" />
+              Ver cliente
+            </Link>
+          ) : c.status !== "perdido" ? (
+            <Link
+              href={`/admin/contatos/${c.id}/converter`}
+              className="press inline-flex min-h-11 items-center gap-2 rounded-sm bg-foreground px-4 text-label-md font-medium text-background hover:bg-foreground/85"
+            >
+              <UserPlus className="size-4" aria-hidden="true" />
+              Virar cliente
+            </Link>
           ) : null}
         </div>
       </header>

@@ -8,6 +8,13 @@
       "when": 1796183874225,
       "tag": "0000_contatos_e_login",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796214606448,
+      "tag": "0001_clientes_e_projetos",
+      "breakpoints": true
     }
   ]
 }
