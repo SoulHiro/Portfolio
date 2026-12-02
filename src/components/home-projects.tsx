@@ -158,7 +158,6 @@ export async function HomeProjects() {
     githubRepo: null,
     image: "/images/doutores-hero.webp",
     imageAlt: t("doutores.imageAlt"),
-    status: "Redesign",
   };
 
   return (
