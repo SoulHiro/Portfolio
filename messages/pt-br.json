@@ -15,7 +15,7 @@
     "bioTitle": "Quem sou.",
     "remote": "Trabalho remoto",
     "languages": "PT Nativo · EN Básico",
-    "bio": "Engenheiro fullstack freelancer há 2 anos, levando produtos do zero à produção solo, arquitetura, frontend, infraestrutura. Atuei em ecommerce e SaaS. Penso no que vai ser entregue e por que deveria existir.",
+    "bio": "Engenheiro fullstack freelancer desde 2022 e programando desde 2017, quando comecei com Lua no Roblox. Levo produtos do zero à produção sozinho, da arquitetura à infraestrutura. Hoje estudo IA aplicada a produtos.",
     "cta": "Entrar em contato",
     "cvCta": "Curriculum Vitae"
   },
@@ -30,20 +30,54 @@
     "item3Desc": "Como founder, pergunto o porquê antes do como. Me importo com o problema sendo resolvido, não apenas com a stack que o resolve."
   },
   "Experience": {
-    "title": "Linha do",
-    "titleHighlight": "tempo",
-    "item1Period": "2022",
-    "item1Role": "Desenvolvedor Frontend",
-    "item1Field": "Freelance",
-    "item1Desc": "Desenvolvi o site de um restaurante do zero em HTML, CSS e JavaScript. Frontend completo e estático, com pedidos integrados via WhatsApp.",
-    "item2Period": "2023 — Presente",
-    "item2Role": "SOS Bom Humor Doutores Palhaços",
-    "item2Field": "Frontend & Fullstack",
-    "item2Desc": "Criei e mantenho o site institucional dos Doutores Palhaços, ONG brasileira que leva humor e arte a crianças hospitalizadas.",
-    "item3Period": "2024 — Presente",
-    "item3Role": "Engenheiro Fullstack Freelancer",
-    "item3Field": "Frontend & Fullstack",
-    "item3Desc": "Construindo aplicações web em React e Next.js para clientes em ecommerce e SaaS."
+    "title": "Experiência",
+    "titleHighlight": "profissional.",
+    "intro": "Trabalho como freelancer, com contrato e cliente direto, do primeiro site pago em 2022 até hoje.",
+    "cv": "Baixar currículo",
+    "role": {
+      "period": "2022 — Presente",
+      "name": "Desenvolvedor Fullstack Freelancer",
+      "field": "Sites, sistemas e manutenção",
+      "desc": "Planejo, desenvolvo e mantenho sites e sistemas para pequenas empresas e organizações, da primeira conversa à publicação."
+    },
+    "clientsTitle": "Clientes",
+    "clients": [
+      {
+        "name": "ONG Doutores Palhaços",
+        "period": "2023 — Presente",
+        "desc": "Site reconstruído do zero em Next.js, com painel de conteúdo e manutenção mensal.",
+        "url": "https://doutorespalhacos.com/",
+        "cta": "Ver o site"
+      },
+      {
+        "name": "Restaurante local",
+        "period": "2022",
+        "desc": "Site em HTML, CSS e JavaScript, com pedidos pelo WhatsApp. Primeiro cliente pago."
+      }
+    ],
+    "pathTitle": "Trajetória",
+    "path": [
+      {
+        "year": "2017",
+        "text": "Lua e servidores no Roblox"
+      },
+      {
+        "year": "2019",
+        "text": "Python e bots para o Discord"
+      },
+      {
+        "year": "2022",
+        "text": "JavaScript e o primeiro cliente"
+      },
+      {
+        "year": "2024",
+        "text": "Next.js, React e Tailwind"
+      },
+      {
+        "year": "2026",
+        "text": "IA aplicada: LLMs, RAG e agentes"
+      }
+    ]
   },
   "About": {
     "label": "QUEM EU SOU",

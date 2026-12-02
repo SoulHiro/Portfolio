@@ -1,228 +1,127 @@
-"use client";
-
+import { ArrowUpRight, Download } from "lucide-react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import { getTranslations } from "next-intl/server";
+import { secondaryButton } from "@/lib/buttons";
 
-export function Experience() {
-  const t = useTranslations("Experience");
+type Client = {
+  name: string;
+  period: string;
+  desc: string;
+  url?: string;
+  cta?: string;
+};
 
-  const items = [
-    {
-      period: t("item1Period"),
-      role: t("item1Role"),
-      field: t("item1Field"),
-      description: t("item1Desc"),
-    },
-    {
-      period: t("item2Period"),
-      role: t("item2Role"),
-      field: t("item2Field"),
-      description: t("item2Desc"),
-    },
-    {
-      period: t("item3Period"),
-      role: t("item3Role"),
-      field: t("item3Field"),
-      description: t("item3Desc"),
-    },
-  ];
+type Step = { year: string; text: string };
 
-  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    let cancelled = false;
-    let mm: { revert: () => void } | undefined;
-
-    const init = async () => {
-      const { gsap } = await import("gsap");
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-      if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
-
-      const rows = rowRefs.current.filter(Boolean) as HTMLDivElement[];
-      const media = gsap.matchMedia();
-      mm = media;
-
-      // Desktop: cells slide in from their own side and out again at the top
-      // Só anima quando a pessoa não pediu para reduzir movimento
-      media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        rows.forEach((row) => {
-          const left = row.querySelector<HTMLElement>("[data-cell='left']");
-          const right = row.querySelector<HTMLElement>("[data-cell='right']");
-
-          for (const [el, dir, endIn] of [
-            [left, -1, "top 55%"],
-            [right, 1, "top 50%"],
-          ] as const) {
-            if (!el) continue;
-            gsap.fromTo(
-              el,
-              { opacity: 0, x: 28 * dir },
-              {
-                opacity: 1,
-                x: 0,
-                ease: "power2.out",
-                scrollTrigger: {
-                  trigger: row,
-                  start: "top 88%",
-                  end: endIn,
-                  scrub: 0.6,
-                },
-              },
-            );
-            gsap.fromTo(
-              el,
-              { opacity: 1, x: 0 },
-              {
-                opacity: 0,
-                x: 28 * dir,
-                ease: "power2.in",
-                immediateRender: false,
-                scrollTrigger: {
-                  trigger: row,
-                  start: "top 8%",
-                  end: "top -20%",
-                  scrub: 0.6,
-                },
-              },
-            );
-          }
-        });
-      });
-
-      // Mobile: single-column timeline — period then content rise in.
-      // No exit fade: tall rows would fade while still being read.
-      media.add("(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)", () => {
-        rows.forEach((row) => {
-          const cells = row.querySelectorAll<HTMLElement>("[data-cell]");
-          gsap.fromTo(
-            cells,
-            { opacity: 0, y: 24 },
-            {
-              opacity: 1,
-              y: 0,
-              ease: "power2.out",
-              stagger: 0.15,
-              scrollTrigger: {
-                trigger: row,
-                start: "top 90%",
-                end: "top 62%",
-                scrub: 0.6,
-              },
-            },
-          );
-        });
-      });
-    };
-
-    init();
-
-    return () => {
-      cancelled = true;
-      mm?.revert();
-    };
-  }, []);
+// Experiência profissional: uma função (freelancer) com os clientes dentro dela,
+// e a trajetória de estudo separada, para não confundir anos de estudo com anos de trabalho
+export async function Experience() {
+  const t = await getTranslations("Experience");
+  const clients = t.raw("clients") as Client[];
+  const path = t.raw("path") as Step[];
 
   return (
-    <section
-      id="experience"
-      className="py-16 md:py-24 relative overflow-visible"
-    >
-      <h2 className="font-display text-display-md tracking-tight leading-tight text-center mb-12 lg:mb-20">
-        {t("title") && `${t("title")} `}
-        <span className="italic text-muted-foreground">
-          {t("titleHighlight")}
-        </span>
-      </h2>
+    <section id="experience" className="relative py-16 md:py-28">
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-14">
+        {/* Coluna da esquerda: título, contexto e currículo */}
+        <div
+          data-reveal
+          className="flex flex-col gap-6 md:sticky md:top-32 md:col-span-4 md:self-start"
+        >
+          <h2 className="font-display text-display-sm tracking-tight leading-tight">
+            {t("title")}{" "}
+            <span className="italic text-muted-foreground">{t("titleHighlight")}</span>
+          </h2>
+          <p className="max-w-xs text-body-md text-muted-foreground text-pretty">
+            {t("intro")}
+          </p>
+          <a href="/cv.pdf" download className={`${secondaryButton} self-start`}>
+            {t("cv")}
+            <Download className="size-4" aria-hidden="true" />
+          </a>
+          <Image
+            src="/pawn.svg"
+            alt=""
+            aria-hidden="true"
+            width={175}
+            height={307}
+            className="float-anim-slow mt-6 hidden h-auto w-14 opacity-50 md:block"
+          />
+        </div>
 
-      {/* Pawn — anchored beside item 1 (2022 start), left of timeline */}
-      <div
-        className="absolute left-[calc(50%-22rem)] top-[14rem] pointer-events-none select-none float-anim hidden lg:block"
-        aria-hidden="true"
-      >
-        <Image
-          src="/pawn.svg"
-          alt=""
-          width={175}
-          height={307}
-          className="w-16 h-auto opacity-60 drop-shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
-        />
-      </div>
+        {/* Coluna da direita: a função e os clientes */}
+        <div className="flex flex-col gap-14 md:col-span-8">
+          <article data-reveal className="flex flex-col gap-3">
+            <span className="font-mono text-label-xs tracking-widest text-muted-foreground">
+              {t("role.period")}
+            </span>
+            <h3 className="font-display text-h2 italic leading-tight tracking-tight">
+              {t("role.name")}
+            </h3>
+            <span className="font-mono text-label-xs tracking-wide text-muted-foreground/85">
+              {t("role.field")}
+            </span>
+            <p className="max-w-prose text-body-md text-muted-foreground text-pretty">
+              {t("role.desc")}
+            </p>
 
-      {/* Palette — anchored beside item 3 (Freelance), right of timeline */}
-      <div
-        className="absolute right-[calc(45%-22rem)] bottom-64 pointer-events-none select-none float-anim-slow hidden lg:block"
-        aria-hidden="true"
-      >
-        <Image
-          src="/palette.svg"
-          alt=""
-          width={303}
-          height={278}
-          className="w-24 h-auto opacity-55 drop-shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
-        />
-      </div>
-
-      <div className="max-w-3xl mx-auto">
-        {items.map((item, index) => {
-          const yearLeft = index % 2 === 0;
-          const isLast = index === items.length - 1;
-
-          // Mobile: [dot | period / content]. Desktop: alternating
-          // [left | dot | right] — same nodes, placed by grid lines.
-          return (
-            <div
-              key={item.period + item.role}
-              ref={(el) => {
-                rowRefs.current[index] = el;
-              }}
-              className="grid grid-cols-[12px_1fr] gap-x-5 lg:grid-cols-[1fr_36px_1fr] lg:gap-x-0"
-            >
-              {/* Period */}
-              <div
-                data-cell={yearLeft ? "left" : "right"}
-                className={`col-start-2 row-start-1 flex items-start pb-2 lg:row-start-1 lg:pb-0 lg:pt-1.5 ${
-                  yearLeft
-                    ? "lg:col-start-1 lg:pr-8 lg:justify-end"
-                    : "lg:col-start-3 lg:pl-8 lg:justify-start"
-                }`}
-              >
-                <span className="font-mono text-label-xs text-muted-foreground tracking-widest">
-                  {item.period}
-                </span>
-              </div>
-
-              {/* Center: dot + line */}
-              <div className="col-start-1 row-start-1 row-span-2 flex flex-col items-center lg:col-start-2 lg:row-span-1">
-                <div className="size-2 rounded-full bg-foreground/35 mt-1 lg:mt-1.5 shrink-0" />
-                {!isLast && <div className="w-px flex-1 bg-border/50 mt-3" />}
-              </div>
-
-              {/* Content */}
-              <div
-                data-cell={yearLeft ? "right" : "left"}
-                className={`col-start-2 row-start-2 flex justify-start lg:row-start-1 ${
-                  yearLeft ? "lg:col-start-3 lg:pl-8" : "lg:col-start-1 lg:pr-8"
-                }`}
-              >
-                <div
-                  className={`flex flex-col gap-2 ${yearLeft ? "" : "lg:text-right"} ${isLast ? "" : "pb-14 lg:pb-20"}`}
+            <h4 className="mt-6 font-mono text-label-xs uppercase tracking-widest text-muted-foreground">
+              {t("clientsTitle")}
+            </h4>
+            <ul className="flex flex-col">
+              {clients.map((client) => (
+                <li
+                  key={client.name}
+                  className="grid grid-cols-1 gap-1 border-t border-border/60 py-5 last:border-b sm:grid-cols-[1fr_auto] sm:gap-x-6"
                 >
-                  <h3 className="font-display text-h3 italic leading-tight tracking-tight">
-                    {item.role}
-                  </h3>
-                  <span className="font-mono text-label-xs text-muted-foreground/85 tracking-wide">
-                    {item.field}
+                  <p className="font-display text-h4 tracking-tight">{client.name}</p>
+                  <span className="font-mono text-label-xs tracking-widest text-muted-foreground sm:text-right">
+                    {client.period}
                   </span>
-                  <p className="text-body-sm text-muted-foreground font-light leading-relaxed">
-                    {item.description}
+                  <p className="max-w-prose text-body-sm text-muted-foreground text-pretty sm:col-span-2">
+                    {client.desc}
                   </p>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+                  {client.url && (
+                    <a
+                      href={client.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/link mt-2 inline-flex min-h-11 w-fit items-center gap-1.5 text-label-md text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground sm:col-span-2"
+                    >
+                      {client.cta}
+                      <ArrowUpRight
+                        className="size-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          {/* Trajetória: de onde veio, em uma linha por marco */}
+          <div data-reveal className="flex flex-col gap-5">
+            <h4 className="font-mono text-label-xs uppercase tracking-widest text-muted-foreground">
+              {t("pathTitle")}
+            </h4>
+            <ol className="grid grid-cols-1 gap-x-4 sm:grid-cols-5">
+              {path.map((step) => (
+                <li
+                  key={step.year}
+                  className="flex gap-4 border-t border-border/60 py-3 sm:flex-col sm:gap-1.5 sm:py-4"
+                >
+                  <span className="w-12 shrink-0 font-mono text-label-sm tabular-nums text-foreground/90">
+                    {step.year}
+                  </span>
+                  <span className="text-body-sm text-muted-foreground text-pretty">
+                    {step.text}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </div>
     </section>
   );

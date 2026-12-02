@@ -15,7 +15,7 @@
     "bioTitle": "Who I am.",
     "remote": "Remote work",
     "languages": "PT Native · EN Basic",
-    "bio": "Freelance fullstack engineer for 2 years, taking products from zero to production solo, architecture, frontend, infrastructure. Worked across ecommerce and SaaS. I think about what ships and why it should exist.",
+    "bio": "Freelance fullstack engineer since 2022, and writing code since 2017, when I started with Lua on Roblox. I take products from zero to production on my own, from architecture to infrastructure. Today I study AI applied to products.",
     "cta": "Get in touch",
     "cvCta": "Curriculum Vitae"
   },
@@ -30,20 +30,54 @@
     "item3Desc": "As a founder, I ask why before how. I care about the problem being solved, not just the stack solving it."
   },
   "Experience": {
-    "title": "",
-    "titleHighlight": "Timeline",
-    "item1Period": "2022",
-    "item1Role": "Frontend Developer",
-    "item1Field": "Freelance",
-    "item1Desc": "Built a restaurant website from scratch in HTML, CSS, and JavaScript. Complete static frontend with order flow via WhatsApp.",
-    "item2Period": "2023 — Present",
-    "item2Role": "SOS Bom Humor Doutores Palhaços",
-    "item2Field": "Frontend & Fullstack",
-    "item2Desc": "Built and maintain the institutional website for Doutores Palhaços, a Brazilian NGO bringing humor and art to hospitalized children.",
-    "item3Period": "2024 — Present",
-    "item3Role": "Freelance Fullstack Engineer",
-    "item3Field": "Frontend & Fullstack",
-    "item3Desc": "Building production web applications in React and Next.js for clients across ecommerce and SaaS."
+    "title": "Professional",
+    "titleHighlight": "experience.",
+    "intro": "I work as a freelancer, under contract and directly with clients, from my first paid site in 2022 to today.",
+    "cv": "Download CV",
+    "role": {
+      "period": "2022 — Present",
+      "name": "Freelance Fullstack Developer",
+      "field": "Websites, systems and maintenance",
+      "desc": "I plan, build and maintain websites and systems for small businesses and organisations, from the first call to launch."
+    },
+    "clientsTitle": "Clients",
+    "clients": [
+      {
+        "name": "Doutores Palhaços (non-profit)",
+        "period": "2023 — Present",
+        "desc": "Website rebuilt from scratch in Next.js, with a content panel and monthly maintenance.",
+        "url": "https://doutorespalhacos.com/",
+        "cta": "See the site"
+      },
+      {
+        "name": "Local restaurant",
+        "period": "2022",
+        "desc": "Website in HTML, CSS and JavaScript, with orders through WhatsApp. My first paid client."
+      }
+    ],
+    "pathTitle": "Path",
+    "path": [
+      {
+        "year": "2017",
+        "text": "Lua and Roblox servers"
+      },
+      {
+        "year": "2019",
+        "text": "Python and Discord bots"
+      },
+      {
+        "year": "2022",
+        "text": "JavaScript and a first client"
+      },
+      {
+        "year": "2024",
+        "text": "Next.js, React and Tailwind"
+      },
+      {
+        "year": "2026",
+        "text": "Applied AI: LLMs, RAG and agents"
+      }
+    ]
   },
   "About": {
     "label": "WHO I AM",
