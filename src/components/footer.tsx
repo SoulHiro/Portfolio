@@ -36,7 +36,10 @@ export async function Footer() {
           </Link>
         </nav>
 
-        <ul aria-label={t("social")} className="flex items-center gap-1 md:-mr-3">
+        <ul
+          aria-label={t("social")}
+          className="flex items-center gap-1 md:-mr-3"
+        >
           {socialLinks.map(({ href, icon: Icon, label }) => (
             <li key={label}>
               <a

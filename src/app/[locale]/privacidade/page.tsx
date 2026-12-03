@@ -13,7 +13,8 @@ const BASE_URL = "https://www.victormts.dev";
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Privacy.meta" });
-  const url = (l: Locale) => `${BASE_URL}${getPathname({ locale: l, href: "/privacidade" })}`;
+  const url = (l: Locale) =>
+    `${BASE_URL}${getPathname({ locale: l, href: "/privacidade" })}`;
 
   return {
     title: t("title"),
@@ -40,15 +41,21 @@ export default async function PrivacyPage({ params }: Props) {
       <header className="flex flex-col gap-3">
         <H1>
           {t("title")}{" "}
-          <span className="italic text-muted-foreground">{t("titleHighlight")}</span>
+          <span className="italic text-muted-foreground">
+            {t("titleHighlight")}
+          </span>
         </H1>
-        <p className="font-mono text-label-sm text-muted-foreground/80">{t("updated")}</p>
+        <p className="font-mono text-label-sm text-muted-foreground/80">
+          {t("updated")}
+        </p>
       </header>
 
       {sections.map((s) => (
         <section key={s.h} className="flex flex-col gap-2">
           <h2 className="font-display text-h4 italic tracking-tight">{s.h}</h2>
-          <p className="text-body-md text-muted-foreground text-pretty">{s.p}</p>
+          <p className="text-body-md text-muted-foreground text-pretty">
+            {s.p}
+          </p>
         </section>
       ))}
     </article>

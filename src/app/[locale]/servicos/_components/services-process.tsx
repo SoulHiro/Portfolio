@@ -75,9 +75,13 @@ export function ServicesProcess() {
       <div className="mb-14 flex flex-col gap-4 md:mb-20">
         <H2>
           {t("title")}{" "}
-          <span className="italic text-muted-foreground">{t("titleHighlight")}</span>
+          <span className="italic text-muted-foreground">
+            {t("titleHighlight")}
+          </span>
         </H2>
-        <p className="max-w-md text-body-md text-muted-foreground">{t("subtitle")}</p>
+        <p className="max-w-md text-body-md text-muted-foreground">
+          {t("subtitle")}
+        </p>
       </div>
 
       <div className="relative">
@@ -95,7 +99,10 @@ export function ServicesProcess() {
             style={{ transform: "scaleX(0)" }}
           />
         </div>
-        <div aria-hidden="true" className="absolute top-2 bottom-8 left-[7px] w-px bg-border md:hidden">
+        <div
+          aria-hidden="true"
+          className="absolute top-2 bottom-8 left-[7px] w-px bg-border md:hidden"
+        >
           <div
             data-fill="y"
             className="h-full w-full origin-top bg-foreground"

@@ -22,7 +22,9 @@ async function loadFonts() {
   ).text();
   // Cada bloco @font-face diz a família e o estilo: escolhe pelo que está declarado,
   // não pela ordem (o Google não garante a ordem dos blocos)
-  const faces = [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map((m) => m[1] ?? "");
+  const faces = [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map(
+    (m) => m[1] ?? "",
+  );
   const urlOf = (family: string, style: string) => {
     const face = faces.find(
       (f) => f.includes(`'${family}'`) && f.includes(`font-style: ${style}`),
@@ -87,8 +89,16 @@ export default async function Image({
         Victor M. Santos
       </div>
 
-      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", flexDirection: "column", maxWidth: 600 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "flex-end",
+          justifyContent: "space-between",
+        }}
+      >
+        <div
+          style={{ display: "flex", flexDirection: "column", maxWidth: 600 }}
+        >
           <div
             style={{
               display: "flex",
@@ -129,8 +139,18 @@ export default async function Image({
     {
       ...size,
       fonts: [
-        { name: "Instrument Serif", data: fonts.serif, style: "normal", weight: 400 },
-        { name: "Instrument Serif", data: fonts.serifItalic, style: "italic", weight: 400 },
+        {
+          name: "Instrument Serif",
+          data: fonts.serif,
+          style: "normal",
+          weight: 400,
+        },
+        {
+          name: "Instrument Serif",
+          data: fonts.serifItalic,
+          style: "italic",
+          weight: 400,
+        },
         { name: "Outfit", data: fonts.outfit, style: "normal", weight: 400 },
       ],
     },

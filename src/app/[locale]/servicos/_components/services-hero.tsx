@@ -7,9 +7,24 @@ import { primaryButton, secondaryButton } from "./styles";
 
 // Os três desenhos dos serviços aparecem pequenos nos cantos, como os adereços do topo da home
 const corners = [
-  { src: "/servicos/loja.webp", w: 720, h: 669, className: "left-[2%] top-[18%] w-28 -rotate-6" },
-  { src: "/servicos/relogio.webp", w: 720, h: 639, className: "right-[3%] top-[26%] w-32 rotate-6" },
-  { src: "/servicos/chave.webp", w: 720, h: 581, className: "bottom-[14%] left-[10%] w-24 rotate-12" },
+  {
+    src: "/servicos/loja.webp",
+    w: 720,
+    h: 669,
+    className: "left-[2%] top-[18%] w-28 -rotate-6",
+  },
+  {
+    src: "/servicos/relogio.webp",
+    w: 720,
+    h: 639,
+    className: "right-[3%] top-[26%] w-32 rotate-6",
+  },
+  {
+    src: "/servicos/chave.webp",
+    w: 720,
+    h: 581,
+    className: "bottom-[14%] left-[10%] w-24 rotate-12",
+  },
 ] as const;
 
 export async function ServicesHero() {
@@ -98,7 +113,11 @@ export async function ServicesHero() {
               rel="noopener noreferrer"
               className={secondaryButton}
             >
-              <IconBrandWhatsapp className="size-4" stroke={1.5} aria-hidden="true" />
+              <IconBrandWhatsapp
+                className="size-4"
+                stroke={1.5}
+                aria-hidden="true"
+              />
               {t("hero.whatsapp")}
             </a>
           )}

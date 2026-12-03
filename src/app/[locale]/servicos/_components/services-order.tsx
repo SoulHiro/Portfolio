@@ -17,9 +17,13 @@ export async function ServicesOrder() {
       <div className="flex flex-col gap-6 md:sticky md:top-32 md:col-span-5 md:self-start">
         <H2>
           {t("order.title")}{" "}
-          <span className="italic text-muted-foreground">{t("order.titleHighlight")}</span>
+          <span className="italic text-muted-foreground">
+            {t("order.titleHighlight")}
+          </span>
         </H2>
-        <p className="max-w-sm text-body-md text-muted-foreground">{t("order.subtitle")}</p>
+        <p className="max-w-sm text-body-md text-muted-foreground">
+          {t("order.subtitle")}
+        </p>
 
         <div className="mt-2 flex flex-col gap-4">
           <p className="font-display text-h5 italic">{t("order.next.title")}</p>
@@ -40,15 +44,23 @@ export async function ServicesOrder() {
 
         {whatsapp && (
           <div className="mt-4 flex flex-col gap-3 rounded-sm border border-border/60 p-6">
-            <p className="font-display text-h5 italic">{t("order.asideTitle")}</p>
-            <p className="text-body-sm text-muted-foreground">{t("order.asideBody")}</p>
+            <p className="font-display text-h5 italic">
+              {t("order.asideTitle")}
+            </p>
+            <p className="text-body-sm text-muted-foreground">
+              {t("order.asideBody")}
+            </p>
             <a
               href={whatsapp}
               target="_blank"
               rel="noopener noreferrer"
               className={`${secondaryButton} mt-2 self-start`}
             >
-              <IconBrandWhatsapp className="size-4" stroke={1.5} aria-hidden="true" />
+              <IconBrandWhatsapp
+                className="size-4"
+                stroke={1.5}
+                aria-hidden="true"
+              />
               {t("hero.whatsapp")}
             </a>
           </div>
