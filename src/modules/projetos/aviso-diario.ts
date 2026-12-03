@@ -28,7 +28,8 @@ export interface ItemAviso {
     | "cobranca_atrasada"
     | "cobranca_lembrete"
     | "nota_pendente"
-    | "revisao_silencio";
+    | "revisao_silencio"
+    | "conta_a_pagar";
   titulo: string;
   detalhe: string;
   url: string;

@@ -6,6 +6,10 @@ import { formatarData } from "@/modules/contatos/formatar";
 import { numeroContrato } from "@/modules/contratos/render";
 import { contratosDoProjeto } from "@/modules/contratos/servico";
 import {
+  margemDoProjeto,
+  projetosParaDespesa,
+} from "@/modules/financeiro/despesas-queries";
+import {
   buscarConfigFinanceiro,
   cobrancasDoProjeto,
 } from "@/modules/financeiro/queries";
@@ -74,6 +78,11 @@ export default async function ProjetoPage({ params, searchParams }: Props) {
     ? (abaParam as Aba)
     : "tarefas";
   const hoje = hojeSP();
+  // Despesas e margem só quando a aba Financeiro está aberta
+  const [margem, projetosOpcoes] =
+    aba === "financeiro"
+      ? await Promise.all([margemDoProjeto(p.id), projetosParaDespesa()])
+      : [null, []];
 
   // Cronograma e previsão (usados no aviso da aba e na aba Cronograma)
   const visitadas = etapasVisitadas(
@@ -333,6 +342,8 @@ export default async function ProjetoPage({ params, searchParams }: Props) {
           base={base}
           chavePix={configFin.chavePix}
           percentualPadrao={configFin.percentualEntrada}
+          margem={margem}
+          projetos={projetosOpcoes}
         />
       ) : aba === "contrato" ? (
         <ContratosProjeto

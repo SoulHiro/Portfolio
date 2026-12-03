@@ -28,7 +28,8 @@
 ## Categorias iniciais
 
 Ferramentas e assinaturas · Hospedagem e domínios · Impostos (DAS) · Contador · Equipamento ·
-Cursos · Marketing · Taxas bancárias · Outros. Editáveis depois.
+Cursos · Marketing · Taxas bancárias · Outros. Lista fixa no código (`despesas-regras.ts`); vira tabela
+editável se um dia precisar.
 
 ## Regras
 
@@ -44,18 +45,18 @@ Cursos · Marketing · Taxas bancárias · Outros. Editáveis depois.
 
 ## Tabelas
 
-- `despesas`: id, descricao, categoria_id, valor_centavos, moeda, valor_brl_centavos, data
+- `despesas`: id, descricao, categoria (enum), valor_centavos, moeda, valor_brl_centavos, data
   (competência), vencimento, pago_em, forma_pagamento, projeto_id?, recorrencia_id?,
   comprovante_url, observacao, criado_em, atualizado_em.
-- `despesa_categorias`: id, nome, cor, ordem, ativa.
-- `despesa_recorrencias`: id, descricao, categoria_id, valor_centavos, moeda, frequencia
+- `despesa_recorrencias`: id, descricao, categoria, valor_centavos, moeda, frequencia
   (mensal | anual), dia, mes (anual), inicio, fim?, pausada, projeto_id?.
 - `config_financeiro` ganha `aliquota_imposto` (em centésimos de %, ex.: 600 = 6,00%).
 - `cobrancas` ganha `valor_recebido_brl_centavos` (para recebimentos em US$).
 
-## A decidir com você
+## Decidido (02/12/2026)
 
-- **Alíquota do imposto:** sua ME está no Simples? Em qual anexo (III ou V, pelo Fator R)? O
-  contador sabe. Até lá, o campo fica em branco e o resumo mostra "imposto não configurado".
-- **Pró-labore:** se você tira pró-labore, ele entra como despesa ou fica fora (o líquido seria
-  "o que sobra para você")? Sugestão: fora, e o líquido é o que sobra para você.
+- **Imposto:** começa em 6% (Simples, 1ª faixa do Anexo III), editável nas configurações. Confirmar
+  com o contador. O DAS lançado com "referente a" substitui a estimativa daquele mês; DAS a pagar não
+  entra duas vezes na previsão.
+- **Pró-labore:** fica fora. O líquido é o que sobra para você.
+- **Aviso diário:** nova seção "Contas a pagar" (vencendo em até 3 dias ou atrasadas).

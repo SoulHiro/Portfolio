@@ -2,7 +2,10 @@ import { timingSafeEqual } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { AvisoDiario, SECOES } from "@/emails/aviso-diario";
-import { gerarMensalidadesDoDia } from "@/modules/financeiro/automacoes";
+import {
+  gerarDespesasRecorrentesDoDia,
+  gerarMensalidadesDoDia,
+} from "@/modules/financeiro/automacoes";
 import { montarAvisoDiario } from "@/modules/projetos/aviso-diario";
 import { formatarDia, hojeSP } from "@/modules/projetos/formatar";
 
@@ -33,10 +36,18 @@ export async function GET(req: NextRequest) {
   const mensalidadesCriadas = previa
     ? 0
     : await gerarMensalidadesDoDia(hojeSP());
+  const despesasCriadas = previa
+    ? 0
+    : await gerarDespesasRecorrentesDoDia(hojeSP());
   const itens = await montarAvisoDiario(base);
 
   if (itens.length === 0 || previa) {
-    return NextResponse.json({ enviado: false, mensalidadesCriadas, itens });
+    return NextResponse.json({
+      enviado: false,
+      mensalidadesCriadas,
+      despesasCriadas,
+      itens,
+    });
   }
 
   const to = process.env.NOTIFY_EMAIL;

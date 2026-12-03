@@ -4,10 +4,15 @@ import { Plus } from "lucide-react";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { gerarEntradaEntrega } from "@/modules/financeiro/actions/cobranca-actions";
+import type {
+  LinhaDespesa,
+  OpcaoProjeto,
+} from "@/modules/financeiro/despesas-queries";
 import { statusCobranca } from "@/modules/financeiro/regras";
 import type { Moeda } from "@/modules/projetos/constantes";
 import { formatarDinheiro } from "@/modules/projetos/formatar";
 import { botaoSecundario } from "../../../_components/campos";
+import { BotaoNovaDespesa, ListaDespesas } from "../../../_components/despesas";
 import {
   type CobrancaUI,
   DialogoCobranca,
@@ -25,6 +30,8 @@ export function FinanceiroProjeto({
   base,
   chavePix,
   percentualPadrao,
+  margem,
+  projetos,
 }: {
   projetoId: string;
   moeda: Moeda;
@@ -36,6 +43,13 @@ export function FinanceiroProjeto({
   base: string;
   chavePix: string | null;
   percentualPadrao: number;
+  margem: {
+    recebido: number;
+    gasto: number;
+    margem: number;
+    despesas: LinhaDespesa[];
+  } | null;
+  projetos: OpcaoProjeto[];
 }) {
   const [nova, setNova] = useState(false);
   const [pct, setPct] = useState(String(percentualPadrao));
@@ -145,6 +159,60 @@ export function FinanceiroProjeto({
             : "Nenhuma cobrança ainda. Preencha o valor do projeto em Dados para gerar entrada e entrega."
         }
       />
+
+      {margem ? (
+        <section
+          aria-labelledby="titulo-despesas-projeto"
+          className="flex flex-col gap-4 pt-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2
+              id="titulo-despesas-projeto"
+              className="font-mono text-label-xs tracking-widest text-muted-foreground uppercase"
+            >
+              Despesas e margem
+            </h2>
+            <BotaoNovaDespesa
+              projetos={projetos}
+              projetoFixo={projetoId}
+              hoje={hoje}
+              rotulo="Despesa deste projeto"
+            />
+          </div>
+          <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-sm border border-border/60 bg-border/60">
+            {[
+              { rotulo: "Recebido (R$)", valor: margem.recebido },
+              { rotulo: "Gasto com ele", valor: margem.gasto },
+              {
+                rotulo: "Margem",
+                valor: margem.margem,
+                tom: margem.margem < 0 ? "text-red-300" : undefined,
+              },
+            ].map((n) => (
+              <div
+                key={n.rotulo}
+                className="flex flex-col gap-1 bg-background p-4"
+              >
+                <dt className="text-label-md text-muted-foreground">
+                  {n.rotulo}
+                </dt>
+                <dd
+                  className={`font-mono text-body-md tabular-nums ${n.tom ?? ""}`}
+                >
+                  {formatarDinheiro(n.valor, "BRL")}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <ListaDespesas
+            despesas={margem.despesas}
+            projetos={projetos}
+            hoje={hoje}
+            mostrarProjeto={false}
+            vazio="Nenhuma despesa ligada a este projeto (domínio, plugin, serviço comprado para o cliente)."
+          />
+        </section>
+      ) : null}
 
       <DialogoCobranca
         projetoId={projetoId}
