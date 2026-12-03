@@ -43,3 +43,6 @@ next-env.d.ts
 # Material de trabalho das skills de design (não vai para o site)
 .impeccable/
 .taste-skill/
+
+.vercel
+.env*.local
