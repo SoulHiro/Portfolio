@@ -47,8 +47,20 @@ export function generateStaticParams() {
 
 // Preço mínimo de cada serviço, em números, para os dados estruturados (os textos ficam nas traduções)
 const PRICES = {
-  "pt-br": { currency: "BRL", sites: 1200, systems: 4000, automations: 800, care: 150 },
-  en: { currency: "USD", sites: 400, systems: 1200, automations: 250, care: 40 },
+  "pt-br": {
+    currency: "BRL",
+    sites: 1200,
+    systems: 4000,
+    automations: 800,
+    care: 150,
+  },
+  en: {
+    currency: "USD",
+    sites: 400,
+    systems: 1200,
+    automations: 250,
+    care: 40,
+  },
 } as const;
 
 export default async function ServicesPage({ params }: Props) {
@@ -84,7 +96,11 @@ export default async function ServicesPage({ params }: Props) {
         offer(t("offer.items.sites.name"), price.sites),
         offer(t("offer.items.systems.name"), price.systems),
         offer(t("offer.items.automations.name"), price.automations),
-        offer(locale === "en" ? "Maintenance" : "Manutenção", price.care, "MON"),
+        offer(
+          locale === "en" ? "Maintenance" : "Manutenção",
+          price.care,
+          "MON",
+        ),
       ],
     },
   };

@@ -17,7 +17,9 @@ export async function ServicesOffer() {
     <section id="servicos" className={cn(sectionClass, "md:pb-12")}>
       <H2 className="mb-12 md:mb-16">
         {t("title")}{" "}
-        <span className="italic text-muted-foreground">{t("titleHighlight")}</span>
+        <span className="italic text-muted-foreground">
+          {t("titleHighlight")}
+        </span>
       </H2>
 
       <ol className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">

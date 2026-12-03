@@ -19,7 +19,9 @@ export async function ServicesFaq() {
         <div className="contents md:sticky md:top-32 md:col-span-5 md:flex md:flex-col md:gap-8 md:self-start">
           <H2>
             {t("faq.title")}{" "}
-            <span className="italic text-muted-foreground">{t("faq.titleHighlight")}</span>
+            <span className="italic text-muted-foreground">
+              {t("faq.titleHighlight")}
+            </span>
           </H2>
 
           <div className="order-last flex flex-col gap-3 rounded-sm border border-border/60 p-6 md:order-none">
@@ -34,11 +36,18 @@ export async function ServicesFaq() {
                 rel="noopener noreferrer"
                 className={`${secondaryButton} mt-2 self-start`}
               >
-                <IconBrandWhatsapp className="size-4" stroke={1.5} aria-hidden="true" />
+                <IconBrandWhatsapp
+                  className="size-4"
+                  stroke={1.5}
+                  aria-hidden="true"
+                />
                 {t("hero.whatsapp")}
               </a>
             ) : (
-              <a href="#pedido" className={`${secondaryButton} mt-2 self-start`}>
+              <a
+                href="#pedido"
+                className={`${secondaryButton} mt-2 self-start`}
+              >
                 {t("hero.primary")}
               </a>
             )}

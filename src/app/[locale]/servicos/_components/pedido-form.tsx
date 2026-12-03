@@ -10,8 +10,8 @@ import { enviarPedido } from "@/modules/pedidos/actions/enviar-pedido";
 import {
   BUDGETS,
   DEADLINES,
-  PROJECT_KINDS,
   type PedidoInput,
+  PROJECT_KINDS,
   pedidoSchema,
 } from "@/modules/pedidos/schemas/pedido";
 import { primaryButton } from "./styles";
@@ -94,7 +94,11 @@ export function PedidoForm() {
   if (sent) {
     return (
       <output className="flex flex-col gap-6 py-8">
-        <CheckCircle className="size-8 text-foreground/60" strokeWidth={1.5} aria-hidden="true" />
+        <CheckCircle
+          className="size-8 text-foreground/60"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
         <div className="flex flex-col gap-2">
           <h3
             ref={sentRef}
@@ -103,7 +107,9 @@ export function PedidoForm() {
           >
             {t("sentTitle")}
           </h3>
-          <p className="max-w-sm text-body-md text-muted-foreground">{t("sentBody")}</p>
+          <p className="max-w-sm text-body-md text-muted-foreground">
+            {t("sentBody")}
+          </p>
         </div>
         <button
           type="button"
@@ -129,7 +135,11 @@ export function PedidoForm() {
           : null;
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-8">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      className="flex flex-col gap-8"
+    >
       {/* Honeypot: invisível para pessoas, preenchido por robôs */}
       <input
         ref={trapRef}
@@ -165,7 +175,9 @@ export function PedidoForm() {
             inputMode="tel"
             autoComplete="tel"
             aria-invalid={!!errors.whatsapp}
-            aria-describedby={errors.whatsapp ? "whatsapp-error" : "whatsapp-hint"}
+            aria-describedby={
+              errors.whatsapp ? "whatsapp-error" : "whatsapp-hint"
+            }
             className={inputClass}
             {...register("whatsapp")}
           />
@@ -189,10 +201,19 @@ export function PedidoForm() {
         />
       </Field>
 
-      <ChoiceGroup id="kinds" legend={t("fields.kinds")} error={errorText("kinds")}>
+      <ChoiceGroup
+        id="kinds"
+        legend={t("fields.kinds")}
+        error={errorText("kinds")}
+      >
         {PROJECT_KINDS.map((kind) => (
           <label key={kind} className={chipClass}>
-            <input type="checkbox" value={kind} className="sr-only" {...register("kinds")} />
+            <input
+              type="checkbox"
+              value={kind}
+              className="sr-only"
+              {...register("kinds")}
+            />
             {t(`kinds.${kind}`)}
           </label>
         ))}
@@ -210,19 +231,34 @@ export function PedidoForm() {
         />
       </Field>
 
-      <ChoiceGroup id="budget" legend={t("fields.budget")} error={errorText("budget")}>
+      <ChoiceGroup
+        id="budget"
+        legend={t("fields.budget")}
+        error={errorText("budget")}
+      >
         {BUDGETS.map((b) => (
           <label key={b} className={chipClass}>
-            <input type="radio" value={b} className="sr-only" {...register("budget")} />
+            <input
+              type="radio"
+              value={b}
+              className="sr-only"
+              {...register("budget")}
+            />
             {t(`budgets.${b}`)}
           </label>
         ))}
       </ChoiceGroup>
 
       {budget === "exact" && (
-        <Field id="exactBudget" label={t("fields.exactBudget")} error={errorText("exactBudget")}>
+        <Field
+          id="exactBudget"
+          label={t("fields.exactBudget")}
+          error={errorText("exactBudget")}
+        >
           <div className="flex items-baseline gap-2">
-            <span className="text-body-md text-muted-foreground">{t("currency")}</span>
+            <span className="text-body-md text-muted-foreground">
+              {t("currency")}
+            </span>
             <input
               id="exactBudget"
               inputMode="decimal"
@@ -235,17 +271,30 @@ export function PedidoForm() {
         </Field>
       )}
 
-      <ChoiceGroup id="deadline" legend={t("fields.deadline")} error={errorText("deadline")}>
+      <ChoiceGroup
+        id="deadline"
+        legend={t("fields.deadline")}
+        error={errorText("deadline")}
+      >
         {DEADLINES.map((d) => (
           <label key={d} className={chipClass}>
-            <input type="radio" value={d} className="sr-only" {...register("deadline")} />
+            <input
+              type="radio"
+              value={d}
+              className="sr-only"
+              {...register("deadline")}
+            />
             {t(`deadlines.${d}`)}
           </label>
         ))}
       </ChoiceGroup>
 
       {deadline === "date" && (
-        <Field id="deadlineDate" label={t("fields.deadlineDate")} error={errorText("deadlineDate")}>
+        <Field
+          id="deadlineDate"
+          label={t("fields.deadlineDate")}
+          error={errorText("deadlineDate")}
+        >
           <input
             id="deadlineDate"
             type="date"
@@ -336,7 +385,10 @@ function Field({
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="mt-1 text-body-xs text-muted-foreground/70">
+        <p
+          id={`${id}-hint`}
+          className="mt-1 text-body-xs text-muted-foreground/70"
+        >
           {hint}
         </p>
       ) : null}
@@ -361,7 +413,9 @@ function ChoiceGroup({
       aria-invalid={!!error}
       aria-describedby={error ? `${id}-error` : undefined}
     >
-      <legend className="mb-3 text-label-sm text-muted-foreground">{legend}</legend>
+      <legend className="mb-3 text-label-sm text-muted-foreground">
+        {legend}
+      </legend>
       <div className="flex flex-wrap gap-2">{children}</div>
       {error && (
         <p id={`${id}-error`} className="text-body-xs text-destructive">

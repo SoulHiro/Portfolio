@@ -30,12 +30,18 @@ export async function Experience() {
         >
           <h2 className="font-display text-display-sm tracking-tight leading-tight">
             {t("title")}{" "}
-            <span className="italic text-muted-foreground">{t("titleHighlight")}</span>
+            <span className="italic text-muted-foreground">
+              {t("titleHighlight")}
+            </span>
           </h2>
           <p className="max-w-xs text-body-md text-muted-foreground text-pretty">
             {t("intro")}
           </p>
-          <a href="/cv.pdf" download className={`${secondaryButton} self-start`}>
+          <a
+            href="/cv.pdf"
+            download
+            className={`${secondaryButton} self-start`}
+          >
             {t("cv")}
             <Download className="size-4" aria-hidden="true" />
           </a>
@@ -74,7 +80,9 @@ export async function Experience() {
                   key={client.name}
                   className="grid grid-cols-1 gap-1 border-t border-border/60 py-5 last:border-b sm:grid-cols-[1fr_auto] sm:gap-x-6"
                 >
-                  <p className="font-display text-h4 tracking-tight">{client.name}</p>
+                  <p className="font-display text-h4 tracking-tight">
+                    {client.name}
+                  </p>
                   <span className="font-mono text-label-xs tracking-widest text-muted-foreground sm:text-right">
                     {client.period}
                   </span>

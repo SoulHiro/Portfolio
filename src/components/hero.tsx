@@ -673,11 +673,7 @@ export function Hero() {
               {t("cta")}
               <MoveRight className="size-4" />
             </Link>
-            <a
-              href="/cv.pdf"
-              download
-              className={secondaryButton}
-            >
+            <a href="/cv.pdf" download className={secondaryButton}>
               {t("cvCta")}
               <Download className="size-4" />
             </a>

@@ -28,7 +28,11 @@ export async function ServicesCare() {
               key={item}
               className="flex items-center gap-4 border-b border-border/60 py-4 text-body-md first:border-t"
             >
-              <Check className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
+              <Check
+                className="size-4 shrink-0 text-muted-foreground"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
               {item}
             </li>
           ))}

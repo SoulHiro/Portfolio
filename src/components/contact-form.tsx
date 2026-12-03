@@ -63,7 +63,8 @@ export function ContactForm() {
       const firstInvalid = (["subject", "email", "message"] as const).find(
         (f) => fieldErrors[f],
       );
-      if (firstInvalid) document.getElementById(`contact-${firstInvalid}`)?.focus();
+      if (firstInvalid)
+        document.getElementById(`contact-${firstInvalid}`)?.focus();
       return;
     }
 
@@ -93,9 +94,17 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <output className="flex flex-col gap-6 py-8">
-        <CheckCircle className="size-8 text-foreground/60" strokeWidth={1.5} aria-hidden="true" />
+        <CheckCircle
+          className="size-8 text-foreground/60"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
         <div className="flex flex-col gap-2">
-          <p ref={sentRef} tabIndex={-1} className="text-body-md font-medium outline-none">
+          <p
+            ref={sentRef}
+            tabIndex={-1}
+            className="text-body-md font-medium outline-none"
+          >
             {t("sentTitle")}
           </p>
           <p className="text-body-sm text-muted-foreground leading-relaxed max-w-sm">
@@ -117,7 +126,11 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5 md:gap-8">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex flex-col gap-5 md:gap-8"
+    >
       {/* Honeypot */}
       <input
         name="_trap"
@@ -135,7 +148,9 @@ export function ContactForm() {
           onChange={set("subject")}
           placeholder={t("subjectPlaceholder")}
           aria-invalid={!!errors.subject}
-          aria-describedby={errors.subject ? "contact-subject-error" : undefined}
+          aria-describedby={
+            errors.subject ? "contact-subject-error" : undefined
+          }
           className={inputClass}
         />
       </Field>
@@ -166,7 +181,9 @@ export function ContactForm() {
             if (!form.message) setMsgFocused(false);
           }}
           aria-invalid={!!errors.message}
-          aria-describedby={errors.message ? "contact-message-error" : undefined}
+          aria-describedby={
+            errors.message ? "contact-message-error" : undefined
+          }
           className={inputClass}
           style={{
             height: msgFocused || form.message ? "120px" : "48px",
@@ -190,7 +207,8 @@ export function ContactForm() {
         >
           {isLoading ? (
             <>
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" /> {t("sending")}
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />{" "}
+              {t("sending")}
             </>
           ) : (
             <>
@@ -200,7 +218,10 @@ export function ContactForm() {
         </button>
         <p className="text-body-xs text-muted-foreground">
           {t("privacyStart")}{" "}
-          <Link href="/privacidade" className="underline underline-offset-4 hover:text-foreground">
+          <Link
+            href="/privacidade"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
             {t("privacyLink")}
           </Link>
           .
