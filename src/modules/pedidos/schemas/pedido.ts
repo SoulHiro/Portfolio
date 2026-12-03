@@ -37,13 +37,24 @@ export const pedidoSchema = z
   })
   .superRefine((v, ctx) => {
     if (v.budget === "exact" && !/^\d[\d.,]{0,11}$/.test(v.exactBudget)) {
-      ctx.addIssue({ code: "custom", path: ["exactBudget"], message: "exactBudget" });
+      ctx.addIssue({
+        code: "custom",
+        path: ["exactBudget"],
+        message: "exactBudget",
+      });
     }
     if (v.deadline === "date") {
       // Comparação de texto AAAA-MM-DD: só datas a partir de amanhã
       const today = new Date().toISOString().slice(0, 10);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(v.deadlineDate) || v.deadlineDate <= today) {
-        ctx.addIssue({ code: "custom", path: ["deadlineDate"], message: "deadlineDate" });
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(v.deadlineDate) ||
+        v.deadlineDate <= today
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["deadlineDate"],
+          message: "deadlineDate",
+        });
       }
     }
   });
