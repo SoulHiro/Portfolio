@@ -160,10 +160,7 @@ export function LiquidoMes({
         <div className="flex flex-col gap-1 bg-foreground/[0.04] p-4">
           <dt className="text-label-md">Líquido (para você)</dt>
           <dd
-            className={cn(
-              "font-mono text-h4 font-semibold tabular-nums",
-              atual.liquido < 0 ? "text-red-300" : "text-foreground",
-            )}
+            className={`font-mono text-h4 font-semibold tabular-nums ${atual.liquido < 0 ? "text-red-300" : ""}`}
           >
             {reais(atual.liquido)}
           </dd>
