@@ -9,6 +9,7 @@ import { cobrancas, configFinanceiro, projetos } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth";
 import { hojeSP, textoParaCentavos } from "@/modules/projetos/formatar";
 import { criarEntradaEntregaSeFaltar } from "../automacoes";
+import { textoParaAliquota } from "../despesas-regras";
 import { FORMAS_PAGAMENTO, TIPOS_COBRANCA } from "../regras";
 
 export type ResultadoCobranca =
@@ -112,10 +113,25 @@ export async function salvarCobranca(
   return { ok: true };
 }
 
+// Valor opcional em reais (recebido em dólar): vazio = ainda não sei quanto caiu na conta
+const valorOpcional = z
+  .string()
+  .default("")
+  .transform((v, ctx) => {
+    const c = textoParaCentavos(v);
+    if (c === null) return null;
+    if (c === "invalido" || c <= 0) {
+      ctx.addIssue({ code: "custom", message: "Valor em reais inválido." });
+      return z.NEVER;
+    }
+    return c;
+  });
+
 const pagamentoSchema = z.object({
   pagoEm: data,
   formaPagamento: z.enum(FORMAS_PAGAMENTO),
   observacao: textoOpcional(500),
+  valorRecebidoBrl: valorOpcional,
 });
 
 export type PagamentoInput = z.input<typeof pagamentoSchema>;
@@ -149,6 +165,7 @@ export async function marcarPaga(
         pagoEm: p.data.pagoEm,
         formaPagamento: p.data.formaPagamento,
         observacao: p.data.observacao,
+        valorRecebidoBrlCentavos: p.data.valorRecebidoBrl,
         tokenRecibo: token,
         reciboNumero: sql`coalesce(${cobrancas.reciboNumero}, nextval('recibo_numero_seq')::int)`,
         atualizadoEm: new Date(),
@@ -173,6 +190,7 @@ export async function desfazerPagamento(
       .set({
         pagoEm: null,
         formaPagamento: null,
+        valorRecebidoBrlCentavos: null,
         tokenRecibo: null,
         reciboNumero: null,
         atualizadoEm: new Date(),
@@ -313,6 +331,18 @@ const configSchema = z.object({
     .int()
     .min(0, "Entre 0 e 100.")
     .max(100, "Entre 0 e 100."),
+  // "6" ou "6,00" → 600 (centésimos de %); vazio = não estimar imposto
+  aliquotaImposto: z
+    .string()
+    .default("")
+    .transform((v, ctx) => {
+      const a = textoParaAliquota(v);
+      if (Number.isNaN(a)) {
+        ctx.addIssue({ code: "custom", message: "Alíquota entre 0 e 50%." });
+        return z.NEVER;
+      }
+      return a;
+    }),
 });
 
 export async function salvarConfigFinanceiro(

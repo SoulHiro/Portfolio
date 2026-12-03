@@ -1,7 +1,14 @@
 import "server-only";
 import { and, eq, gt, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { cobrancas, configFinanceiro, projetos } from "@/db/schema";
+import {
+  cobrancas,
+  configFinanceiro,
+  despesaRecorrencias,
+  despesas,
+  projetos,
+} from "@/db/schema";
+import { despesaRecorrenteParaGerar } from "./despesas-regras";
 import {
   dividirEntradaEntrega,
   mensalidadeParaGerar,
@@ -159,4 +166,40 @@ export async function saldoEmAberto(projetoId: string): Promise<number> {
       ),
     );
   return linhas.length;
+}
+
+// Cron diário: lança "a pagar" as despesas recorrentes 7 dias antes de vencer.
+// O índice único (recorrência, competência) garante que rodar duas vezes não duplica.
+export async function gerarDespesasRecorrentesDoDia(
+  hoje: string,
+): Promise<number> {
+  const ativas = await db
+    .select()
+    .from(despesaRecorrencias)
+    .where(eq(despesaRecorrencias.pausada, false));
+
+  let criadas = 0;
+  for (const r of ativas) {
+    const alvo = despesaRecorrenteParaGerar(hoje, r);
+    if (!alvo) continue;
+    const linha = await db
+      .insert(despesas)
+      .values({
+        descricao: r.descricao,
+        categoria: r.categoria,
+        valorCentavos: r.valorCentavos,
+        moeda: r.moeda,
+        vencimento: alvo.vencimento,
+        competencia: alvo.competencia,
+        projetoId: r.projetoId,
+        recorrenciaId: r.id,
+      })
+      .onConflictDoNothing({
+        target: [despesas.recorrenciaId, despesas.competencia],
+        where: sql`${despesas.recorrenciaId} is not null`,
+      })
+      .returning({ id: despesas.id });
+    criadas += linha.length;
+  }
+  return criadas;
 }

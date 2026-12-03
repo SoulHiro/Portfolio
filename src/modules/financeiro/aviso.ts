@@ -1,7 +1,7 @@
 import "server-only";
 import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
 import { db } from "@/db";
-import { clientes, cobrancas, projetos } from "@/db/schema";
+import { clientes, cobrancas, despesas, projetos } from "@/db/schema";
 import type { ItemAviso } from "@/modules/projetos/aviso-diario";
 import { formatarDia, formatarDinheiro } from "@/modules/projetos/formatar";
 import { linkWhatsapp, montarMensagem, tipoMensagemAberta } from "./mensagens";
@@ -109,6 +109,37 @@ export async function avisosFinanceiros(
       titulo: `${c.descricao} · ${c.cliente} (${c.projeto})`,
       detalhe: `${formatarDinheiro(c.valorCentavos, c.moeda)} pago em ${formatarDia(c.pagoEm)} · emitir NFS-e`,
       url: `${base}/admin/projetos/${c.projetoId}?aba=financeiro`,
+    });
+  }
+
+  // Contas a pagar: vencendo em até 3 dias ou atrasadas
+  const contas = await db
+    .select({
+      id: despesas.id,
+      descricao: despesas.descricao,
+      valorCentavos: despesas.valorCentavos,
+      moeda: despesas.moeda,
+      vencimento: despesas.vencimento,
+    })
+    .from(despesas)
+    .where(and(isNull(despesas.pagoEm), isNotNull(despesas.vencimento)))
+    .orderBy(asc(despesas.vencimento));
+
+  for (const d of contas) {
+    if (!d.vencimento) continue;
+    const dias = diasAte(d.vencimento, hoje);
+    if (dias > 3) continue;
+    const quando =
+      dias < 0
+        ? `venceu há ${-dias} ${dias === -1 ? "dia" : "dias"}`
+        : dias === 0
+          ? "vence hoje"
+          : `vence ${dias === 1 ? "amanhã" : `em ${dias} dias`}`;
+    itens.push({
+      tipo: "conta_a_pagar",
+      titulo: d.descricao,
+      detalhe: `${formatarDinheiro(d.valorCentavos, d.moeda)} · ${quando} (${formatarDia(d.vencimento)})`,
+      url: `${base}/admin/financeiro?visao=despesas`,
     });
   }
 

@@ -276,6 +276,7 @@ export function DialogoPagamento({
         pagoEm: v("pagoEm"),
         formaPagamento: v("formaPagamento") as FormaPagamento,
         observacao: v("observacao"),
+        valorRecebidoBrl: v("valorRecebidoBrl"),
       });
       if (r.ok) {
         toast.success("Pagamento registrado. Recibo pronto.");
@@ -336,6 +337,21 @@ export function DialogoPagamento({
               </select>
             </div>
           </div>
+          {cobranca.moeda === "USD" ? (
+            <div className="flex flex-col gap-2">
+              <label htmlFor="pg-brl" className={rotulo}>
+                Quanto caiu na conta em reais{" "}
+                <span className={opcional}>(para o líquido do mês)</span>
+              </label>
+              <input
+                id="pg-brl"
+                name="valorRecebidoBrl"
+                inputMode="decimal"
+                placeholder="Ex.: 5.480,00"
+                className={campo}
+              />
+            </div>
+          ) : null}
           <div className="flex flex-col gap-2">
             <label htmlFor="pg-obs" className={rotulo}>
               Observação <span className={opcional}>(só para você)</span>

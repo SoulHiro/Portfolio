@@ -4,6 +4,7 @@ import { Settings2 } from "lucide-react";
 import { useState } from "react";
 import type { ConfigFinanceiro } from "@/db/schema";
 import { salvarConfigFinanceiro } from "@/modules/financeiro/actions/cobranca-actions";
+import { aliquotaParaTexto } from "@/modules/financeiro/despesas-regras";
 import { campo, opcional, rotulo } from "../../_components/campos";
 import { FormularioAcao } from "../../_components/formulario-acao";
 import { PainelLateral } from "../../_components/painel-lateral";
@@ -19,6 +20,7 @@ type Dados = Pick<
   | "emissorWhatsapp"
   | "chavePix"
   | "percentualEntrada"
+  | "aliquotaImposto"
 >;
 
 // Quem cobra: aparece no recibo e nas mensagens de cobrança
@@ -37,6 +39,7 @@ export function ConfigFinanceiroBotao({ config }: { config: Dados }) {
       emissorWhatsapp: v("emissorWhatsapp"),
       chavePix: v("chavePix"),
       percentualEntrada: v("percentualEntrada"),
+      aliquotaImposto: v("aliquotaImposto"),
     });
     if (r.ok) setAberto(false);
     return r;
@@ -180,6 +183,25 @@ export function ConfigFinanceiroBotao({ config }: { config: Dados }) {
               <p className="text-body-sm text-muted-foreground">
                 Quando o projeto sai da Proposta, nascem a entrada com este
                 percentual e a entrega com o resto.
+              </p>
+            </div>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="cf-aliquota" className={rotulo}>
+                Imposto sobre o recebido (%){" "}
+                <span className={opcional}>(Simples Nacional)</span>
+              </label>
+              <input
+                id="cf-aliquota"
+                name="aliquotaImposto"
+                inputMode="decimal"
+                placeholder="Ex.: 6"
+                defaultValue={aliquotaParaTexto(config.aliquotaImposto)}
+                className={campo}
+              />
+              <p className="text-body-sm text-muted-foreground">
+                Usado para estimar o imposto do mês no líquido. Quando você
+                lança o DAS de um mês, o painel troca a estimativa pelo valor
+                real. Confirme a alíquota com o contador. Vazio = não estimar.
               </p>
             </div>
           </div>
