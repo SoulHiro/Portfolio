@@ -404,6 +404,11 @@ export function Hero() {
         className="sticky top-0 h-lvh lg:h-screen w-full max-lg:overflow-clip"
         aria-labelledby="hero-title"
       >
+        {/* Título completo para o Google e leitores de tela; o visual são as duas palavras grandes */}
+        <h1 id="hero-title" className="sr-only">
+          {t("title")}
+        </h1>
+
         {/* Background lines */}
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
@@ -421,7 +426,7 @@ export function Hero() {
         >
           <div className="flex flex-col items-start lg:items-end">
             <span
-              id="hero-title"
+              aria-hidden="true"
               className="font-display text-[min(19vw,7rem)] lg:text-display-xl leading-none tracking-tight block"
             >
               Fullstack
@@ -451,10 +456,15 @@ export function Hero() {
           className="absolute top-[calc(13svh+min(19vw,7rem))] right-4 md:right-6 z-0 pointer-events-none select-none lg:right-auto lg:left-[calc(50%+28vh)] lg:top-1/2 lg:-translate-y-1/2"
         >
           <div className="flex flex-col">
-            <span className="font-display text-[min(19vw,7rem)] lg:text-display-xl leading-none tracking-tight italic text-muted-foreground block">
+            <span
+              aria-hidden="true"
+              className="font-display text-[min(19vw,7rem)] lg:text-display-xl leading-none tracking-tight italic text-muted-foreground block"
+            >
+              {/* "AI" numa linha própria: lado a lado, "AI Engineer" passa da tela */}
+              <span className="block not-italic text-foreground">AI</span>
               Engineer
             </span>
-            <span className="not-italic font-sans text-label-sm font-normal text-muted-foreground/40 tracking-[3px] uppercase self-end">
+            <span className="not-italic font-sans text-label-sm font-normal text-muted-foreground tracking-[3px] uppercase self-end">
               {t("level")}
             </span>
           </div>
@@ -655,7 +665,8 @@ export function Hero() {
               "TypeScript",
               "Node.js",
               "PostgreSQL",
-              "Docker",
+              "LLMs",
+              "MCP",
             ].map((tech) => (
               <span
                 key={tech}
