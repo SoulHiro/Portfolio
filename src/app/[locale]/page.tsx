@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
+import { AiSection } from "@/components/ai-section";
 import { Contact } from "@/components/contact";
 import { Experience } from "@/components/experience";
+import { ForClients } from "@/components/for-clients";
 import { Hero } from "@/components/hero";
 import { HomeProjects } from "@/components/home-projects";
 import { ScrollScrub } from "@/components/scroll-scrub";
@@ -27,6 +29,8 @@ export default async function HomePage({ params }: Props) {
       <div>
         <ScrollScrub>
           <HomeProjects />
+          <ForClients />
+          <AiSection />
           <SectionDivider />
           <Experience />
           <SectionDivider />

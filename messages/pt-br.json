@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Victor M. Santos — Desenvolvedor de Software & Designer de Produto",
-    "description": "Desenvolvedor de software e designer de produto criando experiências digitais com propósito."
+    "title": "Victor M. Santos — Desenvolvedor full-stack e AI Engineer",
+    "description": "Desenvolvedor full-stack e AI Engineer Júnior (Engenheiro de IA). Integro LLMs a produtos com tool use e servidor MCP próprio, em Next.js, TypeScript e PostgreSQL. Também faço sites para empresas."
   },
   "Nav": {
     "expertise": "Expertise",
@@ -11,13 +11,14 @@
     "closeMenu": "Fechar menu"
   },
   "Hero": {
-    "level": "Pleno",
+    "level": "Júnior",
     "bioTitle": "Quem sou.",
     "remote": "Trabalho remoto",
     "languages": "PT Nativo · EN Básico",
-    "bio": "Engenheiro fullstack freelancer desde 2022 e programando desde 2017, quando comecei com Lua no Roblox. Levo produtos do zero à produção sozinho, da arquitetura à infraestrutura. Hoje estudo IA aplicada a produtos.",
+    "bio": "Desenvolvedor full-stack freelancer desde 2022 e programando desde 2017, quando comecei com Lua no Roblox. Levo produtos web do zero à produção, da arquitetura à infraestrutura, e já integro LLMs a ferramentas próprias, com tool use e um servidor MCP. Procuro vaga como AI Engineer Júnior.",
     "cta": "Entrar em contato",
-    "cvCta": "Curriculum Vitae"
+    "cvCta": "Curriculum Vitae",
+    "title": "Victor M. Santos, desenvolvedor full-stack e AI Engineer Júnior"
   },
   "Expertise": {
     "title": "O que eu",
@@ -75,7 +76,7 @@
       },
       {
         "year": "2026",
-        "text": "IA aplicada: LLMs, RAG e agentes"
+        "text": "LLMs e servidor MCP; estudando RAG e agentes"
       }
     ]
   },
@@ -137,7 +138,7 @@
     "title1": "Vamos",
     "titleHighlight": "conversar.",
     "title2": "",
-    "description": "Disponível para contratos PJ em frontend e fullstack. Respondo em até 24h.",
+    "description": "Aberto a vagas de AI Engineer Júnior (remoto, CLT ou PJ) e a projetos de sites para empresas. Respondo em até 24h.",
     "whatsappCta": "Conversar no WhatsApp",
     "whatsappMessage": "Oi Victor! Encontrei seu portfólio e adoraria conversar.",
     "form": {
@@ -562,5 +563,55 @@
       "title": "Quer um site assim para a sua empresa?",
       "button": "Ver serviços e preços"
     }
+  },
+  "AI": {
+    "label": "AI Engineer Júnior",
+    "title": "O que eu faço com",
+    "titleHighlight": "IA.",
+    "intro": "Integro modelos de linguagem a produtos de verdade. Abaixo, separado: o que já está pronto, a base que uso todo dia e o que estou estudando agora.",
+    "built": {
+      "title": "Já construí",
+      "name": "Assistente de IA no Tinteiro",
+      "context": "Editor de Markdown que desenvolvi em Tauri e Rust, para uso próprio.",
+      "items": [
+        "Assistente integrado ao editor, com LLM e tool use: o modelo decide quando chamar cada ferramenta.",
+        "Servidor MCP próprio, em Rust, que dá ao modelo acesso às minhas notas e à memória do assistente.",
+        "Conversa por voz, com reconhecimento de fala. A voz clonada do assistente está em fase de testes."
+      ]
+    },
+    "base": {
+      "title": "Base de engenharia",
+      "items": [
+        "React, Next.js e TypeScript",
+        "PostgreSQL com Drizzle",
+        "Filas com BullMQ e Redis",
+        "Testes com Vitest",
+        "Git e Conventional Commits",
+        "Deploy contínuo na Vercel",
+        "Docker",
+        "Observabilidade"
+      ]
+    },
+    "studying": {
+      "title": "Estudando agora",
+      "items": [
+        "Python com FastAPI",
+        "RAG",
+        "Embeddings e bancos vetoriais (pgvector)",
+        "Agentes",
+        "Evals"
+      ]
+    },
+    "open": {
+      "title": "Aberto a vagas",
+      "body": "AI Engineer Júnior, remoto. CLT ou PJ.",
+      "cta": "Falar comigo",
+      "cv": "Baixar currículo"
+    }
+  },
+  "ForClients": {
+    "title": "Tem um negócio?",
+    "body": "Também faço sites para empresas, a partir de R$ 1.200, com contrato e domínio no seu nome.",
+    "cta": "Ver sites e preços"
   }
 }

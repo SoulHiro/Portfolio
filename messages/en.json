@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Victor M. Santos — Software Developer & Product Designer",
-    "description": "Software developer and product designer crafting digital experiences with purpose."
+    "title": "Victor M. Santos — Full-stack Developer & AI Engineer",
+    "description": "Full-stack Developer and Junior AI Engineer. I integrate LLMs into products with tool use and my own MCP server, using Next.js, TypeScript and PostgreSQL. I also build websites for businesses."
   },
   "Nav": {
     "expertise": "Expertise",
@@ -11,13 +11,14 @@
     "closeMenu": "Close menu"
   },
   "Hero": {
-    "level": "Pleno",
+    "level": "Junior",
     "bioTitle": "Who I am.",
     "remote": "Remote work",
     "languages": "PT Native · EN Basic",
-    "bio": "Freelance fullstack engineer since 2022, and writing code since 2017, when I started with Lua on Roblox. I take products from zero to production on my own, from architecture to infrastructure. Today I study AI applied to products.",
+    "bio": "Freelance full-stack developer since 2022, and writing code since 2017, when I started with Lua on Roblox. I take web products from zero to production, from architecture to infrastructure, and I already integrate LLMs into my own tools, with tool use and an MCP server. Looking for a Junior AI Engineer role.",
     "cta": "Get in touch",
-    "cvCta": "Curriculum Vitae"
+    "cvCta": "Curriculum Vitae",
+    "title": "Victor M. Santos, full-stack developer and Junior AI Engineer"
   },
   "Expertise": {
     "title": "What I",
@@ -75,7 +76,7 @@
       },
       {
         "year": "2026",
-        "text": "Applied AI: LLMs, RAG and agents"
+        "text": "LLMs and an MCP server; studying RAG and agents"
       }
     ]
   },
@@ -137,7 +138,7 @@
     "title1": "Let's",
     "titleHighlight": "talk.",
     "title2": "",
-    "description": "Available for PJ frontend and fullstack contracts. Reply within 24h.",
+    "description": "Open to Junior AI Engineer roles (remote, full-time or contractor) and to website projects for businesses. I reply within 24h.",
     "whatsappCta": "Chat on WhatsApp",
     "whatsappMessage": "Hey Victor! I came across your portfolio and would love to chat.",
     "form": {
@@ -562,5 +563,55 @@
       "title": "Want a site like this for your business?",
       "button": "See services and prices"
     }
+  },
+  "AI": {
+    "label": "Junior AI Engineer",
+    "title": "What I build with",
+    "titleHighlight": "AI.",
+    "intro": "I integrate language models into real products. Below, kept apart: what is already built, the foundation I use every day and what I am studying right now.",
+    "built": {
+      "title": "Already built",
+      "name": "AI assistant in Tinteiro",
+      "context": "A Markdown editor I built with Tauri and Rust, for my own use.",
+      "items": [
+        "Assistant built into the editor, with an LLM and tool use: the model decides when to call each tool.",
+        "My own MCP server, written in Rust, that gives the model access to my notes and to the assistant's memory.",
+        "Voice conversation with speech recognition. The assistant's cloned voice is still being tested."
+      ]
+    },
+    "base": {
+      "title": "Engineering foundation",
+      "items": [
+        "React, Next.js and TypeScript",
+        "PostgreSQL with Drizzle",
+        "Queues with BullMQ and Redis",
+        "Testing with Vitest",
+        "Git and Conventional Commits",
+        "Continuous deployment on Vercel",
+        "Docker",
+        "Observability"
+      ]
+    },
+    "studying": {
+      "title": "Studying now",
+      "items": [
+        "Python with FastAPI",
+        "RAG",
+        "Embeddings and vector databases (pgvector)",
+        "Agents",
+        "Evals"
+      ]
+    },
+    "open": {
+      "title": "Open to roles",
+      "body": "Junior AI Engineer, remote. Full-time or contractor.",
+      "cta": "Get in touch",
+      "cv": "Download CV"
+    }
+  },
+  "ForClients": {
+    "title": "Running a business?",
+    "body": "I also build websites for businesses, with a written contract and the domain in your name.",
+    "cta": "See websites and prices"
   }
 }

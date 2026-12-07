@@ -36,7 +36,7 @@ const notoSansKR = Noto_Sans_KR({
 
 export const metadata: Metadata = {
   title: "Victor M. Santos",
-  description: "Software developer and product designer.",
+  description: "Full-stack developer and Junior AI Engineer.",
 };
 
 const jsonLd = {
@@ -47,18 +47,19 @@ const jsonLd = {
       "@id": "https://www.victormts.dev/#person",
       name: "Victor M. Santos",
       url: "https://www.victormts.dev",
-      jobTitle: "Software Developer & Product Designer",
+      jobTitle: "Full-stack Developer & AI Engineer",
       description:
-        "Full-stack developer and product designer based in Brazil. Building in public and documenting the process.",
+        "Full-stack developer and Junior AI Engineer based in Brazil. Integrates LLMs into products with tool use and an MCP server, and builds websites for businesses.",
       knowsAbout: [
+        "AI Engineering",
+        "Large Language Models",
+        "Model Context Protocol",
         "Next.js",
         "TypeScript",
         "React",
-        "Go",
-        "Python",
+        "Node.js",
         "PostgreSQL",
-        "Product Design",
-        "SaaS",
+        "Python",
       ],
       sameAs: [
         "https://github.com/SoulHiro",
@@ -72,7 +73,7 @@ const jsonLd = {
       url: "https://www.victormts.dev",
       name: "Victor M. Santos",
       description:
-        "Portfolio of Victor M. Santos — software developer and product designer.",
+        "Portfolio of Victor M. Santos — full-stack developer and AI Engineer.",
       author: { "@id": "https://www.victormts.dev/#person" },
       inLanguage: ["pt-BR", "en"],
     },
