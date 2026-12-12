@@ -513,15 +513,12 @@
     "title": "Desenvolvedor <nb>full-stack,</nb>",
     "titleHighlight": "do zero à produção.",
     "bio": "Construo produtos web completos, da interface ao banco de dados e ao deploy, para clientes reais desde 2022. Integro IA onde ela resolve um problema: LLMs, tool use e servidores MCP. Também programo em Rust.",
-    "facts": ["Remoto", "CLT ou PJ", "Brasil, UTC−3"],
     "ctaProjects": "Ver projetos",
     "ctaCv": "Currículo",
     "featured": "Projetos em destaque",
     "main": "Projeto principal",
     "case": "Estudo de caso",
     "expertise": {
-      "title": "O que",
-      "titleHighlight": "eu faço.",
       "items": [
         {
           "title": "Produtos web",
@@ -540,8 +537,30 @@
     "stack": {
       "title": "Com o que",
       "titleHighlight": "eu trabalho.",
-      "used": "Uso em projetos",
-      "learning": "Estudando"
+      "credits": [
+        {
+          "role": "Interface",
+          "names": ["TypeScript", "React", "Next.js", "Tailwind CSS"]
+        },
+        {
+          "role": "Servidor e dados",
+          "names": ["Node.js", "PostgreSQL"]
+        },
+        {
+          "role": "Sistemas",
+          "names": ["Rust", "Docker", "Linux"]
+        },
+        {
+          "role": "Estudando",
+          "names": [
+            "Python",
+            "AWS",
+            "Kubernetes",
+            "Terraform",
+            "Observabilidade"
+          ]
+        }
+      ]
     },
     "closing": {
       "title": "Tem uma vaga",
@@ -552,27 +571,16 @@
     "about": {
       "title": "Sobre",
       "titleHighlight": "mim.",
-      "facts": [
-        {
-          "label": "Trabalho",
-          "value": "Produtos web completos, do banco de dados à interface"
-        },
-        {
-          "label": "Experiência",
-          "value": "Freelancer desde 2022, com contrato e cliente direto"
-        },
-        {
-          "label": "Especialidade",
-          "value": "Next.js, TypeScript, Node.js e PostgreSQL"
-        },
-        {
-          "label": "Idiomas",
-          "value": "Português nativo, inglês básico"
-        },
-        {
-          "label": "Formato",
-          "value": "Remoto, CLT ou PJ"
-        }
+      "tab": "Dossiê",
+      "statement": "Cuido do produto inteiro: a conversa com o cliente, o código",
+      "statementHighlight": "e o que acontece depois que ele vai ao ar.",
+      "noteTitle": "Ficha",
+      "note": [
+        "Freelancer desde 2022",
+        "Remoto, CLT ou PJ",
+        "Brasil, UTC−3",
+        "Português nativo",
+        "Inglês básico"
       ]
     }
   },

@@ -513,15 +513,12 @@
     "title": "<nb>Full-stack</nb> developer,",
     "titleHighlight": "from zero to production.",
     "bio": "I build complete web products, from interface to database to deployment, for real clients since 2022. I add AI where it solves a problem: LLMs, tool use and MCP servers. I also write Rust.",
-    "facts": ["Remote", "Full-time or contractor", "Brazil, UTC−3"],
     "ctaProjects": "View projects",
     "ctaCv": "Résumé",
     "featured": "Featured projects",
     "main": "Main project",
     "case": "Case study",
     "expertise": {
-      "title": "What",
-      "titleHighlight": "I do.",
       "items": [
         {
           "title": "Web products",
@@ -540,8 +537,24 @@
     "stack": {
       "title": "What",
       "titleHighlight": "I work with.",
-      "used": "Used in projects",
-      "learning": "Learning"
+      "credits": [
+        {
+          "role": "Interface",
+          "names": ["TypeScript", "React", "Next.js", "Tailwind CSS"]
+        },
+        {
+          "role": "Server and data",
+          "names": ["Node.js", "PostgreSQL"]
+        },
+        {
+          "role": "Systems",
+          "names": ["Rust", "Docker", "Linux"]
+        },
+        {
+          "role": "Learning",
+          "names": ["Python", "AWS", "Kubernetes", "Terraform", "Observability"]
+        }
+      ]
     },
     "closing": {
       "title": "Have a role",
@@ -552,27 +565,16 @@
     "about": {
       "title": "About",
       "titleHighlight": "me.",
-      "facts": [
-        {
-          "label": "Work",
-          "value": "Complete web products, from database to interface"
-        },
-        {
-          "label": "Experience",
-          "value": "Freelancer since 2022, working directly with clients under contract"
-        },
-        {
-          "label": "Specialty",
-          "value": "Next.js, TypeScript, Node.js and PostgreSQL"
-        },
-        {
-          "label": "Languages",
-          "value": "Native Portuguese, basic English"
-        },
-        {
-          "label": "Setup",
-          "value": "Remote, full-time or contractor"
-        }
+      "tab": "Case file",
+      "statement": "I take care of the whole product: the client conversation, the code",
+      "statementHighlight": "and what happens after it goes live.",
+      "noteTitle": "Record",
+      "note": [
+        "Freelancer since 2022",
+        "Remote, full-time or contractor",
+        "Brazil, UTC−3",
+        "Native Portuguese",
+        "Basic English"
       ]
     }
   },

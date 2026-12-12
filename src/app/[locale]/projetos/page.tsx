@@ -57,7 +57,7 @@ export default async function ProjectsPage({ params }: Props) {
       </h1>
 
       <article id="tinteiro" className={`${panel} bg-surface-strong`}>
-        <div className="group relative min-h-64 bg-[#171211]">
+        <div className="noir-scene group min-h-64">
           <Image
             src="/tinteiro.svg"
             alt={t("tinteiro.alt")}

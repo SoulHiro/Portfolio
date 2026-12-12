@@ -58,7 +58,7 @@ export function Navbar() {
           aria-label="Victor M. Santos"
           className="group press hidden lg:block"
         >
-          <span className="scallop flex size-14 items-center justify-center bg-surface-strong dark:bg-[#3a2d2b]">
+          <span className="flex size-14 items-center justify-center rounded-full bg-[#231c1b]">
             <Image
               src="/hat.svg"
               alt=""

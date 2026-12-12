@@ -41,7 +41,9 @@ export async function HomeFeatured() {
           href={project.href}
           className={`${card} ${project.drawing ? "bg-surface-strong" : "bg-surface"}`}
         >
-          <div className="relative size-28 shrink-0 overflow-hidden rounded-2xl bg-[#110c0c] sm:size-36">
+          <div
+            className={`relative size-28 shrink-0 overflow-hidden rounded-2xl sm:size-36 ${project.drawing ? "noir-scene" : ""}`}
+          >
             <Image
               src={project.image}
               alt=""

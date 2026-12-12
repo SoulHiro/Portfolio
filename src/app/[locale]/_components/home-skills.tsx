@@ -1,53 +1,25 @@
-import {
-  IconActivity,
-  IconBrandAws,
-  IconBrandDocker,
-  IconBrandNextjs,
-  IconBrandNodejs,
-  IconBrandPython,
-  IconBrandReact,
-  IconBrandRust,
-  IconBrandTailwind,
-  IconBrandTerraform,
-  IconBrandTypescript,
-  IconDatabase,
-  IconSteeringWheel,
-  IconTerminal2,
-} from "@tabler/icons-react";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { primaryButton } from "@/lib/buttons";
-
-// Só entra em "used" o que tem projeto por trás; o resto fica em "learning"
-const used = [
-  { name: "TypeScript", icon: IconBrandTypescript },
-  { name: "React", icon: IconBrandReact },
-  { name: "Next.js", icon: IconBrandNextjs },
-  { name: "Tailwind", icon: IconBrandTailwind },
-  { name: "Node.js", icon: IconBrandNodejs },
-  { name: "PostgreSQL", icon: IconDatabase },
-  { name: "Rust", icon: IconBrandRust },
-  { name: "Docker", icon: IconBrandDocker },
-  { name: "Linux", icon: IconTerminal2 },
-];
-const learning = [
-  { name: "Python", icon: IconBrandPython },
-  { name: "AWS", icon: IconBrandAws },
-  { name: "Kubernetes", icon: IconSteeringWheel },
-  { name: "Terraform", icon: IconBrandTerraform },
-  { name: "Observability", icon: IconActivity },
-];
-
-interface Fact {
-  label: string;
-  value: string;
-}
 
 interface Expertise {
   title: string;
   body: string;
 }
+
+interface Credit {
+  role: string;
+  names: string[];
+}
+
+// Um desenho por área, na ordem dos textos: vitrine, engrenagens e chave
+const drawings = [
+  { src: "/servicos/loja.webp", w: 720, h: 669 },
+  { src: "/servicos/relogio.webp", w: 720, h: 639 },
+  { src: "/servicos/chave.webp", w: 720, h: 581 },
+];
 
 function SplitTitle({ start, end }: { start: string; end: string }) {
   return (
@@ -57,64 +29,61 @@ function SplitTitle({ start, end }: { start: string; end: string }) {
   );
 }
 
-function StackTray({ title, items }: { title: string; items: typeof used }) {
-  return (
-    <div className="flex flex-col gap-4">
-      <h3 className="text-label-md text-muted-foreground">{title}</h3>
-      <ul className="flex flex-wrap gap-2">
-        {items.map(({ name, icon: Icon }) => (
-          <li
-            key={name}
-            className="group flex w-[5.5rem] flex-col items-center gap-2 rounded-2xl bg-foreground/[0.06] px-1 py-4 text-label-xs transition-colors duration-200 hover:bg-foreground/[0.12]"
-          >
-            <Icon
-              className="size-7 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-110"
-              stroke={1.5}
-              aria-hidden="true"
-            />
-            {name}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// Ficha em linhas à esquerda e o que eu faço, em destaque, à direita
+// Uma pasta de arquivo: aba, declaração, ficha de papel presa e as três áreas
 export async function HomeAbout() {
   const t = await getTranslations("Home");
-  const facts = t.raw("about.facts") as Fact[];
+  const note = t.raw("about.note") as string[];
   const items = t.raw("expertise.items") as Expertise[];
 
   return (
     <section className="flex flex-col gap-8 pt-24 md:pt-32">
       <SplitTitle start={t("about.title")} end={t("about.titleHighlight")} />
-      <div className="grid gap-4 lg:grid-cols-2">
-        <dl className="flex flex-col gap-0.5 overflow-hidden rounded-3xl">
-          {facts.map((fact) => (
-            <div
-              key={fact.label}
-              className="flex flex-1 flex-col justify-center bg-surface px-6 py-4"
-            >
-              <dt className="text-label-sm text-muted-foreground">
-                {fact.label}
-              </dt>
-              <dd className="text-body-md">{fact.value}</dd>
+
+      <div>
+        <p className="relative ml-8 w-fit rounded-t-2xl bg-surface-strong px-7 pt-3 pb-2 font-display text-h5 italic">
+          {t("about.tab")}
+        </p>
+        <div className="rounded-3xl bg-surface-strong p-6 md:p-10">
+          <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between md:gap-12">
+            <p className="max-w-[24ch] font-display text-h1 tracking-tight text-pretty">
+              {t("about.statement")}{" "}
+              <span className="italic text-muted-foreground">
+                {t("about.statementHighlight")}
+              </span>
+            </p>
+
+            {/* Ficha de papel: clara nos dois temas */}
+            <div className="relative w-fit shrink-0 rotate-2 rounded-lg bg-[#e9e2dc] px-6 pt-7 pb-6 text-[#231c1b] transition-transform duration-500 ease-out hover:rotate-0 md:-mt-16">
+              <span
+                aria-hidden="true"
+                className="absolute -top-3 left-8 h-9 w-3.5 rounded-full border-2 border-[#8a7f7a]"
+              />
+              <h3 className="mb-3 font-display text-h4 italic">
+                {t("about.noteTitle")}
+              </h3>
+              <ul className="flex flex-col font-mono text-label-sm">
+                {note.map((line) => (
+                  <li key={line} className="border-t border-[#231c1b]/20 py-2">
+                    {line}
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
-        </dl>
-        <div className="flex h-full flex-col gap-6 rounded-3xl bg-surface-strong p-6 md:p-8">
-          <h3 className="font-display text-h3">
-            {t("expertise.title")}{" "}
-            <span className="italic text-muted-foreground">
-              {t("expertise.titleHighlight")}
-            </span>
-          </h3>
-          <ul className="flex flex-col gap-5">
-            {items.map((item) => (
-              <li key={item.title} className="flex flex-col gap-1">
-                <h4 className="text-body-md font-medium">{item.title}</h4>
-                <p className="text-body-md text-muted-foreground text-pretty">
+          </div>
+
+          <ul className="mt-12 grid gap-8 md:grid-cols-3 md:gap-10">
+            {items.map((item, i) => (
+              <li key={item.title} className="group flex flex-col gap-2">
+                <Image
+                  src={drawings[i].src}
+                  alt=""
+                  width={drawings[i].w}
+                  height={drawings[i].h}
+                  sizes="96px"
+                  className="chalk-redraw mb-2 h-20 w-auto self-start"
+                />
+                <h3 className="font-display text-h4">{item.title}</h3>
+                <p className="text-body-sm text-muted-foreground text-pretty">
                   {item.body}
                 </p>
               </li>
@@ -126,16 +95,29 @@ export async function HomeAbout() {
   );
 }
 
+// As tecnologias como créditos de um filme: função à esquerda, elenco à direita
 export async function HomeStack() {
   const t = await getTranslations("Home.stack");
+  const credits = t.raw("credits") as Credit[];
 
   return (
-    <section className="flex flex-col gap-8 pt-20 md:pt-28">
+    <section className="flex flex-col gap-10 pt-24 md:items-center md:pt-32">
       <SplitTitle start={t("title")} end={t("titleHighlight")} />
-      <div className="flex flex-col gap-8 rounded-3xl bg-surface p-6 md:p-8">
-        <StackTray title={t("used")} items={used} />
-        <StackTray title={t("learning")} items={learning} />
-      </div>
+      <dl className="flex flex-col gap-7 md:gap-6">
+        {credits.map((credit) => (
+          <div
+            key={credit.role}
+            className="grid gap-x-8 gap-y-1 md:grid-cols-[1fr_1.3fr] md:items-baseline"
+          >
+            <dt className="text-body-md text-muted-foreground md:text-right">
+              {credit.role}
+            </dt>
+            <dd className="max-w-[26ch] font-display text-h3 text-balance">
+              {credit.names.join(", ")}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

@@ -9,37 +9,51 @@ const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 // Posição de cada desenho, em % do quadro. Juntos sugerem um rosto sem desenhá-lo
 const pieces = [
-  { src: "/hat.svg", w: 591, h: 343, at: "top-[14%] left-[20%] w-[58%]" },
-  { src: "/monoculos.svg", w: 85, h: 205, at: "top-[44%] left-[54%] w-[13%]" },
-  { src: "/moustache.svg", w: 800, h: 200, at: "top-[59%] left-[29%] w-[42%]" },
-  { src: "/tie.svg", w: 300, h: 180, at: "top-[74%] left-[38%] w-[24%]" },
+  { src: "/hat.svg", w: 591, h: 343, at: "top-[15%] left-[12%] w-[62%]" },
+  { src: "/monoculos.svg", w: 85, h: 205, at: "top-[43%] left-[49%] w-[14%]" },
+  { src: "/moustache.svg", w: 800, h: 200, at: "top-[57%] left-[22%] w-[45%]" },
+  { src: "/tie.svg", w: 300, h: 180, at: "top-[71%] left-[32%] w-[26%]" },
 ];
 
+// Cena noir: a luz da persiana, o cavalheiro e a sombra dele na parede
 function Gentleman() {
   return (
     <div
       aria-hidden="true"
       style={delay(1)}
-      className="group relative size-44 shrink-0 md:size-72 lg:size-80"
+      className="noir-scene group aspect-[4/3] w-full shrink-0 rounded-3xl md:aspect-[4/5] md:w-64 lg:w-72"
     >
-      <div className="scallop absolute inset-0 bg-[#8a7472] transition-transform duration-700 ease-out group-hover:rotate-18" />
-      <div className="scallop absolute inset-[2%] bg-[#231c1b] transition-transform duration-700 ease-out group-hover:rotate-18" />
-      {pieces.map((piece, i) => (
-        <Image
-          key={piece.src}
-          src={piece.src}
-          alt=""
-          width={piece.w}
-          height={piece.h}
-          unoptimized
-          priority
-          className={`absolute h-auto transition-transform duration-500 ease-out ${piece.at} ${
-            i === 0
-              ? "group-hover:-translate-y-3 group-hover:-rotate-6"
-              : "group-hover:translate-y-0.5"
-          }`}
-        />
-      ))}
+      <div className="absolute inset-y-0 left-1/2 aspect-[4/5] h-full -translate-x-1/2">
+        <div className="absolute inset-0 translate-x-[17%] translate-y-[5%] scale-110 opacity-70 blur-[5px] brightness-0">
+          {pieces.map((piece) => (
+            <Image
+              key={piece.src}
+              src={piece.src}
+              alt=""
+              width={piece.w}
+              height={piece.h}
+              unoptimized
+              className={`absolute h-auto ${piece.at}`}
+            />
+          ))}
+        </div>
+        {pieces.map((piece, i) => (
+          <Image
+            key={piece.src}
+            src={piece.src}
+            alt=""
+            width={piece.w}
+            height={piece.h}
+            unoptimized
+            priority
+            className={`absolute h-auto transition-transform duration-500 ease-out ${piece.at} ${
+              i === 0
+                ? "group-hover:-translate-y-3 group-hover:-rotate-6"
+                : "group-hover:translate-y-0.5"
+            }`}
+          />
+        ))}
+      </div>
     </div>
   );
 }
