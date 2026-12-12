@@ -1,92 +1,126 @@
 "use client";
 
+import {
+  IconBriefcase,
+  IconBriefcaseFilled,
+  IconFolder,
+  IconFolderFilled,
+  IconHome,
+  IconHomeFilled,
+  IconMail,
+  IconMailFilled,
+} from "@tabler/icons-react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
-import { LocaleSwitcher } from "@/components/locale-switcher";
-import { Small } from "@/components/ui/typography";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Link, usePathname } from "@/i18n/navigation";
 
-function LiveClock() {
-  const locale = useLocale();
-  const countryCode = locale === "pt-br" ? "BR" : "US";
-  const [currentTime, setCurrentTime] = useState<Date | null>(null);
+// Certificates e Studio entram aqui quando tiverem conteúdo
+const items = [
+  { href: "/", key: "home", icon: IconHome, active: IconHomeFilled },
+  {
+    href: "/projetos",
+    key: "projects",
+    icon: IconFolder,
+    active: IconFolderFilled,
+  },
+  {
+    href: "/servicos",
+    key: "services",
+    icon: IconBriefcase,
+    active: IconBriefcaseFilled,
+  },
+  { href: "/contato", key: "contact", icon: IconMail, active: IconMailFilled },
+] as const;
 
-  useEffect(() => {
-    setCurrentTime(new Date());
-    const interval = setInterval(() => setCurrentTime(new Date()), 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <Small
-      size="xs"
-      className="text-muted-foreground tracking-wide"
-      suppressHydrationWarning
-    >
-      {currentTime
-        ? `${countryCode} — ${currentTime.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
-        : `${countryCode} — --:--:--`}
-    </Small>
-  );
+function isActive(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
+// Trilho estreito à esquerda no desktop; a mesma navegação vira barra inferior no celular
 export function Navbar() {
-  const t = useTranslations("Services");
+  const t = useTranslations("Nav");
+  const locale = useLocale();
   const pathname = usePathname();
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  // Roda de novo a cada troca de página: o Navbar fica montado no layout
-  useEffect(() => {
-    // Fora da home não há animação longa no topo: a barra ganha fundo assim que a página rola
-    if (pathname !== "/") {
-      const onScroll = () => setIsScrolled(window.scrollY > 8);
-      onScroll();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      return () => window.removeEventListener("scroll", onScroll);
-    }
-
-    const hero = document.getElementById("hero-section");
-    if (!hero) {
-      setIsScrolled(false);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsScrolled(!entry?.isIntersecting),
-      { threshold: 0 },
-    );
-    observer.observe(hero);
-    return () => observer.disconnect();
-  }, [pathname]);
-
-  const headerBg = isScrolled
-    ? "bg-background/50 backdrop-blur-md border-b border-border/50"
-    : "";
 
   return (
-    <header
-      className={`fixed z-50 top-0 left-0 w-full transition-all duration-300 ${headerBg}`}
-    >
-      <div className="flex items-center justify-between px-4 py-4 lg:px-8 lg:py-6 max-w-7xl mx-auto">
-        <Link href="/">
-          <span className="whitespace-nowrap font-mono text-label-xs tracking-[4px] text-muted-foreground/70 uppercase">
-            Victor M. Santos
+    <>
+      <a
+        href="#conteudo"
+        className="sr-only z-[60] rounded-full bg-foreground px-5 py-3 text-label-md text-background focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+      >
+        {t("skip")}
+      </a>
+
+      <header className="fixed inset-x-0 bottom-0 z-50 flex items-center bg-surface/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:inset-y-0 lg:right-auto lg:w-24 lg:flex-col lg:bg-transparent lg:px-0 lg:py-6 lg:backdrop-blur-none">
+        <Link
+          href="/"
+          aria-label="Victor M. Santos"
+          className="group press hidden lg:block"
+        >
+          <span className="scallop flex size-14 items-center justify-center bg-surface-strong dark:bg-[#3a2d2b]">
+            <Image
+              src="/hat.svg"
+              alt=""
+              width={591}
+              height={343}
+              unoptimized
+              className="h-auto w-10 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:-rotate-12"
+            />
           </span>
         </Link>
 
-        <div className="flex items-center gap-4 sm:gap-6">
+        <nav aria-label={t("label")} className="flex-1 lg:mt-7 lg:flex-none">
+          <ul className="flex lg:flex-col lg:gap-3">
+            {items.map(({ href, key, icon, active }) => {
+              const current = isActive(pathname, href);
+              const Icon = current ? active : icon;
+              return (
+                <li key={key} className="flex-1">
+                  <Link
+                    href={href}
+                    aria-current={current ? "page" : undefined}
+                    className={`group press flex flex-col items-center gap-1 text-label-xs ${
+                      current
+                        ? "font-medium text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <span className="relative flex h-8 w-14 items-center justify-center">
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-0 rounded-full bg-foreground/15 transition-[scale,opacity] duration-300 ease-out ${
+                          current
+                            ? "scale-x-100 opacity-100"
+                            : "scale-x-50 opacity-0 group-hover:scale-x-100 group-hover:opacity-50"
+                        }`}
+                      />
+                      <Icon
+                        className="relative size-5"
+                        stroke={1.6}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    {t(key)}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="ml-1 flex items-center border-l border-border pl-1 lg:mt-auto lg:ml-0 lg:flex-col lg:gap-2 lg:border-0 lg:pl-0">
           <Link
-            href="/servicos"
-            className="-my-3 py-3 font-mono text-label-xs uppercase tracking-[3px] text-muted-foreground/80 transition-colors duration-200 hover:text-foreground"
+            href={pathname}
+            locale={locale === "en" ? "pt-br" : "en"}
+            aria-label={t("language")}
+            className="press flex size-11 items-center justify-center rounded-full text-label-sm font-medium text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
           >
-            {t("nav")}
+            {locale === "en" ? "PT" : "EN"}
           </Link>
-          {/* No celular o relógio sai para caber o link de serviços */}
-          <span className="hidden sm:inline">
-            <LiveClock />
-          </span>
-          <LocaleSwitcher />
+          <ThemeSwitcher label={t("theme")} />
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

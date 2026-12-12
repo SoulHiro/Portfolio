@@ -9,7 +9,9 @@ export const revalidate = 3600;
 // Cada página entra uma vez por idioma, com o endereço traduzido (ex.: /pt-br/servicos e /en/services)
 const PAGES = [
   { href: "/", priority: 1 },
-  { href: "/servicos", priority: 0.9 },
+  { href: "/projetos", priority: 0.9 },
+  { href: "/servicos", priority: 0.8 },
+  { href: "/contato", priority: 0.7 },
   { href: "/projetos/doutores-palhacos", priority: 0.8 },
   { href: "/privacidade", priority: 0.2 },
 ] as const;

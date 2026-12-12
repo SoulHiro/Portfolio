@@ -16,7 +16,7 @@ export async function CaseHeader() {
   return (
     <header className="enter flex flex-col gap-10 pt-32 pb-16 md:pt-40 md:pb-20">
       <Link
-        href={{ pathname: "/", hash: "work" }}
+        href="/projetos"
         style={{ "--i": 0 } as React.CSSProperties}
         className="group/back inline-flex min-h-11 w-fit items-center gap-2 text-label-md text-muted-foreground transition-colors hover:text-foreground"
       >

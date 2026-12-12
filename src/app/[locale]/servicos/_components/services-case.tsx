@@ -40,7 +40,7 @@ export async function ServicesCase() {
             <MoveRight className="size-4" aria-hidden="true" />
           </Link>
           <Link
-            href={{ pathname: "/", hash: "work" }}
+            href="/projetos"
             className="group/link inline-flex w-fit items-center gap-2 text-label-md text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
           >
             {t("others")}

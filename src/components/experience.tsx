@@ -28,7 +28,7 @@ export async function Experience() {
           data-reveal
           className="flex flex-col gap-6 md:sticky md:top-32 md:col-span-4 md:self-start"
         >
-          <h2 className="font-display text-display-sm tracking-tight leading-tight">
+          <h2 className="font-display text-h1 tracking-tight">
             {t("title")}{" "}
             <span className="italic text-muted-foreground">
               {t("titleHighlight")}
@@ -74,11 +74,11 @@ export async function Experience() {
             <h4 className="mt-6 font-mono text-label-xs uppercase tracking-widest text-muted-foreground">
               {t("clientsTitle")}
             </h4>
-            <ul className="flex flex-col">
+            <ul className="flex flex-col gap-0.5 overflow-hidden rounded-3xl">
               {clients.map((client) => (
                 <li
                   key={client.name}
-                  className="grid grid-cols-1 gap-1 border-t border-border/60 py-5 last:border-b sm:grid-cols-[1fr_auto] sm:gap-x-6"
+                  className="grid grid-cols-1 gap-1 bg-surface px-6 py-5 sm:grid-cols-[1fr_auto] sm:gap-x-6"
                 >
                   <p className="font-display text-h4 tracking-tight">
                     {client.name}

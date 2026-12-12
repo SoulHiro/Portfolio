@@ -2,28 +2,20 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
 
-export function ThemeSwitcher() {
+// Os dois ícones vão no HTML e o CSS mostra o certo: sem piscar nem esperar o JavaScript
+export function ThemeSwitcher({ label }: { label: string }) {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  if (!mounted) return <div className="size-4" />;
 
   return (
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors duration-300 cursor-pointer"
-      aria-label="Alternar tema"
+      className="press flex size-11 cursor-pointer items-center justify-center rounded-sm bg-foreground/10 text-foreground hover:bg-foreground/20 lg:size-12"
+      aria-label={label}
     >
-      {resolvedTheme === "dark" ? (
-        <Sun className="size-4" />
-      ) : (
-        <Moon className="size-4" />
-      )}
+      <Sun className="hidden size-4 dark:block" aria-hidden="true" />
+      <Moon className="size-4 dark:hidden" aria-hidden="true" />
     </button>
   );
 }

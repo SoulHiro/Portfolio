@@ -9,8 +9,6 @@ import { KonamiEgg } from "@/components/easter-eggs/konami-egg";
 import { LogoEgg } from "@/components/easter-eggs/logo-egg";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
-import { ScrollProgress } from "@/components/scroll-progress";
-import { SideSocials } from "@/components/side-socials";
 import { routing } from "@/i18n/routing";
 
 type Props = {
@@ -86,13 +84,16 @@ export default async function LocaleLayout({ children, params }: Props) {
         <ConsoleEgg />
         <LogoEgg />
         <KonamiEgg />
-        <Navbar />
-        <SideSocials />
-        <ScrollProgress />
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          {children}
-        </main>
-        <Footer />
+        <div className="site-publico flex min-h-svh flex-col lg:pl-24">
+          <Navbar />
+          <main
+            id="conteudo"
+            className="mx-auto w-full max-w-6xl flex-1 px-5 md:px-8 lg:px-12"
+          >
+            {children}
+          </main>
+          <Footer />
+        </div>
       </NuqsAdapter>
       <Analytics />
     </NextIntlClientProvider>

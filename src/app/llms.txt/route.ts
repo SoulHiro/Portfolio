@@ -2,29 +2,30 @@ const BASE_URL = "https://www.victormts.dev";
 
 const content = `# Victor M. Santos
 
-> Software developer and product designer based in Brazil, building in public.
+> Full-stack developer based in Brazil, working remotely.
 
-Victor M. Santos is a full-stack developer and product designer with experience in JavaScript/TypeScript, Python, and Go.
+Victor M. Santos is a full-stack developer who has built web products for clients since 2022, working mainly with TypeScript, Next.js, Node.js and PostgreSQL.
 
 ## About
 
-Victor's work sits at the intersection of engineering and product thinking — with the goal of building software that fits its problem space exactly.
+He integrates LLMs into products with tool use and MCP servers, and also writes Rust.
 
 ## Pages
 
-- [Portfolio](${BASE_URL}): Overview, selected works, and contact form.
+- [Portfolio](${BASE_URL}): Overview, featured projects and experience.
+- [Projects](${BASE_URL}/en/projects): All projects and case studies.
 - [Services](${BASE_URL}/en/services): Websites from US$ 400, custom systems from US$ 1,200 and n8n/AI automations from US$ 250 (in Brazil: /pt-br/servicos, from R$ 1,200 / R$ 4,000 / R$ 800). Written contract, domain in the client's name, quote request form.
 
 ## Contact
 
-Contact form at ${BASE_URL} (scroll to contact section) or via contato@victormts.dev.
+Contact form at ${BASE_URL}/en/contact or via contato@victormts.dev.
 
 ## Tech Stack
 
 Frontend: Next.js (App Router), TypeScript, React, Tailwind CSS
-Backend: Node.js, Go, PostgreSQL
-Tooling: Docker, Vercel, Git
-Learning: Rust
+Backend: Node.js, PostgreSQL, Rust
+Tooling: Docker, Linux, Vercel, Git
+Learning: Python, AWS, Kubernetes, Terraform
 `;
 
 export async function GET() {

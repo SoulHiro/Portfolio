@@ -1,34 +1,18 @@
 {
   "Metadata": {
-    "title": "Victor M. Santos — Desenvolvedor full-stack e AI Engineer",
-    "description": "Desenvolvedor full-stack e AI Engineer Júnior (Engenheiro de IA). Integro LLMs a produtos com tool use e servidor MCP próprio, em Next.js, TypeScript e PostgreSQL. Também faço sites para empresas."
+    "title": "Victor M. Santos — Desenvolvedor Full-stack",
+    "description": "Desenvolvedor full-stack em Next.js, TypeScript, Node.js e PostgreSQL. Levo produtos web do zero à produção e integro IA com LLMs, tool use e servidores MCP. Trabalho remoto."
   },
   "Nav": {
-    "expertise": "Expertise",
-    "work": "Work",
+    "label": "Navegação principal",
+    "home": "Início",
+    "projects": "Projetos",
+    "services": "Serviços",
     "contact": "Contato",
-    "openMenu": "Abrir menu",
-    "closeMenu": "Fechar menu"
-  },
-  "Hero": {
-    "level": "Júnior",
-    "bioTitle": "Quem sou.",
-    "remote": "Trabalho remoto",
-    "languages": "PT Nativo · EN Básico",
-    "bio": "Desenvolvedor full-stack freelancer desde 2022, com foco em IA aplicada. Construo aplicações com LLMs: RAG, tool use, MCP e evals para medir a qualidade das respostas.",
-    "cta": "Entrar em contato",
-    "cvCta": "Curriculum Vitae",
-    "title": "Victor M. Santos, desenvolvedor full-stack e AI Engineer Júnior"
-  },
-  "Expertise": {
-    "title": "O que eu",
-    "titleHighlight": "faço bem",
-    "item1Title": "Engenharia Frontend",
-    "item1Desc": "Construindo interfaces que fazem sentido. Do design system à tela renderizada, com performance e acessibilidade integradas desde o início.",
-    "item2Title": "Arquitetura & Sistemas",
-    "item2Desc": "Projetando APIs e camadas de dados que aguentam carga real. Ownership total do schema ao deploy, em Node.js, Go e PostgreSQL.",
-    "item3Title": "Visão de Produto",
-    "item3Desc": "Como founder, pergunto o porquê antes do como. Me importo com o problema sendo resolvido, não apenas com a stack que o resolve."
+    "cv": "Currículo",
+    "skip": "Pular para o conteúdo",
+    "language": "Mudar para inglês",
+    "theme": "Alternar tema claro e escuro"
   },
   "Experience": {
     "title": "Experiência",
@@ -60,7 +44,7 @@
     "path": [
       {
         "year": "2017",
-        "text": "Lua e servidores no Roblox"
+        "text": "Primeiros programas, em Lua"
       },
       {
         "year": "2019",
@@ -76,21 +60,9 @@
       },
       {
         "year": "2026",
-        "text": "LLMs e servidor MCP; estudando RAG e agentes"
+        "text": "LLMs, servidores MCP e Rust"
       }
     ]
-  },
-  "About": {
-    "label": "QUEM EU SOU",
-    "alt": "Victor M. Santos — Engenheiro de Software & Designer de Produto",
-    "subtitle": "Engenheiro de Software & Designer de Produto",
-    "bio1": "Meu primeiro contato com código foi aos 7 anos, montando servidores de Minecraft com um amigo. Depois veio Lua para criar servidores de Roblox, Python para bots no Discord, e o que começou como curiosidade de criança virou algo que eu simplesmente não consegui mais largar.",
-    "bio2": "Hoje passo a maior parte do tempo estudando, construindo e quebrando coisas até entender como funcionam por dentro. Gosto de compartilhar o que aprendo, acredito que ensinar é a melhor forma de realmente entender algo. Meu objetivo é ir o mais longe possível dentro da engenharia de software e, no caminho, construir coisas que façam diferença de verdade na vida das pessoas."
-  },
-  "Works": {
-    "title": "Trabalhos",
-    "titleHighlight": "selecionados",
-    "projects": "projetos"
   },
   "Footer": {
     "copyright": "© {year} Victor M. Santos",
@@ -102,43 +74,11 @@
     "social": "Redes",
     "navLabel": "Links do rodapé"
   },
-  "TechStack": {
-    "label": "STACK",
-    "title": "Com o que",
-    "titleHighlight": "eu construo",
-    "description": "As ferramentas que uso ao criar produtos digitais, da interface à infraestrutura.",
-    "frontend": "Frontend",
-    "frontendDesc": "Construindo interfaces do design system à tela renderizada. React, Next.js e TypeScript são minhas ferramentas diárias, com foco em performance e acessibilidade.",
-    "backend": "Backend",
-    "backendDesc": "Projetando APIs e camadas de dados que aguentam carga real. Node.js, Go e PostgreSQL. Priorizo correção sobre inteligência.",
-    "tools": "Ferramentas & Infra",
-    "toolsDesc": "A camada de infraestrutura: da modelagem de conteúdo no Sanity à orquestração de containers e CI/CD. O que importa é o que vai para produção."
-  },
-  "HomeProjects": {
-    "title": "Projetos",
-    "titleHighlight": "selecionados",
-    "viewProject": "Ver projeto",
-    "ambar": {
-      "description": "",
-      "imageAlt": "Casal em casacos de outono em parque com névoa — campanha editorial Âmbar"
-    },
-    "campomind": {
-      "description": "Plataforma SaaS de gestão de RH para o agronegócio",
-      "imageAlt": "CampoMind — plataforma de RH para agronegócio",
-      "status": "Estudo"
-    },
-    "doutores": {
-      "description": "Site institucional para ONG de palhaçaria hospitalar",
-      "imageAlt": "Doutores Palhaços — site da ONG de palhaços hospitalares"
-    },
-    "caseStudy": "Estudo de caso",
-    "live": "Site no ar"
-  },
   "Contact": {
     "title1": "Vamos",
     "titleHighlight": "conversar.",
     "title2": "",
-    "description": "Aberto a vagas de AI Engineer Júnior (remoto, CLT ou PJ) e a projetos de sites para empresas. Respondo em até 24h.",
+    "description": "Aberto a vagas de desenvolvedor full-stack (remoto, CLT ou PJ) e a projetos para empresas. Respondo em até 24h.",
     "whatsappCta": "Conversar no WhatsApp",
     "whatsappMessage": "Oi Victor! Encontrei seu portfólio e adoraria conversar.",
     "form": {
@@ -161,7 +101,12 @@
         "email": "Confira o e-mail.",
         "message": "Escreva pelo menos 10 letras."
       }
-    }
+    },
+    "meta": {
+      "title": "Contato",
+      "description": "Fale com Victor M. Santos sobre vagas remotas ou projetos. Resposta em até 24h."
+    },
+    "elsewhere": "Onde me encontrar"
   },
   "Services": {
     "meta": {
@@ -564,54 +509,105 @@
       "button": "Ver serviços e preços"
     }
   },
-  "AI": {
-    "label": "AI Engineer Júnior",
-    "title": "O que eu faço com",
-    "titleHighlight": "IA.",
-    "intro": "Integro modelos de linguagem a produtos de verdade. Abaixo, separado: o que já está pronto, a base que uso todo dia e o que estou estudando agora.",
-    "built": {
-      "title": "Já construí",
-      "name": "Assistente de IA no Tinteiro",
-      "context": "Editor de Markdown que desenvolvi em Tauri e Rust, para uso próprio.",
+  "Home": {
+    "title": "Desenvolvedor <nb>full-stack,</nb>",
+    "titleHighlight": "do zero à produção.",
+    "bio": "Construo produtos web completos, da interface ao banco de dados e ao deploy, para clientes reais desde 2022. Integro IA onde ela resolve um problema: LLMs, tool use e servidores MCP. Também programo em Rust.",
+    "facts": ["Remoto", "CLT ou PJ", "Brasil, UTC−3"],
+    "ctaProjects": "Ver projetos",
+    "ctaCv": "Currículo",
+    "featured": "Projetos em destaque",
+    "main": "Projeto principal",
+    "case": "Estudo de caso",
+    "expertise": {
+      "title": "O que",
+      "titleHighlight": "eu faço.",
       "items": [
-        "Assistente integrado ao editor, com LLM e tool use: o modelo decide quando chamar cada ferramenta.",
-        "Servidor MCP próprio, em Rust, que dá ao modelo acesso às minhas notas e à memória do assistente.",
-        "Conversa por voz, com reconhecimento de fala. A voz clonada do assistente está em fase de testes."
+        {
+          "title": "Produtos web",
+          "body": "Interfaces rápidas e acessíveis em React e Next.js, do design system à tela publicada."
+        },
+        {
+          "title": "APIs e dados",
+          "body": "Modelagem em PostgreSQL, APIs em Node.js, autenticação, filas e testes."
+        },
+        {
+          "title": "IA em produtos",
+          "body": "LLMs que usam ferramentas e acessam dados do sistema por servidores MCP próprios."
+        }
       ]
     },
-    "base": {
-      "title": "Base de engenharia",
-      "items": [
-        "React, Next.js e TypeScript",
-        "PostgreSQL com Drizzle",
-        "Filas com BullMQ e Redis",
-        "Testes com Vitest",
-        "Git e Conventional Commits",
-        "Deploy contínuo na Vercel",
-        "Docker",
-        "Observabilidade"
-      ]
+    "stack": {
+      "title": "Com o que",
+      "titleHighlight": "eu trabalho.",
+      "used": "Uso em projetos",
+      "learning": "Estudando"
     },
-    "studying": {
-      "title": "Estudando agora",
-      "items": [
-        "Python com FastAPI",
-        "RAG",
-        "Embeddings e bancos vetoriais (pgvector)",
-        "Agentes",
-        "Evals"
-      ]
+    "closing": {
+      "title": "Tem uma vaga",
+      "titleHighlight": "ou um projeto?",
+      "body": "Respondo em até 24h.",
+      "cta": "Falar comigo"
     },
-    "open": {
-      "title": "Aberto a vagas",
-      "body": "AI Engineer Júnior, remoto. CLT ou PJ.",
-      "cta": "Falar comigo",
-      "cv": "Baixar currículo"
+    "about": {
+      "title": "Sobre",
+      "titleHighlight": "mim.",
+      "facts": [
+        {
+          "label": "Trabalho",
+          "value": "Produtos web completos, do banco de dados à interface"
+        },
+        {
+          "label": "Experiência",
+          "value": "Freelancer desde 2022, com contrato e cliente direto"
+        },
+        {
+          "label": "Especialidade",
+          "value": "Next.js, TypeScript, Node.js e PostgreSQL"
+        },
+        {
+          "label": "Idiomas",
+          "value": "Português nativo, inglês básico"
+        },
+        {
+          "label": "Formato",
+          "value": "Remoto, CLT ou PJ"
+        }
+      ]
     }
   },
-  "ForClients": {
-    "title": "Tem um negócio?",
-    "body": "Também faço sites para empresas, a partir de R$ 1.200, com contrato e domínio no seu nome.",
-    "cta": "Ver sites e preços"
+  "Projects": {
+    "meta": {
+      "title": "Projetos",
+      "description": "Projetos de Victor M. Santos: produtos web, estudos de caso e ferramentas com IA."
+    },
+    "title": "Projetos",
+    "titleHighlight": "e estudos de caso.",
+    "others": "Outros projetos",
+    "caseStudy": "Ler o estudo de caso",
+    "live": "Ver o site",
+    "code": "Ver o código",
+    "private": "Código privado",
+    "tinteiro": {
+      "summary": "Editor de Markdown para desktop com assistente de IA integrado.",
+      "alt": "Desenho a giz de um tinteiro com pena",
+      "points": [
+        "O assistente usa tool use: o modelo decide quando chamar cada ferramenta.",
+        "Servidor MCP próprio, em Rust, dá ao modelo acesso às notas e à memória.",
+        "Conversa por voz, com reconhecimento de fala."
+      ]
+    },
+    "doutores": {
+      "summary": "Site de uma ONG de palhaços de hospital, reconstruído do zero em Next.js.",
+      "alt": "Página inicial do site da ONG Doutores Palhaços"
+    },
+    "ambar": {
+      "summary": "E-commerce de moda, com catálogo e banco de dados próprios.",
+      "alt": "Campanha da Âmbar: casal com casacos de outono em um parque com neblina"
+    },
+    "campomind": {
+      "summary": "Plataforma de RH para o agronegócio. Projeto de estudo.",
+      "alt": "Página inicial do CampoMind"
+    }
   }
 }
