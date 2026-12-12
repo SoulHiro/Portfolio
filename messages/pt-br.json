@@ -544,7 +544,7 @@
         },
         {
           "role": "Servidor e dados",
-          "names": ["Node.js", "PostgreSQL"]
+          "names": ["Node.js", "PostgreSQL", "Python"]
         },
         {
           "role": "Sistemas",
@@ -552,13 +552,7 @@
         },
         {
           "role": "Estudando",
-          "names": [
-            "Python",
-            "AWS",
-            "Kubernetes",
-            "Terraform",
-            "Observabilidade"
-          ]
+          "names": ["AWS", "Kubernetes", "Terraform", "Observabilidade"]
         }
       ]
     },
@@ -595,27 +589,47 @@
     "caseStudy": "Ler o estudo de caso",
     "live": "Ver o site",
     "code": "Ver o código",
-    "private": "Código privado",
-    "tinteiro": {
-      "summary": "Editor de Markdown para desktop com assistente de IA integrado.",
-      "alt": "Desenho a giz de um tinteiro com pena",
-      "points": [
-        "O assistente usa tool use: o modelo decide quando chamar cada ferramenta.",
-        "Servidor MCP próprio, em Rust, dá ao modelo acesso às notas e à memória.",
-        "Conversa por voz, com reconhecimento de fala."
-      ]
-    },
     "doutores": {
       "summary": "Site de uma ONG de palhaços de hospital, reconstruído do zero em Next.js.",
       "alt": "Página inicial do site da ONG Doutores Palhaços"
     },
     "ambar": {
-      "summary": "E-commerce de moda, com catálogo e banco de dados próprios.",
-      "alt": "Campanha da Âmbar: casal com casacos de outono em um parque com neblina"
+      "summary": "E-commerce de moda, com catálogo, carrinho e autenticação.",
+      "alt": "Página inicial da loja Âmbar"
     },
     "campomind": {
       "summary": "Plataforma de RH para o agronegócio. Projeto de estudo.",
       "alt": "Página inicial do CampoMind"
+    },
+    "diniz": {
+      "summary": "Sistema de pedidos de restaurante e site público, em um monorepo.",
+      "alt": "Página do Xis Diniz com botões para reservar mesa, delivery e cardápio",
+      "points": [
+        "O salão funciona sem internet: roda no computador do restaurante, na rede local.",
+        "Apertar \"lançar\" duas vezes não duplica o pedido nem o ticket da cozinha.",
+        "O estoque é baixado de forma atômica, mesmo com vários garçons ao mesmo tempo."
+      ]
+    },
+    "edtech": {
+      "summary": "Teste técnico de frontend em HTML, CSS e JavaScript puro, sem framework.",
+      "alt": "Página EdTech em tema escuro com detalhes em verde"
+    },
+    "repos": {
+      "title": "Direto do",
+      "titleHighlight": "GitHub.",
+      "updated": "Atualizado em {date}",
+      "stars": "{count, plural, one {# estrela} other {# estrelas}}",
+      "all": "Ver todos os repositórios",
+      "items": {
+        "DinizGourmet": "Sistema de pedidos e site de restaurante.",
+        "AmbarCommerce": "E-commerce de moda com Next.js e Drizzle.",
+        "doutor-agenda": "Gestão de clínicas: agenda, pacientes e assinatura com Stripe.",
+        "rastreador-vagas": "Ferramenta de terminal em Python para acompanhar candidaturas.",
+        "Portfolio": "O código deste site.",
+        "EdTech-Frontend": "Página interativa em JavaScript puro.",
+        "LedgixAI": "Controle financeiro pessoal com painel e gráficos.",
+        "CenterCafe-Discord": "Bot do Discord com comandos e boas-vindas automáticas."
+      }
     }
   }
 }

@@ -241,10 +241,9 @@
 
 /*
  * Luz de persiana, a marca visual do site: lâminas claras em diagonal, com o vão da esquadria no meio.
- * Usada no fundo de todas as páginas e, mais forte, dentro das cenas (.noir-scene).
+ * Fica no fundo de todas as páginas públicas.
  */
-.site-publico::before,
-.noir-scene::before {
+.site-publico::before {
   content: "";
   pointer-events: none;
   background: repeating-linear-gradient(
@@ -279,27 +278,6 @@
     ellipse at 55% 40%,
     transparent 45%,
     var(--vignette)
-  );
-}
-
-/* Cena sempre escura, nos dois temas */
-.noir-scene {
-  --blind: oklch(0.9 0.02 40 / 30%);
-  --slat: 15px;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: linear-gradient(155deg, #2a2120, #0d0a0a 75%);
-}
-.noir-scene::before {
-  position: absolute;
-  inset: 4% 2% 10% 14%;
-  z-index: -1;
-  mask-image: linear-gradient(
-    to right,
-    #000 0 47%,
-    transparent 48% 52%,
-    #000 53%
   );
 }
 
@@ -375,7 +353,6 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
   .site-publico::before,
-  .noir-scene::before,
   .float-anim,
   .float-anim-slow,
   .enter > *,

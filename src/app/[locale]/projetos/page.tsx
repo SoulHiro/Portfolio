@@ -1,10 +1,11 @@
-import { ArrowRight, ArrowUpRight, Lock } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { primaryButton, secondaryButton } from "@/lib/buttons";
 import { pageMetadata } from "@/lib/page-metadata";
+import { RepoList } from "./_components/repo-list";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -23,15 +24,20 @@ const others = [
   {
     key: "ambar",
     name: "Âmbar",
-    image: "/images/ambar-banner.webp",
     tech: "Next.js, Drizzle, PostgreSQL",
     live: "https://ambar-ecommerce.vercel.app/",
     code: "https://github.com/SoulHiro/AmbarCommerce",
   },
   {
+    key: "edtech",
+    name: "EdTech",
+    tech: "HTML, CSS, JavaScript",
+    live: "https://soulhiro.github.io/EdTech-Frontend/",
+    code: "https://github.com/SoulHiro/EdTech-Frontend",
+  },
+  {
     key: "campomind",
     name: "CampoMind",
-    image: "/images/campomind-banner.webp",
     tech: "Next.js, Drizzle, Better Auth",
     live: "https://campo-mind.vercel.app/",
     code: null,
@@ -45,7 +51,7 @@ export default async function ProjectsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Projects");
-  const points = t.raw("tinteiro.points") as string[];
+  const points = t.raw("diniz.points") as string[];
 
   return (
     <div className="flex flex-col gap-6 pt-8 pb-16 lg:pt-12">
@@ -56,37 +62,55 @@ export default async function ProjectsPage({ params }: Props) {
         </span>
       </h1>
 
-      <article id="tinteiro" className={`${panel} bg-surface-strong`}>
-        <div className="noir-scene group min-h-64">
+      <article id="diniz" className={`${panel} bg-surface-strong`}>
+        <div className="relative min-h-64">
           <Image
-            src="/tinteiro.svg"
-            alt={t("tinteiro.alt")}
+            src="/projetos/capas/diniz.webp"
+            alt={t("diniz.alt")}
             fill
-            unoptimized
             priority
-            className="chalk-redraw object-contain p-10"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
           />
         </div>
         <div className="flex flex-col gap-4 p-6 md:p-8">
-          <h2 className="font-display text-h2 tracking-tight">Tinteiro</h2>
-          <p className="text-body-md text-pretty">{t("tinteiro.summary")}</p>
+          <h2 className="font-display text-h2 tracking-tight">Diniz Gourmet</h2>
+          <p className="text-body-md text-pretty">{t("diniz.summary")}</p>
           <ul className="flex list-disc flex-col gap-2 pl-5 text-body-sm text-muted-foreground">
             {points.map((point) => (
               <li key={point}>{point}</li>
             ))}
           </ul>
-          <p className="text-label-md">Tauri, Rust, TypeScript, MCP</p>
-          <p className="mt-auto flex items-center gap-2 text-label-md text-muted-foreground">
-            <Lock className="size-3.5" aria-hidden="true" />
-            {t("private")}
+          <p className="text-label-md">
+            Next.js, Express, Socket.io, PostgreSQL, Drizzle
           </p>
+          <div className="mt-auto flex flex-wrap gap-3 pt-4">
+            <a
+              href="https://github.com/SoulHiro/DinizGourmet"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={primaryButton}
+            >
+              {t("code")}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+            <a
+              href="https://dinizgourmet.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={secondaryButton}
+            >
+              {t("live")}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </article>
 
       <article className={panel}>
         <div className="relative min-h-64 md:order-2">
           <Image
-            src="/images/doutores-hero.webp"
+            src="/projetos/capas/doutores.webp"
             alt={t("doutores.alt")}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
@@ -120,7 +144,7 @@ export default async function ProjectsPage({ params }: Props) {
       <h2 className="pt-10 font-display text-h2 tracking-tight">
         {t("others")}
       </h2>
-      <ul className="grid gap-6 md:grid-cols-2">
+      <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {others.map((project) => (
           <li
             key={project.key}
@@ -128,11 +152,11 @@ export default async function ProjectsPage({ params }: Props) {
           >
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
               <Image
-                src={project.image}
+                src={`/projetos/capas/${project.key}.webp`}
                 alt={t(`${project.key}.alt`)}
                 fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover"
+                sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="object-cover object-top"
               />
             </div>
             <h3 className="px-3 pt-2 font-display text-h4">{project.name}</h3>
@@ -166,6 +190,8 @@ export default async function ProjectsPage({ params }: Props) {
           </li>
         ))}
       </ul>
+
+      <RepoList />
     </div>
   );
 }

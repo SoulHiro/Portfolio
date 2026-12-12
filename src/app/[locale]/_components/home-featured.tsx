@@ -13,12 +13,12 @@ export async function HomeFeatured() {
 
   const projects = [
     {
-      href: { pathname: "/projetos", hash: "tinteiro" },
-      name: "Tinteiro",
+      href: { pathname: "/projetos", hash: "diniz" },
+      name: "Diniz Gourmet",
       kind: t("main"),
-      summary: p("tinteiro.summary"),
-      image: "/tinteiro.svg",
-      drawing: true,
+      summary: p("diniz.summary"),
+      image: "/projetos/capas/diniz.webp",
+      main: true,
     },
     {
       href: "/projetos/doutores-palhacos",
@@ -26,7 +26,7 @@ export async function HomeFeatured() {
       kind: t("case"),
       summary: p("doutores.summary"),
       image: "/images/doutores-hero.webp",
-      drawing: false,
+      main: false,
     },
   ] as const;
 
@@ -39,23 +39,16 @@ export async function HomeFeatured() {
         <Link
           key={project.name}
           href={project.href}
-          className={`${card} ${project.drawing ? "bg-surface-strong" : "bg-surface"}`}
+          className={`${card} ${project.main ? "bg-surface-strong" : "bg-surface"}`}
         >
-          <div
-            className={`relative size-28 shrink-0 overflow-hidden rounded-2xl sm:size-36 ${project.drawing ? "noir-scene" : ""}`}
-          >
+          <div className="relative size-28 shrink-0 overflow-hidden rounded-2xl sm:size-36">
             <Image
               src={project.image}
               alt=""
               fill
               priority
-              unoptimized={project.drawing}
-              sizes="144px"
-              className={
-                project.drawing
-                  ? "chalk-redraw object-contain p-3"
-                  : "object-cover"
-              }
+              sizes="(min-width: 640px) 240px, 190px"
+              className="object-cover"
             />
           </div>
           <div className="flex min-w-0 flex-col gap-1">

@@ -1,3 +1,19 @@
+import {
+  IconActivity,
+  IconBrandAws,
+  IconBrandDocker,
+  IconBrandNextjs,
+  IconBrandNodejs,
+  IconBrandPython,
+  IconBrandReact,
+  IconBrandRust,
+  IconBrandTailwind,
+  IconBrandTerraform,
+  IconBrandTypescript,
+  IconDatabase,
+  IconSteeringWheel,
+  IconTerminal2,
+} from "@tabler/icons-react";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
@@ -13,6 +29,23 @@ interface Credit {
   role: string;
   names: string[];
 }
+
+// PostgreSQL, Kubernetes e Linux não têm marca no Tabler: usam o ícone mais próximo
+const techIcons: Record<string, typeof IconDatabase> = {
+  TypeScript: IconBrandTypescript,
+  React: IconBrandReact,
+  "Next.js": IconBrandNextjs,
+  "Tailwind CSS": IconBrandTailwind,
+  "Node.js": IconBrandNodejs,
+  PostgreSQL: IconDatabase,
+  Python: IconBrandPython,
+  Rust: IconBrandRust,
+  Docker: IconBrandDocker,
+  Linux: IconTerminal2,
+  AWS: IconBrandAws,
+  Kubernetes: IconSteeringWheel,
+  Terraform: IconBrandTerraform,
+};
 
 // Um desenho por área, na ordem dos textos: vitrine, engrenagens e chave
 const drawings = [
@@ -101,19 +134,36 @@ export async function HomeStack() {
   const credits = t.raw("credits") as Credit[];
 
   return (
-    <section className="flex flex-col gap-10 pt-24 md:items-center md:pt-32">
+    <section className="flex flex-col gap-10 pt-24 md:pt-32">
       <SplitTitle start={t("title")} end={t("titleHighlight")} />
-      <dl className="flex flex-col gap-7 md:gap-6">
+      <dl className="flex flex-col gap-8">
         {credits.map((credit) => (
           <div
             key={credit.role}
-            className="grid gap-x-8 gap-y-1 md:grid-cols-[1fr_1.3fr] md:items-baseline"
+            className="grid gap-x-8 gap-y-1 md:grid-cols-[10rem_1fr] md:items-center"
           >
-            <dt className="text-body-md text-muted-foreground md:text-right">
+            <dt className="text-body-md text-muted-foreground">
               {credit.role}
             </dt>
-            <dd className="max-w-[26ch] font-display text-h3 text-balance">
-              {credit.names.join(", ")}
+            <dd>
+              <ul className="flex flex-wrap gap-x-7 gap-y-3">
+                {credit.names.map((name) => {
+                  const Icon = techIcons[name] ?? IconActivity;
+                  return (
+                    <li
+                      key={name}
+                      className="group flex items-center gap-2.5 font-display text-h4"
+                    >
+                      <Icon
+                        className="size-7 text-muted-foreground transition-colors duration-200 group-hover:text-foreground"
+                        stroke={1.4}
+                        aria-hidden="true"
+                      />
+                      {name}
+                    </li>
+                  );
+                })}
+              </ul>
             </dd>
           </div>
         ))}

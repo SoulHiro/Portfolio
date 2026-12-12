@@ -544,7 +544,7 @@
         },
         {
           "role": "Server and data",
-          "names": ["Node.js", "PostgreSQL"]
+          "names": ["Node.js", "PostgreSQL", "Python"]
         },
         {
           "role": "Systems",
@@ -552,7 +552,7 @@
         },
         {
           "role": "Learning",
-          "names": ["Python", "AWS", "Kubernetes", "Terraform", "Observability"]
+          "names": ["AWS", "Kubernetes", "Terraform", "Observability"]
         }
       ]
     },
@@ -589,27 +589,47 @@
     "caseStudy": "Read the case study",
     "live": "Visit the site",
     "code": "View the code",
-    "private": "Private code",
-    "tinteiro": {
-      "summary": "A desktop Markdown editor with a built-in AI assistant.",
-      "alt": "Chalk drawing of an inkwell with a quill",
-      "points": [
-        "The assistant has tool use: the model decides when to call each tool.",
-        "My own MCP server, in Rust, gives the model access to notes and memory.",
-        "Voice conversation, with speech recognition."
-      ]
-    },
     "doutores": {
       "summary": "Website for a hospital clown NGO, rebuilt from scratch in Next.js.",
       "alt": "Home page of the Doutores Palhaços NGO website"
     },
     "ambar": {
-      "summary": "Fashion e-commerce with its own catalog and database.",
-      "alt": "Âmbar campaign: a couple in autumn coats in a foggy park"
+      "summary": "Fashion e-commerce with catalog, cart and authentication.",
+      "alt": "Âmbar store home page"
     },
     "campomind": {
       "summary": "HR platform for agribusiness. Study project.",
       "alt": "CampoMind home page"
+    },
+    "diniz": {
+      "summary": "Restaurant ordering system and public website, in one monorepo.",
+      "alt": "Xis Diniz page with buttons for booking, delivery and menu",
+      "points": [
+        "The dining room works offline: it runs on the restaurant's own computer, on the local network.",
+        "Pressing \"send\" twice never duplicates the order or the kitchen ticket.",
+        "Stock is updated atomically, even with several waiters ordering at once."
+      ]
+    },
+    "edtech": {
+      "summary": "Frontend technical test in plain HTML, CSS and JavaScript, no framework.",
+      "alt": "EdTech page in a dark theme with green details"
+    },
+    "repos": {
+      "title": "Straight from",
+      "titleHighlight": "GitHub.",
+      "updated": "Updated {date}",
+      "stars": "{count, plural, one {# star} other {# stars}}",
+      "all": "See all repositories",
+      "items": {
+        "DinizGourmet": "Restaurant ordering system and website.",
+        "AmbarCommerce": "Fashion e-commerce with Next.js and Drizzle.",
+        "doutor-agenda": "Clinic management: schedule, patients and Stripe subscriptions.",
+        "rastreador-vagas": "Python command-line tool to track job applications.",
+        "Portfolio": "The code behind this site.",
+        "EdTech-Frontend": "Interactive page in plain JavaScript.",
+        "LedgixAI": "Personal finance app with dashboard and charts.",
+        "CenterCafe-Discord": "Discord bot with commands and automatic welcomes."
+      }
     }
   }
 }
