@@ -630,6 +630,136 @@
         "LedgixAI": "Personal finance app with dashboard and charts.",
         "CenterCafe-Discord": "Discord bot with commands and automatic welcomes."
       }
+    },
+    "centercafe": {
+      "summary": "A programming community on Discord with 800+ members and its own bot, with tickets, moderation and an AI assistant.",
+      "alt": "Purple coffee cup with a code symbol drawn in the foam",
+      "open": "See the project"
+    }
+  },
+  "CenterCafe": {
+    "meta": {
+      "title": "Center Café: a programming community on Discord",
+      "description": "A Brazilian programming community on Discord, with its own TypeScript bot. See the project, how to join and how the monthly support works."
+    },
+    "back": "Projects",
+    "kicker": "Community and custom bot",
+    "title": "Center",
+    "titleHighlight": "Café.",
+    "summary": "A place for people who code to talk, ask questions and show what they are building. I founded the community and built the bot that welcomes, helps and protects more than 800 people.",
+    "alt": "Purple coffee cup with a code symbol drawn in the foam",
+    "join": "Join on Discord",
+    "supportLink": "How support works",
+    "facts": [
+      {
+        "label": "My role",
+        "value": "Founder, design and bot development"
+      },
+      {
+        "label": "Community",
+        "value": "800+ members, running since January 2023"
+      },
+      {
+        "label": "Current bot",
+        "value": "Launched in December 2026"
+      },
+      {
+        "label": "Stack",
+        "value": "TypeScript, discord.js, PostgreSQL, Drizzle, Claude"
+      }
+    ],
+    "bot": {
+      "title": "What the bot",
+      "titleHighlight": "does.",
+      "items": [
+        {
+          "name": "Welcomes",
+          "body": "Greets new members with a card drawn on the spot and introduces the channels and rules."
+        },
+        {
+          "name": "Helps",
+          "body": "Private tickets and reports go to the staff queue, with a history for each one."
+        },
+        {
+          "name": "Protects",
+          "body": "Spots scams, suspicious accounts and raids, and quarantines them until the staff takes a look."
+        },
+        {
+          "name": "Talks",
+          "body": "An AI assistant answers questions about programming and the server, and always says it is an AI."
+        },
+        {
+          "name": "Recognises",
+          "body": "Levels, rankings and invites show who takes part and who brings new people in."
+        },
+        {
+          "name": "Moderates",
+          "body": "The staff picks the rule, and the bot works out the penalty from the same table for everyone."
+        }
+      ]
+    },
+    "decisions": {
+      "title": "Technical",
+      "titleHighlight": "decisions.",
+      "items": [
+        {
+          "name": "Server as code",
+          "body": "Channels, roles and permissions live in a versioned file. The bot compares it with Discord and shows the plan before changing anything."
+        },
+        {
+          "name": "Privacy",
+          "body": "The content of conversations is never stored in the database or in the bot's logs."
+        },
+        {
+          "name": "AI with limits",
+          "body": "The assistant only writes text, has a monthly spending cap and never penalises anyone. Serious cases become an alert for the staff."
+        },
+        {
+          "name": "Tested rules",
+          "body": "The bot's decisions are pure functions, covered by more than 270 automated tests."
+        }
+      ]
+    },
+    "support": {
+      "title": "Monthly",
+      "titleHighlight": "support.",
+      "body": "The community is free. Anyone who wants to help keep it running will be able to make an optional contribution.",
+      "soon": "Opening soon",
+      "price": "R$ 9.90",
+      "period": "per month",
+      "includesTitle": "What you get",
+      "includes": [
+        "The Supporter role, shown separately in the member list",
+        "Any name colour you like, by code (such as #FF5733)"
+      ],
+      "rulesTitle": "How it works",
+      "rules": [
+        {
+          "name": "Subscribe",
+          "body": "With the /apoiar command on Discord. You pay on the AbacatePay page, by Pix or card, and the role arrives right after confirmation."
+        },
+        {
+          "name": "Renew",
+          "body": "The charge repeats every month, at the same price, until you cancel."
+        },
+        {
+          "name": "Cancel",
+          "body": "Any time, with the same command. You keep the benefits until the end of the paid month."
+        },
+        {
+          "name": "Change your mind",
+          "body": "Within 7 days of the first charge, write to contato@victormts.dev and we refund it."
+        },
+        {
+          "name": "Under 18",
+          "body": "The payment must be made by a parent or guardian."
+        }
+      ],
+      "company": "Charged by SoulHiro Studio, Brazilian company ID (CNPJ) 65.983.027/0001-97."
+    },
+    "cta": {
+      "title": "Pull up a chair.",
+      "button": "Join on Discord"
     }
   }
 }

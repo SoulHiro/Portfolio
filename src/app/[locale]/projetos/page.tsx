@@ -141,6 +141,31 @@ export default async function ProjectsPage({ params }: Props) {
         </div>
       </article>
 
+      <article className={panel}>
+        <div className="relative min-h-64">
+          <Image
+            src="/projetos/capas/center-cafe.webp"
+            alt={t("centercafe.alt")}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="flex flex-col gap-4 p-6 md:p-8">
+          <h2 className="font-display text-h2 tracking-tight">Center Café</h2>
+          <p className="text-body-md text-pretty">{t("centercafe.summary")}</p>
+          <p className="text-label-md">
+            TypeScript, discord.js, PostgreSQL, Claude
+          </p>
+          <div className="mt-auto flex flex-wrap gap-3 pt-4">
+            <Link href="/projetos/center-cafe" className={primaryButton}>
+              {t("centercafe.open")}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </article>
+
       <h2 className="pt-10 font-display text-h2 tracking-tight">
         {t("others")}
       </h2>

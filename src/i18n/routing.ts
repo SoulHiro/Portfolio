@@ -15,6 +15,10 @@ export const routing = defineRouting({
       en: "/projects/doutores-palhacos",
       "pt-br": "/projetos/doutores-palhacos",
     },
+    "/projetos/center-cafe": {
+      en: "/projects/center-cafe",
+      "pt-br": "/projetos/center-cafe",
+    },
   },
 });
 

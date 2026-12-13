@@ -13,6 +13,7 @@ const PAGES = [
   { href: "/servicos", priority: 0.8 },
   { href: "/contato", priority: 0.7 },
   { href: "/projetos/doutores-palhacos", priority: 0.8 },
+  { href: "/projetos/center-cafe", priority: 0.7 },
   { href: "/privacidade", priority: 0.2 },
 ] as const;
 

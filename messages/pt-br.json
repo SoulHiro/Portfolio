@@ -630,6 +630,136 @@
         "LedgixAI": "Controle financeiro pessoal com painel e gráficos.",
         "CenterCafe-Discord": "Bot do Discord com comandos e boas-vindas automáticas."
       }
+    },
+    "centercafe": {
+      "summary": "Comunidade de programação no Discord com mais de 800 membros e um bot próprio, com tickets, moderação e assistente de IA.",
+      "alt": "Xícara roxa de café com o símbolo de código desenhado na espuma",
+      "open": "Conhecer o projeto"
+    }
+  },
+  "CenterCafe": {
+    "meta": {
+      "title": "Center Café: comunidade de programação no Discord",
+      "description": "Comunidade brasileira de programação no Discord, com bot próprio em TypeScript. Conheça o projeto, como entrar e como funciona o apoio mensal."
+    },
+    "back": "Projetos",
+    "kicker": "Comunidade e bot próprio",
+    "title": "Center",
+    "titleHighlight": "Café.",
+    "summary": "Um lugar para quem programa conversar, tirar dúvidas e mostrar o que está construindo. Fundei a comunidade e desenvolvi o bot que recebe, atende e protege mais de 800 pessoas.",
+    "alt": "Xícara roxa de café com o símbolo de código desenhado na espuma",
+    "join": "Entrar no Discord",
+    "supportLink": "Como funciona o apoio",
+    "facts": [
+      {
+        "label": "Meu papel",
+        "value": "Fundador, design e desenvolvimento do bot"
+      },
+      {
+        "label": "Comunidade",
+        "value": "Mais de 800 membros, no ar desde janeiro de 2023"
+      },
+      {
+        "label": "Bot atual",
+        "value": "Lançado em dezembro de 2026"
+      },
+      {
+        "label": "Stack",
+        "value": "TypeScript, discord.js, PostgreSQL, Drizzle, Claude"
+      }
+    ],
+    "bot": {
+      "title": "O que o bot",
+      "titleHighlight": "faz.",
+      "items": [
+        {
+          "name": "Recebe",
+          "body": "Dá as boas-vindas com um cartão feito na hora e apresenta os canais e as regras."
+        },
+        {
+          "name": "Atende",
+          "body": "Tickets privados e denúncias vão para a fila da equipe, com histórico de cada atendimento."
+        },
+        {
+          "name": "Protege",
+          "body": "Reconhece golpes, contas suspeitas e invasões em massa, e coloca em quarentena até a equipe olhar."
+        },
+        {
+          "name": "Conversa",
+          "body": "Um assistente de IA responde dúvidas sobre programação e sobre o servidor, e sempre se identifica como IA."
+        },
+        {
+          "name": "Reconhece",
+          "body": "Níveis, ranking e convites mostram quem participa e quem traz gente nova."
+        },
+        {
+          "name": "Modera",
+          "body": "A equipe indica a regra, e o bot calcula a punição com a mesma tabela para todo mundo."
+        }
+      ]
+    },
+    "decisions": {
+      "title": "Decisões",
+      "titleHighlight": "técnicas.",
+      "items": [
+        {
+          "name": "Servidor como código",
+          "body": "Canais, cargos e permissões ficam em um arquivo versionado. O bot compara com o Discord e mostra o plano antes de mudar algo."
+        },
+        {
+          "name": "Privacidade",
+          "body": "O conteúdo das conversas nunca é gravado no banco nem nos registros do bot."
+        },
+        {
+          "name": "IA com limites",
+          "body": "O assistente só escreve texto, tem teto de gasto mensal e não pune ninguém. Caso grave vira aviso para a equipe."
+        },
+        {
+          "name": "Regras testadas",
+          "body": "As decisões do bot são funções puras, cobertas por mais de 270 testes automatizados."
+        }
+      ]
+    },
+    "support": {
+      "title": "Apoio",
+      "titleHighlight": "mensal.",
+      "body": "A comunidade é gratuita. Quem quiser ajudar a mantê-la no ar poderá fazer um apoio opcional.",
+      "soon": "Abre em breve",
+      "price": "R$ 9,90",
+      "period": "por mês",
+      "includesTitle": "O que você recebe",
+      "includes": [
+        "Cargo Apoiador, com destaque na lista de membros",
+        "Qualquer cor no nome, por código (como #FF5733)"
+      ],
+      "rulesTitle": "Como funciona",
+      "rules": [
+        {
+          "name": "Assinar",
+          "body": "Pelo comando /apoiar, no Discord. O pagamento é feito na página do AbacatePay, por Pix ou cartão, e o cargo chega logo depois da confirmação."
+        },
+        {
+          "name": "Renovar",
+          "body": "A cobrança se repete todo mês, pelo mesmo valor, até você cancelar."
+        },
+        {
+          "name": "Cancelar",
+          "body": "Quando quiser, pelo mesmo comando. Você fica com os benefícios até o fim do mês pago."
+        },
+        {
+          "name": "Desistir",
+          "body": "Em até 7 dias da primeira cobrança, escreva para contato@victormts.dev e devolvemos o valor."
+        },
+        {
+          "name": "Menores de 18",
+          "body": "O pagamento precisa ser feito por um responsável."
+        }
+      ],
+      "company": "Cobrado por SoulHiro Studio, CNPJ 65.983.027/0001-97."
+    },
+    "cta": {
+      "title": "Puxe uma cadeira.",
+      "button": "Entrar no Discord"
     }
   }
 }

@@ -14,6 +14,7 @@ He integrates LLMs into products with tool use and MCP servers, and also writes 
 
 - [Portfolio](${BASE_URL}): Overview, featured projects and experience.
 - [Projects](${BASE_URL}/en/projects): All projects and case studies.
+- [Center Café](${BASE_URL}/en/projects/center-cafe): Programming community on Discord he founded, with a custom bot.
 - [Services](${BASE_URL}/en/services): Websites from US$ 400, custom systems from US$ 1,200 and n8n/AI automations from US$ 250 (in Brazil: /pt-br/servicos, from R$ 1,200 / R$ 4,000 / R$ 800). Written contract, domain in the client's name, quote request form.
 
 ## Contact
