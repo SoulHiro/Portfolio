@@ -1,13 +1,19 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
-// Só o copyright e a privacidade, que a LGPD pede por perto por causa dos formulários
+// Mesmo número nos dois idiomas, por isso fica fora das traduções
+const CNPJ = "65.983.027/0001-97";
+
+// Só a identificação da empresa e a privacidade, que a LGPD pede por perto por causa dos formulários
 export async function Footer() {
   const t = await getTranslations("Footer");
 
   return (
-    <footer className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 pt-5 pb-28 text-label-sm text-muted-foreground md:px-8 lg:px-12 lg:pb-6">
-      <p>{t("copyright", { year: new Date().getFullYear() })}</p>
+    <footer className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 pt-5 pb-28 text-label-sm text-muted-foreground md:px-8 lg:px-12 lg:pb-6">
+      <p className="flex flex-wrap gap-x-4 gap-y-1">
+        <span>{t("copyright", { year: new Date().getFullYear() })}</span>
+        <span className="whitespace-nowrap">CNPJ {CNPJ}</span>
+      </p>
       <Link
         href="/privacidade"
         className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
