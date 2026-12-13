@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
 const card =
-  "group press flex items-center gap-5 overflow-hidden rounded-3xl p-3 pr-6 hover:brightness-110";
+  "group press lift flex items-center gap-5 overflow-hidden rounded-3xl p-3 pr-6 hover:brightness-110";
 
 // Dois projetos, visíveis sem rolar a página: é o que o recrutador procura primeiro
 export async function HomeFeatured() {
@@ -13,11 +13,11 @@ export async function HomeFeatured() {
 
   const projects = [
     {
-      href: { pathname: "/projetos", hash: "diniz" },
-      name: "Diniz Gourmet",
+      href: "/projetos/center-cafe",
+      name: "Center Café",
       kind: t("main"),
-      summary: p("diniz.summary"),
-      image: "/projetos/capas/diniz.webp",
+      summary: t("centercafe"),
+      image: "/projetos/capas/center-cafe.webp",
       main: true,
     },
     {
@@ -41,7 +41,7 @@ export async function HomeFeatured() {
           href={project.href}
           className={`${card} ${project.main ? "bg-surface-strong" : "bg-surface"}`}
         >
-          <div className="relative size-28 shrink-0 overflow-hidden rounded-2xl sm:size-36">
+          <div className="lift-media relative size-28 shrink-0 overflow-hidden rounded-2xl sm:size-36">
             <Image
               src={project.image}
               alt=""

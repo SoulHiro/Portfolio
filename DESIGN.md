@@ -246,6 +246,8 @@ A 1px rail (horizontal on desktop, vertical on mobile) whose `foreground` fill s
 - **Easing tokens:** `--ease-out` `cubic-bezier(0.23, 1, 0.32, 1)` for entrances and hovers; `--ease-in-out` `cubic-bezier(0.77, 0, 0.175, 1)` for the chalk underline reveal.
 - **Entrance:** `.enter > *` rises 14px from blur(6px) over 900ms, staggered by `--i` × 70ms + 80ms. Runs once.
 - **Chalk reveal:** `chalk-underline` unmasks left to right over 900ms after 650ms.
+- **Hover:** `.press` grows to 1.035 and its arrow nudges toward the destination; `.lift` cards rise 5px while `.lift-media` images zoom to 1.02. All on `--ease-spring` (no overshoot), pointer devices only.
+- **Scroll reveal:** `.reveal` fades in and rises 28px over its first 220px in view, in CSS only (`animation-timeline: view()`); without support, content is simply there.
 - **Reduced motion:** `.enter`, `.chalk-underline` and the hover redraw stop; `.press` stops scaling; the process line renders full and all steps lit.
 
 ## Do's and Don'ts

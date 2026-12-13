@@ -15,7 +15,7 @@ interface Item {
 }
 
 const INVITE = "https://discord.gg/wZCyuaXu43";
-const section = "border-t border-border/60 py-16 md:py-24";
+const section = "reveal border-t border-border/60 py-16 md:py-24";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -138,7 +138,7 @@ export default async function CenterCafePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="flex flex-col items-center gap-8 border-t border-border/60 py-20 text-center md:py-28">
+      <section className="reveal flex flex-col items-center gap-8 border-t border-border/60 py-20 text-center md:py-28">
         <H2 className="text-balance">{t("cta.title")}</H2>
         <a
           href={INVITE}

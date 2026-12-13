@@ -42,7 +42,7 @@ export async function CaseNext() {
         </div>
       </section>
 
-      <section className="flex flex-col items-center gap-8 border-t border-border/60 py-24 text-center md:py-32">
+      <section className="reveal flex flex-col items-center gap-8 border-t border-border/60 py-24 text-center md:py-32">
         <H2 className="max-w-2xl text-balance">{t("cta.title")}</H2>
         <Link href="/servicos" className={primaryButton}>
           {t("cta.button")}

@@ -292,6 +292,8 @@
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Parte rápido e assenta devagar, sem passar do ponto */
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 ::selection {
@@ -304,16 +306,88 @@ textarea {
   caret-color: var(--foreground);
 }
 
-/* Botões e alvos pressionáveis respondem ao toque */
+/*
+ * Botões e alvos pressionáveis: crescem de leve com o mouse e cedem ao toque.
+ * Volta devagar, aperta rápido. Só transform, então pode mudar de ideia no meio do caminho.
+ */
 .press {
   transition:
-    transform 160ms var(--ease-out),
+    transform 420ms var(--ease-spring),
     background-color 200ms ease,
     border-color 200ms ease,
-    color 200ms ease;
+    color 200ms ease,
+    filter 300ms ease;
 }
-.press:active {
+.press svg {
+  transition: transform 420ms var(--ease-spring);
+}
+@media (hover: hover) and (pointer: fine) and (
+    prefers-reduced-motion: no-preference
+  ) {
+  .press:not(.lift):hover {
+    transform: scale(1.035);
+  }
+  /* A seta aponta para onde o clique leva */
+  .press:hover > .lucide-arrow-right {
+    transform: translateX(3px);
+  }
+  .press:hover > .lucide-arrow-up-right {
+    transform: translate(2px, -2px);
+  }
+  .press:hover > .lucide-download {
+    transform: translateY(2px);
+  }
+}
+
+/* Cartões: sobem um pouco, e a imagem se aproxima dentro da moldura */
+.lift {
+  transition:
+    transform 520ms var(--ease-spring),
+    filter 300ms ease;
+}
+.lift-media img {
+  transition: transform 700ms var(--ease-spring);
+}
+@media (hover: hover) and (pointer: fine) and (
+    prefers-reduced-motion: no-preference
+  ) {
+  .lift:hover {
+    transform: translateY(-5px);
+  }
+  .lift:hover .lift-media img,
+  .lift-media:hover img {
+    transform: scale(1.02);
+  }
+}
+
+.press:not(.lift):active {
   transform: scale(0.97);
+  transition-duration: 110ms;
+}
+.press.lift:active {
+  transform: scale(0.985);
+  transition-duration: 110ms;
+}
+
+/*
+ * Blocos que surgem conforme a rolagem, sem JavaScript. Navegador sem suporte mostra tudo parado.
+ * Usa "translate", e não "transform", para não disputar com o .lift.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal,
+    .reveal-children > * {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 220px;
+    }
+  }
 }
 
 /* Entrada única do topo de /servicos: cada filho entra com --i de atraso */
@@ -360,7 +434,8 @@ textarea {
   .group:hover .chalk-redraw {
     animation: none;
   }
-  .press:active {
+  .press:not(.lift):active,
+  .press.lift:active {
     transform: none;
   }
 }

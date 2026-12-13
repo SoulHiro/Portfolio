@@ -576,7 +576,8 @@
         "Português nativo",
         "Inglês básico"
       ]
-    }
+    },
+    "centercafe": "Comunidade de programação no Discord, com mais de 800 membros e bot próprio."
   },
   "Projects": {
     "meta": {
@@ -622,8 +623,7 @@
         "rastreador-vagas": "Ferramenta de terminal em Python para acompanhar candidaturas.",
         "Portfolio": "O código deste site.",
         "EdTech-Frontend": "Página interativa em JavaScript puro.",
-        "LedgixAI": "Controle financeiro pessoal com painel e gráficos.",
-        "CenterCafe-Discord": "Bot do Discord com comandos e boas-vindas automáticas."
+        "LedgixAI": "Controle financeiro pessoal com painel e gráficos."
       }
     },
     "centercafe": {

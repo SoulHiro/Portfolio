@@ -21,7 +21,6 @@ export const SHOWCASE_REPOS = [
   "Portfolio",
   "EdTech-Frontend",
   "LedgixAI",
-  "CenterCafe-Discord",
 ] as const;
 
 export type ShowcaseRepo = (typeof SHOWCASE_REPOS)[number];

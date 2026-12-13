@@ -45,7 +45,7 @@ const others = [
   },
 ] as const;
 
-const featuredCard = "flex flex-col gap-4 rounded-3xl p-3";
+const featuredCard = "reveal lift flex flex-col gap-4 rounded-3xl p-3";
 
 export default async function ProjectsPage({ params }: Props) {
   const { locale } = await params;
@@ -67,7 +67,7 @@ export default async function ProjectsPage({ params }: Props) {
 
       <div className="grid gap-4 pt-10 md:grid-cols-2">
         <article className={`${featuredCard} bg-surface-strong`}>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+          <div className="lift-media relative aspect-[16/10] overflow-hidden rounded-2xl">
             <Image
               src="/projetos/capas/doutores.webp"
               alt={t("doutores.alt")}
@@ -104,7 +104,7 @@ export default async function ProjectsPage({ params }: Props) {
         </article>
 
         <article className={`${featuredCard} bg-surface`}>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+          <div className="lift-media relative aspect-[16/10] overflow-hidden rounded-2xl">
             <Image
               src="/projetos/capas/ambar.webp"
               alt={t("ambar.alt")}
@@ -151,11 +151,9 @@ export default async function ProjectsPage({ params }: Props) {
         {others.map((project) => (
           <li
             key={project.key}
-            // A home leva para #diniz
-            id={project.key}
-            className="flex scroll-mt-8 flex-col gap-3 rounded-3xl bg-surface p-3"
+            className="reveal lift flex flex-col gap-3 rounded-3xl bg-surface p-3"
           >
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+            <div className="lift-media relative aspect-[16/10] overflow-hidden rounded-2xl">
               <Image
                 src={`/projetos/capas/${project.key}.webp`}
                 alt={t(`${project.key}.alt`)}

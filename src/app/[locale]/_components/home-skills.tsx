@@ -69,7 +69,7 @@ export async function HomeAbout() {
   const items = t.raw("expertise.items") as Expertise[];
 
   return (
-    <section className="flex flex-col gap-8 pt-24 md:pt-32">
+    <section className="reveal flex flex-col gap-8 pt-24 md:pt-32">
       <SplitTitle start={t("about.title")} end={t("about.titleHighlight")} />
 
       <div>
@@ -134,7 +134,7 @@ export async function HomeStack() {
   const credits = t.raw("credits") as Credit[];
 
   return (
-    <section className="flex flex-col gap-10 pt-24 md:pt-32">
+    <section className="reveal flex flex-col gap-10 pt-24 md:pt-32">
       <SplitTitle start={t("title")} end={t("titleHighlight")} />
       <dl className="flex flex-col gap-8">
         {credits.map((credit) => (
@@ -176,7 +176,7 @@ export async function HomeClosing() {
   const t = await getTranslations("Home.closing");
 
   return (
-    <section className="mt-4 mb-16 flex flex-col items-start justify-between gap-6 rounded-3xl bg-surface-strong p-7 md:flex-row md:items-center md:p-10">
+    <section className="reveal mt-4 mb-16 flex flex-col items-start justify-between gap-6 rounded-3xl bg-surface-strong p-7 md:flex-row md:items-center md:p-10">
       <div className="flex flex-col gap-2">
         <SplitTitle start={t("title")} end={t("titleHighlight")} />
         <p className="text-body-md text-muted-foreground">{t("body")}</p>

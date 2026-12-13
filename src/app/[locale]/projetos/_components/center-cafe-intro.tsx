@@ -22,7 +22,7 @@ export async function CenterCafeIntro({
   const facts = t.raw("facts") as Fact[];
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="enter flex flex-col gap-10">
       <div className="grid items-center gap-10 md:grid-cols-12">
         <div className="flex flex-col gap-5 md:col-span-7">
           <p className="text-label-md text-muted-foreground">{t("kicker")}</p>
@@ -37,7 +37,7 @@ export async function CenterCafeIntro({
           </p>
           <div className="flex flex-wrap gap-3 pt-2">{children}</div>
         </div>
-        <div className="relative aspect-square overflow-hidden rounded-3xl md:col-span-5">
+        <div className="lift-media relative aspect-square overflow-hidden rounded-3xl md:col-span-5">
           <Image
             src="/projetos/capas/center-cafe.webp"
             alt={t("alt")}

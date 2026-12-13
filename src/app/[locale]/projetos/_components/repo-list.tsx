@@ -41,7 +41,7 @@ export async function RepoList() {
 
       <ul className="grid gap-x-12 md:grid-cols-2">
         {repos.map(({ name, data }) => (
-          <li key={name} className="border-t border-border">
+          <li key={name} className="reveal border-t border-border">
             <a
               href={data?.html_url ?? `${PROFILE}/${name}`}
               target="_blank"

@@ -21,7 +21,7 @@ export async function Experience() {
   const path = t.raw("path") as Step[];
 
   return (
-    <section id="experience" className="relative py-16 md:py-28">
+    <section id="experience" className="reveal relative py-16 md:py-28">
       <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-14">
         {/* Coluna da esquerda: título, contexto e currículo */}
         <div

@@ -576,7 +576,8 @@
         "Native Portuguese",
         "Basic English"
       ]
-    }
+    },
+    "centercafe": "Programming community on Discord, with 800+ members and its own bot."
   },
   "Projects": {
     "meta": {
@@ -622,8 +623,7 @@
         "rastreador-vagas": "Python command-line tool to track job applications.",
         "Portfolio": "The code behind this site.",
         "EdTech-Frontend": "Interactive page in plain JavaScript.",
-        "LedgixAI": "Personal finance app with dashboard and charts.",
-        "CenterCafe-Discord": "Discord bot with commands and automatic welcomes."
+        "LedgixAI": "Personal finance app with dashboard and charts."
       }
     },
     "centercafe": {
