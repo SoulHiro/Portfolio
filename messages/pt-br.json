@@ -603,12 +603,7 @@
     },
     "diniz": {
       "summary": "Sistema de pedidos de restaurante e site público, em um monorepo.",
-      "alt": "Página do Xis Diniz com botões para reservar mesa, delivery e cardápio",
-      "points": [
-        "O salão funciona sem internet: roda no computador do restaurante, na rede local.",
-        "Apertar \"lançar\" duas vezes não duplica o pedido nem o ticket da cozinha.",
-        "O estoque é baixado de forma atômica, mesmo com vários garçons ao mesmo tempo."
-      ]
+      "alt": "Página do Xis Diniz com botões para reservar mesa, delivery e cardápio"
     },
     "edtech": {
       "summary": "Teste técnico de frontend em HTML, CSS e JavaScript puro, sem framework.",
@@ -632,8 +627,6 @@
       }
     },
     "centercafe": {
-      "summary": "Comunidade de programação no Discord com mais de 800 membros e um bot próprio, com tickets, moderação e assistente de IA.",
-      "alt": "Xícara roxa de café com o símbolo de código desenhado na espuma",
       "open": "Conhecer o projeto"
     }
   },

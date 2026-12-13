@@ -1,18 +1,13 @@
 import { ArrowUpRight, MoveLeft } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { H2 } from "@/components/ui/typography";
 import { Link } from "@/i18n/navigation";
 import { primaryButton, secondaryButton } from "@/lib/buttons";
 import { pageMetadata } from "@/lib/page-metadata";
+import { CenterCafeIntro } from "../_components/center-cafe-intro";
 
 type Props = { params: Promise<{ locale: string }> };
-
-interface Fact {
-  label: string;
-  value: string;
-}
 
 interface Item {
   name: string;
@@ -55,7 +50,6 @@ export default async function CenterCafePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("CenterCafe");
-  const facts = t.raw("facts") as Fact[];
   const includes = t.raw("support.includes") as string[];
 
   const heading = (key: "bot" | "decisions" | "support") => (
@@ -78,55 +72,20 @@ export default async function CenterCafePage({ params }: Props) {
           {t("back")}
         </Link>
 
-        <div className="grid items-center gap-10 md:grid-cols-12">
-          <div className="flex flex-col gap-5 md:col-span-7">
-            <p className="text-label-md text-muted-foreground">{t("kicker")}</p>
-            <h1 className="font-display text-display-md tracking-tight text-balance">
-              {t("title")}{" "}
-              <span className="italic text-muted-foreground">
-                {t("titleHighlight")}
-              </span>
-            </h1>
-            <p className="max-w-[60ch] text-body-lg font-light text-muted-foreground text-pretty">
-              {t("summary")}
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <a
-                href={INVITE}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={primaryButton}
-              >
-                {t("join")}
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
-              <a href="#apoio" className={secondaryButton}>
-                {t("supportLink")}
-              </a>
-            </div>
-          </div>
-          <div className="relative aspect-square overflow-hidden rounded-3xl md:col-span-5">
-            <Image
-              src="/projetos/capas/center-cafe.webp"
-              alt={t("alt")}
-              fill
-              priority
-              sizes="(min-width: 768px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-
-        <dl className="grid grid-cols-1 gap-x-8 gap-y-5 border-t border-border/60 pt-6 sm:grid-cols-2 lg:grid-cols-4">
-          {facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col gap-1">
-              <dt className="text-label-sm text-muted-foreground">
-                {fact.label}
-              </dt>
-              <dd className="text-body-sm text-pretty">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <CenterCafeIntro as="h1">
+          <a
+            href={INVITE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={primaryButton}
+          >
+            {t("join")}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+          <a href="#apoio" className={secondaryButton}>
+            {t("supportLink")}
+          </a>
+        </CenterCafeIntro>
       </header>
 
       <section className={section}>

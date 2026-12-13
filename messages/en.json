@@ -603,12 +603,7 @@
     },
     "diniz": {
       "summary": "Restaurant ordering system and public website, in one monorepo.",
-      "alt": "Xis Diniz page with buttons for booking, delivery and menu",
-      "points": [
-        "The dining room works offline: it runs on the restaurant's own computer, on the local network.",
-        "Pressing \"send\" twice never duplicates the order or the kitchen ticket.",
-        "Stock is updated atomically, even with several waiters ordering at once."
-      ]
+      "alt": "Xis Diniz page with buttons for booking, delivery and menu"
     },
     "edtech": {
       "summary": "Frontend technical test in plain HTML, CSS and JavaScript, no framework.",
@@ -632,8 +627,6 @@
       }
     },
     "centercafe": {
-      "summary": "A programming community on Discord with 800+ members and its own bot, with tickets, moderation and an AI assistant.",
-      "alt": "Purple coffee cup with a code symbol drawn in the foam",
       "open": "See the project"
     }
   },

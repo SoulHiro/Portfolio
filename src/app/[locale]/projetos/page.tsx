@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { primaryButton, secondaryButton } from "@/lib/buttons";
 import { pageMetadata } from "@/lib/page-metadata";
+import { CenterCafeIntro } from "./_components/center-cafe-intro";
 import { RepoList } from "./_components/repo-list";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -22,18 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const others = [
   {
-    key: "ambar",
-    name: "Âmbar",
-    tech: "Next.js, Drizzle, PostgreSQL",
-    live: "https://ambar-ecommerce.vercel.app/",
-    code: "https://github.com/SoulHiro/AmbarCommerce",
-  },
-  {
-    key: "edtech",
-    name: "EdTech",
-    tech: "HTML, CSS, JavaScript",
-    live: "https://soulhiro.github.io/EdTech-Frontend/",
-    code: "https://github.com/SoulHiro/EdTech-Frontend",
+    key: "diniz",
+    name: "Diniz Gourmet",
+    tech: "Next.js, Express, Socket.io, PostgreSQL",
+    live: "https://dinizgourmet.vercel.app/",
+    code: "https://github.com/SoulHiro/DinizGourmet",
   },
   {
     key: "campomind",
@@ -42,88 +36,56 @@ const others = [
     live: "https://campo-mind.vercel.app/",
     code: null,
   },
+  {
+    key: "edtech",
+    name: "EdTech",
+    tech: "HTML, CSS, JavaScript",
+    live: "https://soulhiro.github.io/EdTech-Frontend/",
+    code: "https://github.com/SoulHiro/EdTech-Frontend",
+  },
 ] as const;
 
-const panel =
-  "grid scroll-mt-24 overflow-hidden rounded-3xl bg-surface md:grid-cols-2";
+const featuredCard = "flex flex-col gap-4 rounded-3xl p-3";
 
 export default async function ProjectsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Projects");
-  const points = t.raw("diniz.points") as string[];
 
   return (
     <div className="flex flex-col gap-6 pt-8 pb-16 lg:pt-12">
-      <h1 className="mb-4 font-display text-display-sm tracking-tight">
-        {t("title")}{" "}
-        <span className="italic text-muted-foreground">
-          {t("titleHighlight")}
-        </span>
+      <h1 className="sr-only">
+        {t("title")} {t("titleHighlight")}
       </h1>
 
-      <article id="diniz" className={`${panel} bg-surface-strong`}>
-        <div className="relative min-h-64">
-          <Image
-            src="/projetos/capas/diniz.webp"
-            alt={t("diniz.alt")}
-            fill
-            priority
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="flex flex-col gap-4 p-6 md:p-8">
-          <h2 className="font-display text-h2 tracking-tight">Diniz Gourmet</h2>
-          <p className="text-body-md text-pretty">{t("diniz.summary")}</p>
-          <ul className="flex list-disc flex-col gap-2 pl-5 text-body-sm text-muted-foreground">
-            {points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-          <p className="text-label-md">
-            Next.js, Express, Socket.io, PostgreSQL, Drizzle
-          </p>
-          <div className="mt-auto flex flex-wrap gap-3 pt-4">
-            <a
-              href="https://github.com/SoulHiro/DinizGourmet"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={primaryButton}
-            >
-              {t("code")}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
-            <a
-              href="https://dinizgourmet.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={secondaryButton}
-            >
-              {t("live")}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </article>
+      <CenterCafeIntro as="h2">
+        <Link href="/projetos/center-cafe" className={primaryButton}>
+          {t("centercafe.open")}
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      </CenterCafeIntro>
 
-      <article className={panel}>
-        <div className="relative min-h-64 md:order-2">
-          <Image
-            src="/projetos/capas/doutores.webp"
-            alt={t("doutores.alt")}
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="flex flex-col gap-4 p-6 md:p-8">
-          <h2 className="font-display text-h2 tracking-tight">
+      <div className="grid gap-4 pt-10 md:grid-cols-2">
+        <article className={`${featuredCard} bg-surface-strong`}>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+            <Image
+              src="/projetos/capas/doutores.webp"
+              alt={t("doutores.alt")}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <h2 className="px-3 pt-2 font-display text-h3 tracking-tight">
             Doutores Palhaços
           </h2>
-          <p className="text-body-md text-pretty">{t("doutores.summary")}</p>
-          <p className="text-label-md">Next.js, TypeScript, GSAP, Resend</p>
-          <div className="mt-auto flex flex-wrap gap-3 pt-4">
+          <p className="px-3 text-body-md text-muted-foreground text-pretty">
+            {t("doutores.summary")}
+          </p>
+          <p className="px-3 text-label-md">
+            Next.js, TypeScript, GSAP, Resend
+          </p>
+          <div className="mt-auto flex flex-wrap gap-3 px-3 pt-2 pb-3">
             <Link href="/projetos/doutores-palhacos" className={primaryButton}>
               {t("caseStudy")}
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -132,39 +94,55 @@ export default async function ProjectsPage({ params }: Props) {
               href="https://doutorespalhacos.com/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${t("live")}: Doutores Palhaços`}
               className={secondaryButton}
             >
               {t("live")}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article className={panel}>
-        <div className="relative min-h-64">
-          <Image
-            src="/projetos/capas/center-cafe.webp"
-            alt={t("centercafe.alt")}
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="flex flex-col gap-4 p-6 md:p-8">
-          <h2 className="font-display text-h2 tracking-tight">Center Café</h2>
-          <p className="text-body-md text-pretty">{t("centercafe.summary")}</p>
-          <p className="text-label-md">
-            TypeScript, discord.js, PostgreSQL, Claude
-          </p>
-          <div className="mt-auto flex flex-wrap gap-3 pt-4">
-            <Link href="/projetos/center-cafe" className={primaryButton}>
-              {t("centercafe.open")}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+        <article className={`${featuredCard} bg-surface`}>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+            <Image
+              src="/projetos/capas/ambar.webp"
+              alt={t("ambar.alt")}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover object-top"
+            />
           </div>
-        </div>
-      </article>
+          <h2 className="px-3 pt-2 font-display text-h3 tracking-tight">
+            Âmbar
+          </h2>
+          <p className="px-3 text-body-md text-muted-foreground text-pretty">
+            {t("ambar.summary")}
+          </p>
+          <p className="px-3 text-label-md">Next.js, Drizzle, PostgreSQL</p>
+          <div className="mt-auto flex flex-wrap gap-3 px-3 pt-2 pb-3">
+            <a
+              href="https://ambar-ecommerce.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t("live")}: Âmbar`}
+              className={primaryButton}
+            >
+              {t("live")}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+            <a
+              href="https://github.com/SoulHiro/AmbarCommerce"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t("code")}: Âmbar`}
+              className={secondaryButton}
+            >
+              {t("code")}
+            </a>
+          </div>
+        </article>
+      </div>
 
       <h2 className="pt-10 font-display text-h2 tracking-tight">
         {t("others")}
@@ -173,7 +151,9 @@ export default async function ProjectsPage({ params }: Props) {
         {others.map((project) => (
           <li
             key={project.key}
-            className="flex flex-col gap-3 rounded-3xl bg-surface p-3"
+            // A home leva para #diniz
+            id={project.key}
+            className="flex scroll-mt-8 flex-col gap-3 rounded-3xl bg-surface p-3"
           >
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
               <Image
