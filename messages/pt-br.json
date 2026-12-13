@@ -72,7 +72,8 @@
     "privacy": "Privacidade",
     "cv": "Currículo",
     "social": "Redes",
-    "navLabel": "Links do rodapé"
+    "navLabel": "Links do rodapé",
+    "terms": "Termos de uso"
   },
   "Contact": {
     "title1": "Vamos",
@@ -323,11 +324,11 @@
   "Privacy": {
     "meta": {
       "title": "Política de privacidade",
-      "description": "Como os dados enviados pelos formulários de victormts.dev são usados e guardados."
+      "description": "Como victormts.dev usa e guarda os dados dos formulários e do apoio ao Center Café."
     },
     "title": "Política de",
     "titleHighlight": "privacidade.",
-    "updated": "Atualizada em 2 de dezembro de 2026.",
+    "updated": "Atualizada em 13 de dezembro de 2026.",
     "sections": [
       {
         "h": "Quem cuida dos dados",
@@ -335,7 +336,11 @@
       },
       {
         "h": "O que é coletado",
-        "p": "Só o que você escreve nos formulários: nome, WhatsApp, e-mail (opcional) e as informações do projeto. O site também conta visitas de forma anônima pela Vercel Analytics, sem cookies de rastreamento."
+        "p": "Nos formulários, só o que você escreve: nome, WhatsApp, e-mail (opcional) e as informações do projeto. O site também conta visitas de forma anônima pela Vercel Analytics, sem cookies de rastreamento."
+      },
+      {
+        "h": "Apoio ao Center Café",
+        "p": "Para quem apoia a comunidade, o bot guarda o código da sua conta no Discord, a situação da assinatura e a data até quando ela está paga. Nome, CPF e dados de pagamento são informados direto ao AbacatePay e não ficam no nosso banco de dados."
       },
       {
         "h": "Para que serve",
@@ -748,11 +753,75 @@
           "body": "O pagamento precisa ser feito por um responsável."
         }
       ],
-      "company": "Cobrado por SoulHiro Studio, CNPJ 65.983.027/0001-97."
+      "company": "Cobrado por SoulHiro Studio, CNPJ 65.983.027/0001-97.",
+      "terms": "Leia os termos de uso."
     },
     "cta": {
       "title": "Puxe uma cadeira.",
       "button": "Entrar no Discord"
     }
+  },
+  "Terms": {
+    "meta": {
+      "title": "Termos de uso",
+      "description": "Regras de uso de victormts.dev, da contratação de serviços e do apoio mensal ao Center Café."
+    },
+    "title": "Termos de",
+    "titleHighlight": "uso.",
+    "updated": "Atualizados em 13 de dezembro de 2026.",
+    "sections": [
+      {
+        "h": "Quem somos",
+        "p": "Este site é mantido por Victor M. Santos, responsável pelo SoulHiro Studio, CNPJ 65.983.027/0001-97. Contato: contato@victormts.dev."
+      },
+      {
+        "h": "O que estes termos cobrem",
+        "p": "O uso de victormts.dev, os pedidos de serviço feitos por aqui e o apoio mensal à comunidade Center Café. Navegar no site é gratuito e não exige cadastro."
+      },
+      {
+        "h": "Conteúdo do site",
+        "p": "Textos, desenhos e o visual do site pertencem a Victor M. Santos. Marcas e imagens de clientes pertencem a cada um deles. O código publicado no GitHub segue a licença indicada em cada repositório."
+      },
+      {
+        "h": "Pedidos de serviço",
+        "p": "Enviar um formulário não fecha negócio nem gera cobrança: é só o começo da conversa. Escopo, prazo, valor e pagamento ficam na proposta e no contrato escritos, que valem mais do que estes termos se houver diferença."
+      },
+      {
+        "h": "Comunidade Center Café",
+        "p": "Participar é gratuito. O servidor tem regras próprias, publicadas nele, e funciona dentro do Discord, que tem os próprios termos. O Center Café não é afiliado ao Discord."
+      },
+      {
+        "h": "Apoio mensal",
+        "p": "É opcional e custa R$ 9,90 por mês. Dá direito ao cargo Apoiador, com destaque na lista de membros, e à escolha de qualquer cor para o nome. A assinatura é feita pelo comando /apoiar, e o pagamento, por Pix ou cartão, na página do AbacatePay."
+      },
+      {
+        "h": "Renovação e cancelamento",
+        "p": "A cobrança se repete todo mês, até você cancelar. O cancelamento é feito pelo comando /apoiar, sem multa, e os benefícios continuam até o fim do mês pago. Se uma cobrança falhar, o cargo continua por mais 3 dias e depois sai até o pagamento ser feito."
+      },
+      {
+        "h": "Desistência e devolução",
+        "p": "Você pode desistir em até 7 dias da primeira cobrança, sem explicar o motivo, e receber o valor inteiro de volta, como prevê o artigo 49 do Código de Defesa do Consumidor. Basta escrever para contato@victormts.dev. Cobrança errada ou repetida também é devolvida."
+      },
+      {
+        "h": "Menores de 18 anos",
+        "p": "O pagamento do apoio precisa ser feito pelo pai, pela mãe ou por outro responsável."
+      },
+      {
+        "h": "Links para outros sites",
+        "p": "O site leva a páginas de terceiros, como GitHub, Discord e AbacatePay. Cada uma tem as próprias regras, e nós não controlamos o conteúdo delas."
+      },
+      {
+        "h": "Seus dados",
+        "p": "O que é coletado e para que serve está na política de privacidade, com link no rodapé."
+      },
+      {
+        "h": "Mudanças nestes termos",
+        "p": "Se algo mudar, a data no topo muda junto. O preço de quem já apoia não muda sem aviso e sem a pessoa concordar."
+      },
+      {
+        "h": "Lei e foro",
+        "p": "Valem as leis brasileiras. Se você for consumidor, pode resolver qualquer questão na Justiça da cidade onde mora."
+      }
+    ]
   }
 }

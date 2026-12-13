@@ -15,6 +15,7 @@ const PAGES = [
   { href: "/projetos/doutores-palhacos", priority: 0.8 },
   { href: "/projetos/center-cafe", priority: 0.7 },
   { href: "/privacidade", priority: 0.2 },
+  { href: "/termos", priority: 0.2 },
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 // Mesmo número nos dois idiomas, por isso fica fora das traduções
 const CNPJ = "65.983.027/0001-97";
 
-// Só a identificação da empresa e a privacidade, que a LGPD pede por perto por causa dos formulários
+// Identificação da empresa e textos legais: a LGPD pede a privacidade por perto, e o AbacatePay, os termos
 export async function Footer() {
   const t = await getTranslations("Footer");
 
@@ -14,12 +14,20 @@ export async function Footer() {
         <span>{t("copyright", { year: new Date().getFullYear() })}</span>
         <span className="whitespace-nowrap">CNPJ {CNPJ}</span>
       </p>
-      <Link
-        href="/privacidade"
-        className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
-      >
-        {t("privacy")}
-      </Link>
+      <div className="flex flex-wrap justify-end gap-x-5">
+        <Link
+          href="/termos"
+          className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
+        >
+          {t("terms")}
+        </Link>
+        <Link
+          href="/privacidade"
+          className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
+        >
+          {t("privacy")}
+        </Link>
+      </div>
     </footer>
   );
 }

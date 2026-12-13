@@ -5,7 +5,12 @@ import type { Locale } from "@/i18n/routing";
 const BASE_URL = "https://www.victormts.dev";
 
 interface PageMetadata {
-  href: "/projetos" | "/contato" | "/projetos/center-cafe";
+  href:
+    | "/projetos"
+    | "/contato"
+    | "/projetos/center-cafe"
+    | "/privacidade"
+    | "/termos";
   locale: string;
   title: string;
   description: string;

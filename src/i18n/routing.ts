@@ -9,6 +9,7 @@ export const routing = defineRouting({
     "/void": "/void",
     "/servicos": { en: "/services", "pt-br": "/servicos" },
     "/privacidade": { en: "/privacy", "pt-br": "/privacidade" },
+    "/termos": { en: "/terms", "pt-br": "/termos" },
     "/projetos": { en: "/projects", "pt-br": "/projetos" },
     "/contato": { en: "/contact", "pt-br": "/contato" },
     "/projetos/doutores-palhacos": {

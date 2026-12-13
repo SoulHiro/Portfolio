@@ -132,7 +132,13 @@ export default async function CenterCafePage({ params }: Props) {
             <h3 className="font-display text-h4">{t("support.rulesTitle")}</h3>
             <ItemList items={t.raw("support.rules") as Item[]} />
             <p className="text-body-sm text-muted-foreground">
-              {t("support.company")}
+              {t("support.company")}{" "}
+              <Link
+                href="/termos"
+                className="underline underline-offset-4 transition-colors hover:text-foreground"
+              >
+                {t("support.terms")}
+              </Link>
             </p>
           </div>
         </div>

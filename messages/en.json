@@ -72,7 +72,8 @@
     "privacy": "Privacy",
     "cv": "CV",
     "social": "Social",
-    "navLabel": "Footer links"
+    "navLabel": "Footer links",
+    "terms": "Terms of use"
   },
   "Contact": {
     "title1": "Let's",
@@ -323,11 +324,11 @@
   "Privacy": {
     "meta": {
       "title": "Privacy policy",
-      "description": "How data sent through the forms on victormts.dev is used and stored."
+      "description": "How victormts.dev uses and stores data from the forms and from Center Café support."
     },
     "title": "Privacy",
     "titleHighlight": "policy.",
-    "updated": "Updated on 2 December 2026.",
+    "updated": "Updated on 13 December 2026.",
     "sections": [
       {
         "h": "Who handles the data",
@@ -335,7 +336,11 @@
       },
       {
         "h": "What is collected",
-        "p": "Only what you write in the forms: name, WhatsApp, email (optional) and the project details. The site also counts visits anonymously through Vercel Analytics, with no tracking cookies."
+        "p": "In the forms, only what you write: name, WhatsApp, email (optional) and the project details. The site also counts visits anonymously through Vercel Analytics, with no tracking cookies."
+      },
+      {
+        "h": "Center Café support",
+        "p": "For people who support the community, the bot stores your Discord account ID, the status of the subscription and the date it is paid until. Name, CPF (Brazilian tax ID) and payment details are given directly to AbacatePay and are not kept in our database."
       },
       {
         "h": "What it's for",
@@ -748,11 +753,75 @@
           "body": "The payment must be made by a parent or guardian."
         }
       ],
-      "company": "Charged by SoulHiro Studio, Brazilian company ID (CNPJ) 65.983.027/0001-97."
+      "company": "Charged by SoulHiro Studio, Brazilian company ID (CNPJ) 65.983.027/0001-97.",
+      "terms": "Read the terms of use."
     },
     "cta": {
       "title": "Pull up a chair.",
       "button": "Join on Discord"
     }
+  },
+  "Terms": {
+    "meta": {
+      "title": "Terms of use",
+      "description": "Rules for using victormts.dev, hiring services and the monthly support for Center Café."
+    },
+    "title": "Terms of",
+    "titleHighlight": "use.",
+    "updated": "Updated on 13 December 2026.",
+    "sections": [
+      {
+        "h": "Who we are",
+        "p": "This site is run by Victor M. Santos, responsible for SoulHiro Studio, Brazilian company ID (CNPJ) 65.983.027/0001-97. Contact: contato@victormts.dev."
+      },
+      {
+        "h": "What these terms cover",
+        "p": "The use of victormts.dev, service requests made here and the monthly support for the Center Café community. Browsing the site is free and needs no account."
+      },
+      {
+        "h": "Site content",
+        "p": "The texts, drawings and visual design belong to Victor M. Santos. Client brands and images belong to each client. Code published on GitHub follows the licence stated in each repository."
+      },
+      {
+        "h": "Service requests",
+        "p": "Sending a form does not close a deal or create a charge: it only starts the conversation. Scope, deadline, price and payment are set in the written proposal and contract, which prevail over these terms if they differ."
+      },
+      {
+        "h": "Center Café community",
+        "p": "Joining is free. The server has its own rules, published there, and runs on Discord, which has its own terms. Center Café is not affiliated with Discord."
+      },
+      {
+        "h": "Monthly support",
+        "p": "It is optional and costs R$ 9.90 per month. It includes the Supporter role, shown separately in the member list, and any colour you like for your name. You subscribe with the /apoiar command and pay by Pix or card on the AbacatePay page."
+      },
+      {
+        "h": "Renewal and cancellation",
+        "p": "The charge repeats every month until you cancel. You cancel with the /apoiar command, with no fee, and keep the benefits until the end of the paid month. If a charge fails, the role stays for 3 more days and is then removed until the payment goes through."
+      },
+      {
+        "h": "Change of mind and refunds",
+        "p": "You can change your mind within 7 days of the first charge, without giving a reason, and get the full amount back, as article 49 of the Brazilian Consumer Protection Code provides. Just write to contato@victormts.dev. Wrong or duplicate charges are refunded too."
+      },
+      {
+        "h": "Under 18",
+        "p": "The support payment must be made by a parent or guardian."
+      },
+      {
+        "h": "Links to other sites",
+        "p": "The site links to third-party pages such as GitHub, Discord and AbacatePay. Each has its own rules, and we do not control their content."
+      },
+      {
+        "h": "Your data",
+        "p": "What is collected and why is explained in the privacy policy, linked in the footer."
+      },
+      {
+        "h": "Changes to these terms",
+        "p": "If anything changes, the date at the top changes too. The price for current supporters does not change without notice and their agreement."
+      },
+      {
+        "h": "Law and courts",
+        "p": "Brazilian law applies. If you are a consumer, you can bring any matter to the courts of the city where you live."
+      }
+    ]
   }
 }
