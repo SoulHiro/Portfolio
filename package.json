@@ -22,6 +22,7 @@
     "@tabler/icons-react": "^3.44.0",
     "@vercel/analytics": "^2.0.1",
     "better-auth": "^1.7.29",
+    "botid": "^1.5.15",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",

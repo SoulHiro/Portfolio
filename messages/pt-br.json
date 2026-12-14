@@ -94,13 +94,19 @@
       "privacyStart": "Ao enviar, você concorda com a",
       "privacyLink": "política de privacidade",
       "sentTitle": "Mensagem enviada.",
-      "sentBody": "Você também recebeu uma confirmação no seu e-mail. Respondo em até 24h.",
+      "sentBody": "Respondo em até 24h no e-mail que você informou.",
       "sendAnother": "Enviar outra mensagem",
       "errorSend": "Não deu para enviar agora. Tente de novo em instantes.",
+      "errorFast": "Envio rápido demais. Confira os campos e envie de novo.",
+      "errorLimit": "Muitas mensagens seguidas. Espere um pouco ou escreva para contato@victormts.dev.",
+      "errorBlocked": "O envio foi barrado pela proteção contra robôs. Recarregue a página ou escreva para contato@victormts.dev.",
       "errors": {
         "subject": "Escreva o assunto.",
         "email": "Confira o e-mail.",
-        "message": "Escreva pelo menos 10 letras."
+        "subjectLong": "Use no máximo 120 letras no assunto.",
+        "message": "Escreva pelo menos 10 letras.",
+        "messageLong": "Use no máximo 4000 letras na mensagem.",
+        "messageWords": "Conte com palavras o que você precisa."
       }
     },
     "meta": {
@@ -297,12 +303,14 @@
       "errorSend": "Não deu para enviar agora. Tente de novo ou fale pelo WhatsApp.",
       "errorFast": "Envio rápido demais. Confira os campos e envie de novo.",
       "errorLimit": "Muitos pedidos seguidos. Espere alguns minutos ou fale pelo WhatsApp.",
+      "errorBlocked": "O envio foi barrado pela proteção contra robôs. Recarregue a página ou fale pelo WhatsApp.",
       "errors": {
         "name": "Escreva seu nome.",
         "whatsapp": "Escreva o WhatsApp com DDD, só números.",
         "email": "Confira o e-mail ou deixe em branco.",
         "kinds": "Escolha pelo menos um tipo de projeto.",
         "about": "Conte o projeto em pelo menos 20 letras.",
+        "aboutLong": "Use no máximo 2000 letras.",
         "budget": "Escolha uma faixa de orçamento.",
         "exactBudget": "Escreva o valor em reais.",
         "deadline": "Escolha um prazo.",
@@ -328,7 +336,7 @@
     },
     "title": "Política de",
     "titleHighlight": "privacidade.",
-    "updated": "Atualizada em 13 de dezembro de 2026.",
+    "updated": "Atualizada em 14 de dezembro de 2026.",
     "sections": [
       {
         "h": "Quem cuida dos dados",
@@ -336,7 +344,7 @@
       },
       {
         "h": "O que é coletado",
-        "p": "Nos formulários, só o que você escreve: nome, WhatsApp, e-mail (opcional) e as informações do projeto. O site também conta visitas de forma anônima pela Vercel Analytics, sem cookies de rastreamento."
+        "p": "Nos formulários, só o que você escreve: nome, WhatsApp, e-mail (opcional) e as informações do projeto. O site também conta visitas de forma anônima pela Vercel Analytics, sem cookies de rastreamento. Para barrar robôs, os formulários usam o Vercel BotID, que analisa sinais técnicos do navegador."
       },
       {
         "h": "Apoio ao Center Café",

@@ -35,7 +35,7 @@ The site is fully bilingual (English and Brazilian Portuguese), statically gener
 - ⚡ **Performance** — Static generation, React Compiler enabled, Vercel Analytics
 - 🎨 **Design system** — Monochromatic OKLCH palette, fluid `clamp()` type scale, Instrument Serif + Outfit + JetBrains Mono, dark/light mode via `next-themes`
 - 🔍 **SEO** — JSON-LD structured data, OG/Twitter cards, dynamic sitemap, `/llms.txt` for AI crawlers
-- 📬 **Contact form** — Resend transactional email, Zod v4 validation, in-memory rate limiting (3 req/hour per IP), honeypot anti-bot field
+- 📬 **Contact form** — Resend notifications, Zod v4 validation, Vercel BotID, honeypot field and best-effort rate limiting (3 req/hour per IP)
 - 🥚 **Easter eggs** — Konami code, `/void` interactive terminal, console art, logo click sequence
 
 ---

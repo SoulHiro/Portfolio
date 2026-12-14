@@ -94,13 +94,19 @@
       "privacyStart": "By sending, you agree to the",
       "privacyLink": "privacy policy",
       "sentTitle": "Message sent.",
-      "sentBody": "You also got a confirmation by email. I reply within 24h.",
+      "sentBody": "I'll reply within 24h at the email you gave.",
       "sendAnother": "Send another message",
       "errorSend": "It couldn't be sent right now. Try again in a moment.",
+      "errorFast": "Sent too fast. Check the fields and send again.",
+      "errorLimit": "Too many messages in a row. Wait a while or write to contato@victormts.dev.",
+      "errorBlocked": "The bot protection blocked this message. Reload the page or write to contato@victormts.dev.",
       "errors": {
         "subject": "Write a subject.",
         "email": "Check the email.",
-        "message": "Write at least 10 characters."
+        "subjectLong": "Keep the subject under 120 characters.",
+        "message": "Write at least 10 characters.",
+        "messageLong": "Keep the message under 4000 characters.",
+        "messageWords": "Describe what you need in words."
       }
     },
     "meta": {
@@ -297,12 +303,14 @@
       "errorSend": "It couldn't be sent right now. Try again or message me on WhatsApp.",
       "errorFast": "Sent too fast. Check the fields and send again.",
       "errorLimit": "Too many requests in a row. Wait a few minutes or message me on WhatsApp.",
+      "errorBlocked": "The bot protection blocked this request. Reload the page or message me on WhatsApp.",
       "errors": {
         "name": "Write your name.",
         "whatsapp": "Write the WhatsApp number with area code, digits only.",
         "email": "Check the email or leave it blank.",
         "kinds": "Pick at least one project type.",
         "about": "Describe the project in at least 20 characters.",
+        "aboutLong": "Keep it under 2000 characters.",
         "budget": "Pick a budget range.",
         "exactBudget": "Write the amount in US dollars.",
         "deadline": "Pick a deadline.",
@@ -328,7 +336,7 @@
     },
     "title": "Privacy",
     "titleHighlight": "policy.",
-    "updated": "Updated on 13 December 2026.",
+    "updated": "Updated on 14 December 2026.",
     "sections": [
       {
         "h": "Who handles the data",
@@ -336,7 +344,7 @@
       },
       {
         "h": "What is collected",
-        "p": "In the forms, only what you write: name, WhatsApp, email (optional) and the project details. The site also counts visits anonymously through Vercel Analytics, with no tracking cookies."
+        "p": "In the forms, only what you write: name, WhatsApp, email (optional) and the project details. The site also counts visits anonymously through Vercel Analytics, with no tracking cookies. To stop bots, the forms use Vercel BotID, which analyses technical browser signals."
       },
       {
         "h": "Center Café support",

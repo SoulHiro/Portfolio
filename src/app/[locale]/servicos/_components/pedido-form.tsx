@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link } from "@/i18n/navigation";
+import { CAMPO_ARMADILHA } from "@/lib/anti-bot/regras";
 import { enviarPedido } from "@/modules/pedidos/actions/enviar-pedido";
 import {
   BUDGETS,
@@ -36,7 +37,7 @@ const defaults: PedidoInput = {
   consent: false as unknown as true,
 };
 
-type SendError = "fast" | "limit" | "send" | "invalid";
+type SendError = "fast" | "limit" | "blocked" | "send" | "invalid";
 
 export function PedidoForm() {
   const t = useTranslations("Services.order");
@@ -70,12 +71,13 @@ export function PedidoForm() {
 
   const onSubmit = async (data: PedidoInput) => {
     setSendError(null);
+    // Sem conexão a Server Action lança erro: sem isto, a tela ficaria muda
     const result = await enviarPedido({
       ...data,
-      _t: loadedAt.current,
-      _trap: trapRef.current?.value ?? "",
+      elapsed: Date.now() - loadedAt.current,
+      trap: trapRef.current?.value ?? "",
       locale,
-    });
+    }).catch(() => ({ ok: false, error: "send" }) as const);
     if (result.ok) {
       reset(defaults);
       setSent(true);
@@ -130,9 +132,11 @@ export function PedidoForm() {
       ? t("errorFast")
       : sendError === "limit"
         ? t("errorLimit")
-        : sendError
-          ? t("errorSend")
-          : null;
+        : sendError === "blocked"
+          ? t("errorBlocked")
+          : sendError
+            ? t("errorSend")
+            : null;
 
   return (
     <form
@@ -143,7 +147,7 @@ export function PedidoForm() {
       {/* Honeypot: invisível para pessoas, preenchido por robôs */}
       <input
         ref={trapRef}
-        name="company_site"
+        name={CAMPO_ARMADILHA}
         type="text"
         tabIndex={-1}
         autoComplete="off"

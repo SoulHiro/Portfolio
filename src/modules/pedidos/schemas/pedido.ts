@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { pareceTexto } from "@/lib/anti-bot/regras";
 
 export const PROJECT_KINDS = [
   "site",
@@ -26,9 +27,14 @@ export const pedidoSchema = z
     whatsapp: z
       .string()
       .refine((v) => /^\d{10,13}$/.test(v.replace(/\D/g, "")), "whatsapp"),
-    email: z.union([z.literal(""), z.email("email")]),
+    email: z.union([z.literal(""), z.email("email").max(254, "email")]),
     kinds: z.array(z.enum(PROJECT_KINDS)).min(1, "kinds"),
-    about: z.string().trim().min(20, "about").max(2000, "about"),
+    about: z
+      .string()
+      .trim()
+      .min(20, "about")
+      .max(2000, "aboutLong")
+      .refine(pareceTexto, "about"),
     budget: z.enum(BUDGETS, { error: "budget" }),
     exactBudget: z.string().trim(),
     deadline: z.enum(DEADLINES, { error: "deadline" }),

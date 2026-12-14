@@ -4,6 +4,7 @@ import { CheckCircle, Loader2, MoveRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { CAMPO_ARMADILHA } from "@/lib/anti-bot/regras";
 import { primaryButton } from "@/lib/buttons";
 import { contactSchema } from "@/lib/schemas/contact";
 
@@ -13,6 +14,21 @@ type FormState = {
   message: string;
 };
 
+type SendError = "fast" | "limit" | "blocked" | "send";
+
+const SEND_ERROR_KEY = {
+  fast: "errorFast",
+  limit: "errorLimit",
+  blocked: "errorBlocked",
+  send: "errorSend",
+} as const;
+
+function toSendError(code: unknown): SendError {
+  return code === "fast" || code === "limit" || code === "blocked"
+    ? code
+    : "send";
+}
+
 type FieldErrors = Partial<Record<keyof FormState, string>>;
 
 const inputClass =
@@ -21,6 +37,7 @@ const inputClass =
 export function ContactForm() {
   const t = useTranslations("Contact.form");
   const loadedAt = useRef(Date.now());
+  const trapRef = useRef<HTMLInputElement>(null);
   const sentRef = useRef<HTMLParagraphElement>(null);
   const [form, setForm] = useState<FormState>({
     subject: "",
@@ -31,6 +48,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
+  const [sendError, setSendError] = useState<SendError>("send");
   const [msgFocused, setMsgFocused] = useState(false);
 
   // Leva o foco para a confirmação, para leitores de tela anunciarem o envio
@@ -48,7 +66,7 @@ export function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const result = contactSchema.safeParse({ ...form, name: "" });
+    const result = contactSchema.safeParse(form);
 
     if (!result.success) {
       const fieldErrors: FieldErrors = {};
@@ -75,15 +93,23 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...result.data,
-          _t: loadedAt.current,
-          _trap: "",
+          elapsed: Date.now() - loadedAt.current,
+          [CAMPO_ARMADILHA]: trapRef.current?.value ?? "",
         }),
       });
-      if (!res.ok) throw new Error("send");
+      if (!res.ok) {
+        const data: { error?: unknown } | null = await res
+          .json()
+          .catch(() => null);
+        setSendError(toSendError(data?.error));
+        setStatus("error");
+        return;
+      }
 
       setForm({ subject: "", email: "", message: "" });
       setStatus("success");
     } catch {
+      setSendError("send");
       // O erro fica na tela até a pessoa editar ou enviar de novo
       setStatus("error");
     }
@@ -131,9 +157,10 @@ export function ContactForm() {
       noValidate
       className="flex flex-col gap-5 md:gap-8"
     >
-      {/* Honeypot */}
+      {/* Honeypot: invisível para pessoas, preenchido por robôs */}
       <input
-        name="_trap"
+        ref={trapRef}
+        name={CAMPO_ARMADILHA}
         type="text"
         tabIndex={-1}
         autoComplete="off"
@@ -195,7 +222,7 @@ export function ContactForm() {
 
       {status === "error" && (
         <p role="alert" className="text-body-sm text-destructive">
-          {t("errorSend")}
+          {t(SEND_ERROR_KEY[sendError])}
         </p>
       )}
 
