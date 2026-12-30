@@ -29,7 +29,7 @@
     "clients": [
       {
         "name": "Doutores Palhaços (non-profit)",
-        "period": "2023 — Present",
+        "period": "Nov 2026 — Present",
         "desc": "Website rebuilt from scratch in Next.js, with a gallery per town, donations by QR code and monthly maintenance.",
         "url": "https://doutorespalhacos.com/",
         "cta": "See the site"

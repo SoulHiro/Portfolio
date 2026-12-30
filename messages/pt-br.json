@@ -29,7 +29,7 @@
     "clients": [
       {
         "name": "ONG Doutores Palhaços",
-        "period": "2023 — Presente",
+        "period": "nov/2026 — Presente",
         "desc": "Site reconstruído do zero em Next.js, com galeria por município, doação por QR Code e manutenção mensal.",
         "url": "https://doutorespalhacos.com/",
         "cta": "Ver o site"

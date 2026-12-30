@@ -4,7 +4,7 @@ const content = `# Victor M. Santos
 
 > Full-stack developer based in Brazil, working remotely.
 
-Victor M. Santos is a full-stack developer who has built web products for clients since 2022, working mainly with TypeScript, Next.js, Node.js and PostgreSQL.
+Victor M. Santos is a full-stack developer who has built web products for clients since 2022, working mainly with Python (FastAPI), TypeScript, Next.js and PostgreSQL.
 
 ## About
 
@@ -24,9 +24,9 @@ Contact form at ${BASE_URL}/en/contact or via contato@victormts.dev.
 ## Tech Stack
 
 Frontend: Next.js (App Router), TypeScript, React, Tailwind CSS
-Backend: Node.js, PostgreSQL, Rust
+Backend: Python (FastAPI), Node.js, PostgreSQL, Rust
 Tooling: Docker, Linux, Vercel, Git
-Learning: Python, AWS, Kubernetes, Terraform
+Learning: AWS, Kubernetes, Terraform
 `;
 
 export async function GET() {
