@@ -523,8 +523,8 @@
     }
   },
   "Home": {
-    "title": "<nb>Full-stack</nb> developer,",
-    "titleHighlight": "from zero to production.",
+    "title": "Full-stack",
+    "titleHighlight": "developer.",
     "bio": "I build complete web products, from interface to database to deployment, for real clients since 2022. I add AI where it solves a problem: LLMs, tool use and MCP servers. I also write Rust.",
     "ctaProjects": "View projects",
     "ctaCv": "Résumé",

@@ -49,10 +49,8 @@ export async function HomeHero() {
     <section className="enter flex flex-col-reverse items-start gap-8 pt-8 md:flex-row md:items-center md:justify-between lg:pt-10">
       <div className="flex max-w-2xl flex-col gap-6" style={delay(0)}>
         <h1 className="font-display text-display-sm tracking-tight text-balance">
-          {t.rich("title", {
-            nb: (text) => <span className="whitespace-nowrap">{text}</span>,
-          })}{" "}
-          <span className="italic text-muted-foreground">
+          {t("title")}{" "}
+          <span className="whitespace-nowrap italic text-muted-foreground">
             {t("titleHighlight")}
           </span>
         </h1>

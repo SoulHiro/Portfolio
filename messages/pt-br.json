@@ -523,8 +523,8 @@
     }
   },
   "Home": {
-    "title": "Desenvolvedor <nb>full-stack,</nb>",
-    "titleHighlight": "do zero à produção.",
+    "title": "Desenvolvedor",
+    "titleHighlight": "full-stack.",
     "bio": "Construo produtos web completos, da interface ao banco de dados e ao deploy, para clientes reais desde 2022. Integro IA onde ela resolve um problema: LLMs, tool use e servidores MCP. Também programo em Rust.",
     "ctaProjects": "Ver projetos",
     "ctaCv": "Currículo",
