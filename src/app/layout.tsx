@@ -49,7 +49,7 @@ const jsonLd = {
       url: "https://www.victormts.dev",
       jobTitle: "Full-stack Developer",
       description:
-        "Full-stack developer based in Brazil. Takes web products from zero to production and integrates LLMs with tool use and MCP servers.",
+        "Full-stack developer based in Brazil. Builds complete web products and integrates LLMs with tool use and MCP servers.",
       knowsAbout: [
         "Large Language Models",
         "Model Context Protocol",
