@@ -603,6 +603,9 @@
     "caseStudy": "Ler o estudo de caso",
     "live": "Ver o site",
     "code": "Ver o código",
+    "watch": "Ver o vídeo",
+    "close": "Fechar o vídeo",
+    "videoOf": "Vídeo do app",
     "doutores": {
       "summary": "Site de uma ONG de palhaços de hospital, reconstruído do zero em Next.js.",
       "alt": "Página inicial do site da ONG Doutores Palhaços"
@@ -610,6 +613,16 @@
     "ambar": {
       "summary": "E-commerce de moda, com catálogo, carrinho e autenticação.",
       "alt": "Página inicial da loja Âmbar"
+    },
+    "elo": {
+      "summary": "App Android para a família cuidar junto: remédios, mapa, emergência e um modo simples para a avó.",
+      "alt": "Três telas do Elo: remédios do dia, mapa da família e o modo simples com botões grandes",
+      "video": "Demonstração do Elo com dados fictícios: os remédios do dia da família, o registro de uma dose, o aviso de interação entre dois remédios, o mapa com cada pessoa e o modo simples da avó. As legendas estão na tela e o som é só música."
+    },
+    "tomo": {
+      "summary": "App Android de leitura que ajuda a lembrar: o Claude transforma o livro em unidades de estudo, corrige respostas e marca a revisão.",
+      "alt": "Três telas do Tomo: leitura de uma unidade, resposta corrigida e tema escuro para a madrugada",
+      "video": "Demonstração do Tomo com dados fictícios: a reconstrução de um livro em unidades de estudo, em ritmo acelerado, a leitura com a página de origem, uma resposta corrigida, a revisão de cartões e as cores que mudam com a luz. As legendas estão na tela e o som é só música."
     },
     "campomind": {
       "summary": "Plataforma de RH para o agronegócio. Projeto de estudo.",

@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { primaryButton, secondaryButton } from "@/lib/buttons";
 import { pageMetadata } from "@/lib/page-metadata";
 import { CenterCafeIntro } from "./_components/center-cafe-intro";
+import { ProjectVideo } from "./_components/project-video";
 import { RepoList } from "./_components/repo-list";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -20,6 +21,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: t("description"),
   });
 }
+
+// Apps de celular: não há site para abrir, então o cartão leva ao vídeo.
+// Os fundos alternam com os da linha de cima (Doutores e Âmbar).
+const apps = [
+  {
+    key: "elo",
+    name: "Elo",
+    tech: "React Native, Expo, Next.js, PostgreSQL",
+    background: "bg-surface",
+  },
+  {
+    key: "tomo",
+    name: "Tomo",
+    tech: "Kotlin, Jetpack Compose, Node.js, Claude",
+    background: "bg-surface-strong",
+  },
+] as const;
 
 const others = [
   {
@@ -142,6 +160,33 @@ export default async function ProjectsPage({ params }: Props) {
             </a>
           </div>
         </article>
+
+        {apps.map((app) => (
+          <article
+            key={app.key}
+            className={`${featuredCard} ${app.background}`}
+          >
+            <div className="lift-media relative aspect-[16/10] overflow-hidden rounded-2xl">
+              <Image
+                src={`/projetos/capas/${app.key}.webp`}
+                alt={t(`${app.key}.alt`)}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <h2 className="px-3 pt-2 font-display text-h3 tracking-tight">
+              {app.name}
+            </h2>
+            <p className="px-3 text-body-md text-muted-foreground text-pretty">
+              {t(`${app.key}.summary`)}
+            </p>
+            <p className="px-3 text-label-md">{app.tech}</p>
+            <div className="mt-auto flex flex-wrap gap-3 px-3 pt-2 pb-3">
+              <ProjectVideo slug={app.key} name={app.name} />
+            </div>
+          </article>
+        ))}
       </div>
 
       <h2 className="pt-10 font-display text-h2 tracking-tight">

@@ -603,6 +603,9 @@
     "caseStudy": "Read the case study",
     "live": "Visit the site",
     "code": "View the code",
+    "watch": "Watch the video",
+    "close": "Close the video",
+    "videoOf": "Video of the app",
     "doutores": {
       "summary": "Website for a hospital clown NGO, rebuilt from scratch in Next.js.",
       "alt": "Home page of the Doutores Palhaços NGO website"
@@ -610,6 +613,16 @@
     "ambar": {
       "summary": "Fashion e-commerce with catalog, cart and authentication.",
       "alt": "Âmbar store home page"
+    },
+    "elo": {
+      "summary": "Android app for families to care together: medicines, map, emergency and a simple mode for grandma.",
+      "alt": "Three Elo screens: today's medicines, the family map and the simple mode with large buttons",
+      "video": "Elo demo with fictional data: the family's medicines for the day, logging a dose, a warning about two medicines that interact, the map with each person and grandma's simple mode. Captions are on screen and the only sound is music."
+    },
+    "tomo": {
+      "summary": "Android reading app that helps you remember: Claude turns the book into study units, checks your answers and schedules reviews.",
+      "alt": "Three Tomo screens: reading a unit, a corrected answer and the dark late-night theme",
+      "video": "Tomo demo with fictional data: a book rebuilt into study units, sped up, reading with the source page, a corrected answer, card review and colors that change with the light. Captions are on screen and the only sound is music."
     },
     "campomind": {
       "summary": "HR platform for agribusiness. Study project.",
